@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>三國城樓守城戰：空城計</title>
+<style>
+:root{--wood:#6b4423;--wood2:#8a5a2b;--slip:#f3dfa6;--ink:#2b1d12;--seal:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#3b2616;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;height:100dvh}
+header#top{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 6px;background:linear-gradient(#7a4f29,#5b3a1c);border-bottom:3px solid #3b2616}
+header#top.hide{display:none}
+header button{font-size:clamp(13px,3.3vw,17px);padding:6px 8px;border-radius:10px;border:2px solid #3b2616;background:#f6e2b0;color:#3b2616;font-weight:800;font-family:inherit}
+header button.on{background:#ffd54a}
+header button.pp{background:#ffe3a8;min-width:3.2em}
+#bPause{background:#ffcdd2;border-color:#8e1d1d;color:#8e1d1d}
+#bGo{background:#c8f2c4;border-color:#1b5e20;color:#1b5e20}
+#bGo.on{animation:pulse 1.1s infinite;box-shadow:0 0 0 3px #ffd54a}
+header button:disabled{opacity:.45}
+.spdbox{display:flex;align-items:center;gap:3px;background:#3b2616;border-radius:12px;padding:3px 4px}
+.spdbox button{background:#cfe8ff;border-color:#1f4f8a;color:#123a66}
+.meter{display:flex;flex-direction:column;align-items:center;min-width:52px;line-height:1}
+.bars{display:flex;align-items:flex-end;gap:2px;height:22px}
+.bars i{width:6px;border-radius:2px;background:#6b5a48}
+.bars i.on{background:#7fd36b}
+#spd{color:#fff;font-size:clamp(12px,3vw,14px);font-weight:900;margin-top:2px}
+.maprow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.teams{flex:0 0 auto;display:flex;gap:5px}
+.team{flex:1;min-width:0;white-space:nowrap;display:flex;align-items:center;gap:4px;border:3px solid #999;border-radius:12px;padding:2px 6px;background:#fff8e6;font-weight:900;font-size:clamp(14px,3.8vw,19px);opacity:.6;transition:.3s}
+.team svg{height:min(6vh,38px);width:auto}
+.team b{margin-left:auto;font-size:1.3em}
+.team.now{opacity:1;transform:scale(1.04);box-shadow:0 0 0 4px #ffd54a}
+.turn{flex:0 0 auto;text-align:center;font-size:clamp(20px,5.4vw,30px);font-weight:900;border-radius:12px;color:#fff;padding:3px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pickrow button.sel{background:var(--seal);box-shadow:0 0 0 4px #ffd54a}
+.rank{display:flex;flex-direction:column;gap:6px;width:min(94vw,520px)}
+.rank div{display:flex;align-items:center;gap:8px;background:#fff8e6;border:3px solid var(--wood);border-radius:12px;padding:4px 10px;font-size:clamp(18px,5vw,26px);font-weight:900}
+.rank div svg{height:44px;width:auto}
+.rank div b{margin-left:auto}
+.rank div.win{background:#ffe48a;border-color:var(--seal)}
+.vlist{display:flex;flex-direction:column;gap:6px;width:min(94vw,560px);max-height:58vh;overflow:auto}
+.vlist div{display:flex;align-items:center;gap:6px;background:#fff8e6;border:3px solid var(--wood2);border-radius:12px;padding:6px 8px;font-weight:800;font-size:clamp(15px,4vw,19px);text-align:left}
+.vlist div.sel{background:#c8f2c4;border-color:#2e7d32}
+.vlist div span{flex:1}
+#who{color:#fff;font-weight:800;font-size:clamp(13px,3.4vw,17px);display:flex;align-items:center;gap:2px}
+#who svg{height:28px;width:auto}
+#spd{color:#ffe9b0;font-size:clamp(12px,3vw,15px);font-weight:700}
+#starBox{color:#ffd54a;font-weight:900;font-size:clamp(15px,4vw,20px);margin-left:auto;padding:0 4px}
+main#main{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#f3e1b1 0 34px,#e7cd8f 34px 37px)}
+.btn{font-family:inherit;font-size:clamp(17px,4.4vw,23px);font-weight:800;padding:10px 18px;border-radius:14px;background:var(--wood2);color:#fff;border:3px solid #3b2616;box-shadow:0 4px 0 #3b2616;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3b2616}
+.btn.red{background:var(--seal)}
+.btn.small{font-size:clamp(14px,3.6vw,18px);padding:7px 12px}
+.btn.pulse{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.center{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;text-align:center}
+
+/* cover */
+.cover{background:radial-gradient(circle at 50% 35%,#fbe9b9,#d9b26a 70%,#a87a3a)}
+.title-slips{display:flex;flex-direction:row-reverse;gap:6px}
+.title-slips span{writing-mode:vertical-rl;background:linear-gradient(90deg,#e2c27a,#f6e3ae 40%,#e2c27a);border:2px solid #8a5a2b;border-radius:6px;padding:10px 4px;font-size:clamp(26px,8vw,46px);font-weight:900;letter-spacing:4px;color:#4a2a10;box-shadow:0 3px 0 #8a5a2b}
+.subt{font-size:clamp(18px,5vw,28px);font-weight:900;color:#7a2a10}
+.namebox{display:flex;gap:8px;align-items:center;font-size:clamp(17px,4.6vw,22px);font-weight:800}
+.namebox input{font-size:clamp(18px,5vw,24px);padding:6px 10px;border-radius:10px;border:3px solid var(--wood);width:9em;font-family:inherit;-webkit-user-select:text;user-select:text}
+.chars{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chars button{background:#fff8e6;border:3px solid var(--wood2);border-radius:14px;padding:4px 8px;font-family:inherit;font-size:clamp(15px,4vw,19px);font-weight:800;display:flex;flex-direction:column;align-items:center}
+.chars button svg{height:min(12vh,70px);width:auto}
+.chars button.sel{background:#ffd54a;border-color:var(--seal);transform:scale(1.06)}
+
+/* map */
+.map{height:100%;display:flex;flex-direction:column;padding:6px;gap:6px}
+.map h2{margin:0;text-align:center;font-size:clamp(18px,4.8vw,26px);color:#5a2a0a}
+.tiles{flex:1 1 auto;min-height:0;display:grid;gap:7px;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr}
+@media (orientation:landscape){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#e0bf74,#f7e5b2 35%,#f2d996 70%,#dcb86a);border:3px solid var(--wood);border-radius:12px;padding:4px 8px;font-family:inherit;text-align:left;cursor:pointer;min-height:0;overflow:hidden}
+.tile .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--wood);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.tile .ic{flex:0 0 auto;height:100%;max-height:72px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.tile .ic svg{height:100%;width:100%}
+.tile .nm{font-size:clamp(15px,4.2vw,21px);font-weight:900;line-height:1.25;color:#3b2010}
+.tile .stamp{position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(-12deg);width:clamp(38px,10vw,54px);height:clamp(38px,10vw,54px);border:3px solid var(--seal);border-radius:8px;color:var(--seal);font-size:clamp(22px,6vw,32px);font-weight:900;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.35);font-family:"Kaiti TC","BiauKai","DFKai-SB",serif}
+.chestbar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:clamp(15px,4vw,20px);color:#5a2a0a}
+.chestbar svg{height:46px;width:auto}
+
+/* story */
+.story{height:100%;display:flex;flex-direction:column;padding:6px;gap:6px}
+.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff8e3;border:4px solid var(--wood);border-radius:12px;overflow:hidden}
+.stage svg{width:100%;height:100%}
+.tbox{flex:0 0 auto;background:var(--slip);border:3px solid var(--wood);border-radius:12px;padding:8px 12px;font-size:clamp(19px,5vw,30px);font-weight:700;line-height:1.5}
+.tbox span{border-radius:6px;padding:0 2px;transition:background .3s}
+.tbox span.now{background:#ffd54a}
+.nav{flex:0 0 auto;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.stage{position:relative}
+.chhead{position:absolute;left:6px;top:6px;z-index:3;background:#c0392b;color:#fff;font-weight:900;font-size:clamp(12px,3.2vw,16px);border-radius:8px;padding:2px 8px;pointer-events:none}
+.wcard{position:absolute;right:8px;top:8px;z-index:3;background:#fff8e3;border:5px solid #c0392b;border-radius:14px;padding:2px 10px;display:flex;flex-direction:column;align-items:center;line-height:1.1;box-shadow:0 3px 8px #0004}
+.wcard b{font-size:clamp(46px,13vw,84px);color:#c0392b;font-family:"Kaiti TC","BiauKai","DFKai-SB","PingFang TC",serif}
+.wcard small{font-size:clamp(16px,4.4vw,24px);font-weight:900;color:#1b5e20}
+.zbox{color:#fff;background:#c0392b;border-radius:6px;padding:0 4px}
+.zbox.strike{text-decoration:line-through;text-decoration-thickness:4px;opacity:.45}
+.zans{display:inline-flex;align-items:center;gap:3px;background:#ffe48a;border:3px solid #c0392b;border-radius:10px;padding:0 6px;margin-left:4px;animation:popin .6s both;font-size:.75em;vertical-align:middle;font-family:inherit}
+.zans svg{height:1.5em;width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.chips span{background:#fff;border:3px solid var(--wood2);border-radius:12px;padding:3px 12px;font-weight:900;font-size:clamp(17px,4.5vw,24px);transition:.3s}
+.chips span.ans{background:#c8f2c4;border-color:#2e7d32;transform:scale(1.12)}
+.chips span.dim{opacity:.35}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;width:100%;height:100%}
+.sumgrid div{background:#fff8e3;border:3px solid var(--wood);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;transition:.3s}
+.sumgrid div.now{background:#ffe48a;border-color:#c0392b;transform:scale(1.04)}
+.sumgrid b{font-size:clamp(18px,5vw,30px);color:#8a1a10}
+.sumgrid span{font-size:clamp(14px,3.8vw,20px);font-weight:800}
+.scrub{flex:1 1 100%;display:flex;align-items:center;gap:6px;background:#5b3a1c;border-radius:14px;padding:4px 10px;position:relative}
+.scrub .lb2{color:#ffe9b0;font-weight:900;font-size:clamp(13px,3.4vw,16px);white-space:nowrap}
+.scrub input{flex:1;-webkit-appearance:none;appearance:none;height:34px;background:transparent;margin:0;touch-action:none}
+.scrub input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#ffd54a var(--p),#c9a86a var(--p))}
+.scrub input::-moz-range-track{height:12px;border-radius:6px;background:#c9a86a}
+.scrub input::-moz-range-progress{height:12px;border-radius:6px;background:#ffd54a}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:#c0392b;border:4px solid #fff;box-shadow:0 2px 4px #0006}
+.scrub input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#c0392b;border:4px solid #fff}
+.ticks{position:absolute;left:0;right:0;bottom:1px;pointer-events:none}
+.tip{position:absolute;bottom:46px;transform:translateX(-50%);background:#fff8e3;border:3px solid #c0392b;border-radius:10px;padding:3px 8px;font-weight:900;font-size:clamp(14px,3.8vw,18px);white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis;display:none;z-index:5;color:#3b2010}
+.pg{font-weight:900;font-size:clamp(15px,4vw,19px)}
+@media (orientation:landscape) and (min-width:700px){
+ .story.wide{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr auto}
+ .story.wide .stage{grid-row:1/2;grid-column:1/2}
+ .story.wide .right{grid-row:1/2;grid-column:2/3;display:flex;flex-direction:column;gap:6px;min-height:0;justify-content:center}
+ .story.wide .nav{grid-column:1/3}
+}
+.right{display:contents}
+
+/* learn */
+.gu{background:#fffaf0;border:3px solid var(--wood);border-radius:12px;padding:6px 10px}
+.gu .lb{font-size:clamp(13px,3.4vw,16px);font-weight:900;color:#fff;background:var(--wood);border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:2px}
+.gu.cl .lb{background:var(--seal)}
+.row{line-height:1.6;font-weight:800}
+.cl .row{font-size:clamp(24px,6.6vw,40px);font-family:"Kaiti TC","BiauKai","DFKai-SB","PingFang TC",serif;letter-spacing:2px}
+.md .row{font-size:clamp(18px,4.8vw,28px)}
+.ck{border-radius:7px;padding:0 2px;cursor:pointer;border-bottom:3px solid transparent}
+.ck.key{border-bottom:3px dotted #8a1a10}
+.ck.hl{outline:3px solid #c0392b;box-shadow:0 0 0 4px #ffd54a}
+.ck.whole{background:#ffe48a!important}
+.note{min-height:1.6em;font-size:clamp(17px,4.6vw,25px);font-weight:900;color:#8a1a10;text-align:center}
+.slips{display:flex;flex-direction:row-reverse;justify-content:center;gap:3px;height:100%;padding:6px;align-items:flex-start;overflow:hidden}
+.slips div{writing-mode:vertical-rl;background:linear-gradient(90deg,#d9b466,#f6e3ae 40%,#d9b466);border:1px solid #8a5a2b;border-radius:4px;padding:6px 2px;font-size:clamp(16px,4.4vw,26px);font-weight:900;font-family:"Kaiti TC","BiauKai","DFKai-SB","PingFang TC",serif;letter-spacing:2px;color:#3b2010;transition:background .3s}
+.slips div.now{background:#ffd54a}
+
+/* quiz */
+.quiz{height:100%;display:flex;flex-direction:column;padding:6px;gap:6px}
+.qtop{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qtitle{font-weight:900;font-size:clamp(16px,4.2vw,21px);color:#5a2a0a}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:#d8c08a;border:2px solid var(--wood)}
+.dots i.ok{background:#4caf50}.dots i.cur{background:#ffd54a}
+.qcard{flex:0 1 auto;min-height:0;background:var(--slip);border:3px solid var(--wood);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qpic{height:min(24vh,170px);max-width:100%}
+.qpic svg{height:100%;width:auto;max-width:100%}
+.qtext{font-size:clamp(19px,5vw,30px);font-weight:800;line-height:1.4;text-align:center}
+.qtext .big{font-size:1.35em;font-family:"Kaiti TC","BiauKai","DFKai-SB","PingFang TC",serif;color:#5a1a0a}
+.qtext .red{color:#fff;background:var(--seal);border-radius:6px;padding:0 4px}
+.opts{flex:1 1 auto;min-height:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-content:center}
+.opt{position:relative;display:flex;align-items:center;gap:8px;background:#fff8e6;border:3px solid var(--wood2);border-radius:14px;padding:6px 8px;font-family:inherit;font-size:clamp(17px,4.5vw,25px);font-weight:800;color:var(--ink);text-align:left;min-height:52px;cursor:pointer;box-shadow:0 3px 0 var(--wood2)}
+.opt svg{height:min(10vh,70px);width:auto;flex:0 0 auto}
+.opt .t{flex:1 1 auto}
+.opt .ear{flex:0 0 auto;font-family:inherit;font-size:clamp(13px,3.4vw,16px);font-weight:800;padding:8px 8px;border-radius:10px;background:var(--wood2);color:#fff;border:none}
+.opt.right{background:#c8f2c4;border-color:#2e7d32}
+.opt.wrong{opacity:.4;animation:shake .4s}
+.opt.hint,.card.hint{animation:glow 1s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px #ffd54a}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.exbar{flex:0 0 auto;min-height:1.5em;text-align:center;font-size:clamp(17px,4.5vw,24px);font-weight:900;color:#1b5e20}
+
+/* order */
+.slots{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.slot{aspect-ratio:400/290;border:3px dashed var(--wood2);border-radius:8px;background:#fff6dc;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#b08850;overflow:hidden;position:relative}
+.slot svg{width:100%;height:100%}
+.slot b{position:absolute;left:2px;top:0;background:var(--seal);color:#fff;border-radius:6px;padding:0 5px;font-size:14px}
+.cards{flex:1 1 auto;min-height:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(46%,190px),1fr));align-content:center}
+.card{background:#fff8e6;border:3px solid var(--wood2);border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center;font-family:inherit;cursor:pointer;min-height:0}
+.card svg{width:100%;height:auto;max-height:15vh}
+.card .t{font-size:clamp(14px,3.8vw,19px);font-weight:800;color:var(--ink);text-align:center;line-height:1.3}
+.card .ear{font-family:inherit;font-size:13px;font-weight:800;padding:4px 10px;border-radius:8px;background:var(--wood2);color:#fff;border:none;margin-top:2px}
+.card.wrong{animation:shake .4s}
+
+/* overlays */
+.toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(28px,9vw,56px);font-weight:900;color:#fff;text-shadow:0 3px 0 #c0392b,0 0 12px #000;pointer-events:none;animation:toast 1.3s forwards;z-index:50;white-space:nowrap}
+@keyframes toast{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
+.fx i{position:fixed;left:50%;top:42%;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:49;animation:boom 1.3s ease-out forwards}
+.fx i.st{border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);width:20px;height:20px}
+@keyframes boom{to{transform:translate(var(--dx),var(--dy)) rotate(260deg) scale(.4);opacity:0}}
+.bigseal{width:min(40vw,180px);height:min(40vw,180px);border:8px solid var(--seal);border-radius:18px;color:var(--seal);font-size:min(26vw,120px);font-weight:900;display:flex;align-items:center;justify-content:center;font-family:"Kaiti TC","BiauKai","DFKai-SB",serif;animation:stampIn .6s cubic-bezier(.3,1.6,.5,1) both;background:rgba(255,255,255,.5);transform:rotate(-10deg)}
+@keyframes stampIn{0%{transform:scale(3) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+.donebox{font-size:clamp(20px,5.5vw,30px);font-weight:900;color:#5a2a0a}
+
+/* svg anims */
+.a-bob{animation:bob 1.4s ease-in-out infinite}
+.a-prowl{animation:prowl 3s ease-in-out infinite alternate}
+.a-shake{animation:shk .35s linear infinite}
+.a-run{animation:run 2.4s ease-in .8s forwards}
+.a-run2{animation:run 2.2s ease-in 1.2s forwards}
+.a-run3{animation:run 2s ease-in 1.5s forwards}
+.a-fly{animation:fly 2.6s ease-out both}
+.a-inR{animation:inR 2.6s ease-out both}
+.a-march{animation:march 2.8s ease-in-out infinite alternate}
+.a-pop{animation:popin .8s ease-out both}
+.a-wig{animation:wig 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.a-sun{animation:spin 12s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes prowl{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@keyframes shk{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+@keyframes run{to{transform:translateX(330px)}}
+@keyframes fly{from{transform:translate(-230px,-120px)}to{transform:translate(0,0)}}
+@keyframes inR{from{transform:translateX(220px)}to{transform:translateX(0)}}
+@keyframes march{from{transform:translateX(-25px)}to{transform:translateX(30px)}}
+@keyframes popin{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes wig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-pop{transform-box:fill-box;transform-origin:center}
+.still *{animation:none!important}
+
+/* ===== 三國城樓守城戰 主題 ===== */
+:root{--wood:#5a1f17;--wood2:#8a2f22;--slip:#f6ead0;--seal:#c62828}
+header#top{background:linear-gradient(#7a1f16,#4a120d);border-bottom:3px solid #d8b04a}
+main#main{background-color:#cfb48c;background-image:linear-gradient(#a98a63 2px,transparent 2px),linear-gradient(90deg,#a98a63 2px,transparent 2px),linear-gradient(90deg,#a98a63 2px,transparent 2px);background-size:80px 36px,80px 36px,80px 36px;background-position:0 0,0 0,40px 18px}
+.btn{background:#8a2f22;border-color:#3a0f0a;box-shadow:0 4px 0 #3a0f0a}
+.btn.red{background:#c62828}
+.cover{background:linear-gradient(#f3d9a4,#c9946a)}
+.coverpic{width:min(92vw,520px);aspect-ratio:400/250;border:5px solid #5a1f17;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px #0006}
+.coverpic svg{width:100%;height:100%;display:block}
+.covertitle{font-size:clamp(40px,12vw,72px);font-weight:900;color:#8a1a10;letter-spacing:12px;font-family:"Kaiti TC","BiauKai","DFKai-SB",serif;text-shadow:0 3px 0 #f6d27a}
+.map h2{color:#fff;text-shadow:0 2px 0 #5a1f17,0 0 8px #000}
+.tile{background:linear-gradient(#e2c49a,#c9a271);border:3px solid #5a1f17;padding-top:12px}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#8a5a3e 0 16px,transparent 16px 28px)}
+.tile .no{background:#8a2f22}
+.tile .stamp{border:none;border-left:4px solid #5a3a1e;border-radius:0;background:#c62828;color:#fff;clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%);font-size:clamp(18px,5vw,26px);transform:translateY(-50%) rotate(-6deg);padding-right:8px}
+.chestbar{color:#fff;text-shadow:0 2px 0 #5a1f17,0 0 6px #000}
+.bigseal{border:none;border-left:10px solid #5a3a1e;border-radius:0;background:#c62828;color:#fff;clip-path:polygon(0 0,100% 0,84% 50%,100% 100%,0 100%);padding-right:14%;text-shadow:0 2px 0 #7a1010}
+.stage{background:#fdf3e1;border-color:#5a1f17}
+.tbox{background:#f6ead0;border-color:#5a1f17}
+.donebox{color:#4a120d}
+.qtitle{color:#fff;text-shadow:0 1px 0 #5a1f17,0 0 6px #000}
+.slips div{font-size:clamp(14px,3.5vw,22px);letter-spacing:1px}
+.tile .stamp{width:clamp(30px,8vw,44px)!important;height:clamp(30px,8vw,44px)!important;right:2px}
+.wcard.long b{font-size:clamp(22px,6vw,36px)}
+.a-beat{animation:beat .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes beat{50%{transform:scale(1.25)}}
+.a-runL{animation:runL 3s ease-in 1s forwards}
+@keyframes runL{to{transform:translateX(-360px)}}
+.a-smoke{animation:smoke 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes smoke{0%{opacity:.2;transform:translateY(4px) scaleY(.8)}50%{opacity:.9}100%{opacity:0;transform:translateY(-10px) scaleY(1.1)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbfe8"/><stop offset="1" stop-color="#e8f5fb"/></linearGradient>
+<linearGradient id="gMount" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb6cf"/><stop offset="1" stop-color="#cfdce9"/></linearGradient>
+<linearGradient id="gHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6d684"/><stop offset="1" stop-color="#6aa64f"/></linearGradient>
+<linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c873"/><stop offset="1" stop-color="#5b9441"/></linearGradient>
+<linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc163"/><stop offset="1" stop-color="#5e943c"/></linearGradient>
+<radialGradient id="gLeaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8fd27a"/><stop offset=".6" stop-color="#4f9a45"/><stop offset="1" stop-color="#2f6e2c"/></radialGradient>
+<linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4e321a"/><stop offset=".5" stop-color="#8a5f36"/><stop offset="1" stop-color="#4e321a"/></linearGradient>
+<linearGradient id="gTiger" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e07a17"/><stop offset=".55" stop-color="#f5a23a"/><stop offset=".85" stop-color="#f9d29c"/><stop offset="1" stop-color="#fdf0dc"/></linearGradient>
+<radialGradient id="gTigerHead" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fbbf62"/><stop offset="1" stop-color="#e17c19"/></radialGradient>
+<linearGradient id="gFox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c94a16"/><stop offset=".6" stop-color="#ec7632"/><stop offset="1" stop-color="#f4a467"/></linearGradient>
+<radialGradient id="gFoxHead" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#f4924f"/><stop offset="1" stop-color="#cf531b"/></radialGradient>
+<linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f97cc"/><stop offset="1" stop-color="#86c9ea"/></linearGradient>
+<linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e2b4"/><stop offset="1" stop-color="#d6ba7a"/></linearGradient>
+<radialGradient id="gShell" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#f6eee2"/><stop offset=".6" stop-color="#cdb89f"/><stop offset="1" stop-color="#8f7860"/></radialGradient>
+<radialGradient id="gMeat" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffd3cf"/><stop offset="1" stop-color="#e9918b"/></radialGradient>
+<linearGradient id="gHeron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c6b45"/><stop offset="1" stop-color="#c9a97e"/></linearGradient>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08d52"/><stop offset="1" stop-color="#8a5c2e"/></linearGradient>
+<linearGradient id="gPillar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7e1d15"/><stop offset=".45" stop-color="#cf4a3e"/><stop offset="1" stop-color="#7e1d15"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8eaca"/><stop offset="1" stop-color="#e9cf98"/></linearGradient>
+<linearGradient id="gShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<radialGradient id="gSkin" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fde0c2"/><stop offset="1" stop-color="#e5ab7f"/></radialGradient>
+<linearGradient id="gRabbit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8cfc2"/><stop offset=".5" stop-color="#f3efe8"/><stop offset="1" stop-color="#fffdf9"/></linearGradient>
+<linearGradient id="gDeer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9763a"/><stop offset=".7" stop-color="#d79a5a"/><stop offset="1" stop-color="#f1d2a8"/></linearGradient>
+<linearGradient id="gMonkey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4424"/><stop offset="1" stop-color="#a5714a"/></linearGradient>
+<radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffdf5c"/><stop offset="1" stop-color="#ffb92e"/></radialGradient>
+<linearGradient id="gHorse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d5a32"/><stop offset="1" stop-color="#5d3a1e"/></linearGradient>
+<linearGradient id="gArmor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#78909c"/><stop offset=".5" stop-color="#cfd8dc"/><stop offset="1" stop-color="#607d8b"/></linearGradient>
+<linearGradient id="gWallShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<pattern id="pBrick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#c08a66"/><path d="M0,.5 h40 M0,10.5 h40 M10,0 v10 M30,10 v10" stroke="#93603f" stroke-width="1.2"/></pattern>
+<linearGradient id="gParch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7c0"/><stop offset="1" stop-color="#e3c98e"/></linearGradient>
+</defs></svg>
+<div id="app">
+ <header id="top" class="hide">
+  <button id="bHome">回地圖</button>
+  <span id="who"></span>
+  <button id="bPause" class="pp">暫停</button><button id="bGo" class="pp" disabled>繼續</button>
+  <div class="spdbox"><button id="bSlow">🐢 唸慢一點</button><div class="meter"><div class="bars" id="bars"></div><span id="spd"></span></div><button id="bFast">唸快一點 🐇</button></div>
+  <button id="bVoice">不要語音說明</button>
+  <span id="starBox">★ <b id="starN">0</b></span>
+ </header>
+ <main id="main"></main>
+</div>
+<script>
+"use strict";
+/* ================= 小工具 ================= */
+const $=s=>document.querySelector(s);
+const main=$('#main');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ================= 聲音效果（經過柔化，手機喇叭也不刺耳） ================= */
+let AC=null,MASTER=null;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC}
+function out(){const c=ac();if(!c)return null;if(!MASTER){const g=c.createGain();g.gain.value=.5;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500;let last=lp;try{const comp=c.createDynamicsCompressor();lp.connect(comp);last=comp}catch(e){}g.connect(lp);last.connect(c.destination);MASTER=g}return MASTER}
+function tone(f,d,type,v,when,f2){const c=ac();if(!c)return;const o0=out();const t=c.currentTime+(when||0);const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.18,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(o0);o.start(t);o.stop(t+d+.05)}
+function noise(d,v,when,fq,q){const c=ac();if(!c)return;const o0=out();const t=c.currentTime+(when||0);const len=Math.floor(c.sampleRate*d);const b=c.createBuffer(1,len,c.sampleRate);const a=b.getChannelData(0);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=fq||1500;f.Q.value=q||1;const g=c.createGain();g.gain.value=v||.3;s.connect(f);f.connect(g);g.connect(o0);s.start(t)}
+function sfx(n){
+ switch(n){
+  case'ok':tone(660,.15,'sine',.2);tone(990,.3,'sine',.16,.1);break;
+  case'clap':for(let i=0;i<14;i++)noise(.07,.35,i*.075+Math.random()*.03,1400+Math.random()*600,.9);break;
+  case'fanfare':[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.14,i*.13));break;
+  case'bell':[1047,1319,1568].forEach((f,i)=>tone(f,.7,'sine',.1,i*.14));break;
+  case'bad':tone(330,.2,'sine',.12);tone(262,.3,'sine',.1,.14);break;
+  case'stamp':tone(110,.22,'triangle',.25,0,70);noise(.12,.35,0,300,.7);break;
+  case'roar':tone(130,.9,'triangle',.2,0,80);noise(.8,.25,0,220,.6);break;
+  case'run':for(let i=0;i<10;i++)noise(.05,.3,i*.12,600,2);break;
+  case'whoosh':noise(.7,.35,0,800,.5);break;
+  case'snap':tone(420,.1,'triangle',.18);noise(.1,.4,0,1800,1);break;
+  case'pop':tone(420,.14,'sine',.18,0,880);break;
+ }
+}
+
+/* ================= 語音（可暫停、可調速、自動挑好聽的聲音） ================= */
+const RATES=[0.5,0.6,0.7,0.8,0.95,1.1],RNAME=['最慢','很慢','慢','普通','快','最快'];
+const isAndroid=/Android/i.test(navigator.userAgent);
+let rateIdx=+(store.get('kc9_rate')||2);if(!(rateIdx>=0&&rateIdx<RATES.length))rateIdx=2;
+let voiceOn=true,paused=false;
+const synth=window.speechSynthesis||null;
+const effRate=()=>RATES[rateIdx]*(isAndroid?0.9:1); // Android 的語音本來就比較快
+// ---- 挑聲音：只自動挑「臺灣華語」的聲音；找不到就交給系統預設，避免怪腔調 ----
+let VOICES=[],autoVoice=null,badVoices={};
+let voicePref=store.get('kc9_voice')||'auto';
+function isTW(v){return /zh[-_]TW|zh[-_]Hant|臺灣|台灣|Taiwan/i.test(v.lang+' '+v.name)}
+function isZh(v){return /^zh|cmn|Chinese|中文|國語|普通話|華語/i.test(v.lang+' '+v.name)&&!/HK|yue|粵|Cantonese|香港/i.test(v.lang+' '+v.name)}
+function scoreVoice(v){let s=isTW(v)?50:isZh(v)?10:-999;const n=v.name;
+ if(/Natural|Neural|Premium|Enhanced|增強|優化|高品質/i.test(n))s+=15;
+ if(/Mei-?Jia|美佳|HsiaoChen|曉臻|HsiaoYu|曉雨|Yating|雅婷|Hanhan|涵涵|Google/i.test(n))s+=8;
+ if(/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bad News|Bells|Boing|Bubbles|Cellos|Wobble|Jester|Organ|Trinoids|Whisper|Zarvox|Albert|Fred|Junior|Kathy|Ralph|Superstar|Good News/i.test(n))s-=500; // 怪聲音、玩具聲音
+ return s}
+function loadVoices(){if(!synth)return;try{VOICES=synth.getVoices()||[]}catch(e){VOICES=[]}
+ const ok=VOICES.filter(v=>isTW(v)&&scoreVoice(v)>0&&!badVoices[v.name]).sort((a,b)=>scoreVoice(b)-scoreVoice(a));autoVoice=ok[0]||null}
+if(synth){loadVoices();try{synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):(synth.onvoiceschanged=loadVoices)}catch(e){}}
+function pickVoice(){if(voicePref&&voicePref!=='auto'){const v=VOICES.find(x=>x.name===voicePref&&!badVoices[x.name]);if(v)return v}return autoVoice}
+function fixSay(t){
+ t=String(t).replace(/（[ㄅ-ㄩˊˇˋ˙]+）/g,'').replace(/[「」『』《》]/g,'').replace(/＝/g,'就是');
+ t=t.replace(/使我長/g,'使我掌').replace(/^長，/,'掌，').replace(/為子/g,'衛子').replace(/曰/g,'約').replace(/燕/g,'煙').replace(/＿+/g,'空格').replace(/數支/g,'樹支').replace(/名將/g,'名醬').replace(/將士/g,'醬士').replace(/大將/g,'大醬').replace(/中計/g,'眾計').replace(/丞相/g,'成象').replace(/率/g,'帥').replace(/為何/g,'衛何').replace(/朝(?=[西北東南著])/g,'潮').replace(/彈(?=著?琴|起琴)/g,'談').replace(/放假/g,'放駕').replace(/假/g,'甲');
+ if(t==='長')t='掌';
+ // 去掉會被唸成怪聲音的符號
+ t=t.replace(/[（(]/g,'，').replace(/[）)]/g,'，').replace(/[…⋯～~]+/g,'，').replace(/[／/→←★●○]/g,'，').replace(/[!！]{2,}/g,'！').replace(/，(?=[，。！？])/g,'').replace(/，+/g,'，').replace(/^[，\s]+|[，\s]+$/g,'');
+ return t;
+}
+// 長句子切成短句，避免某些手機唸到一半斷掉或變調
+function splitParts(t){const m=t.match(/[^，。！？；：]+[，。！？；：]?/g)||[t];const r=[];let cur='';m.forEach(p=>{if((cur+p).length>28&&cur){r.push(cur);cur=p}else cur+=p});if(cur)r.push(cur);return r}
+let Q=[],qi=0,qDone=null,gen=0,fallT=null;
+function speakSeq(items,done){stopSpeech();Q=items;qi=0;qDone=done||null;runItem()}
+function say(text,done){speakSeq([{say:text}],done)}
+function stopSpeech(){gen++;clearTimeout(fallT);Q=[];qDone=null;try{synth&&synth.cancel()}catch(e){}}
+function runItem(){
+ const g=gen;clearTimeout(fallT);
+ if(paused)return;
+ if(qi>=Q.length){const d=qDone;qDone=null;Q=[];d&&d();return}
+ const it=Q[qi];
+ const next=()=>{if(g!==gen)return;clearTimeout(fallT);it.end&&it.end();qi++;setTimeout(()=>{if(g===gen)runItem()},it.gap!=null?it.gap:350)};
+ if(it.fn){it.fn();qi++;runItem();return}
+ if(it.wait){fallT=setTimeout(()=>{if(g===gen){qi++;runItem()}},it.wait);return}
+ it.start&&it.start();
+ const txt=fixSay(it.say);
+ if(!synth||!txt){fallT=setTimeout(next,600);return}
+ const parts=splitParts(txt);let pi=0,retry=0;
+ const speakPart=()=>{
+  if(g!==gen)return;
+  if(pi>=parts.length){next();return}
+  let fin=false;const part=parts[pi];
+  const done=()=>{if(fin||g!==gen)return;fin=true;clearTimeout(fallT);pi++;retry=0;setTimeout(speakPart,40)};
+  try{
+   const u=new SpeechSynthesisUtterance(part);u.lang='zh-TW';const v=pickVoice();if(v)u.voice=v;
+   u.rate=effRate();u.pitch=1;u.volume=1;
+   u.onend=done;
+   u.onerror=e=>{if(fin||g!==gen)return;const er=e&&e.error;
+    if(u.voice&&retry<1&&/voice|synthesis|language|unavailable/.test(er||'')){fin=true;clearTimeout(fallT);badVoices[u.voice.name]=1;loadVoices();retry++;setTimeout(speakPart,60);return}
+    done()};
+   u.onstart=()=>{if(fin||g!==gen)return;clearTimeout(fallT);fallT=setTimeout(done,part.length*700/effRate()+5000)};
+   try{synth.resume&&synth.resume()}catch(e){}
+   synth.speak(u);
+   fallT=setTimeout(done,part.length*450/effRate()+3000);
+  }catch(e){fallT=setTimeout(done,1200)}
+ };
+ setTimeout(speakPart,70); // 先停一下再唸，iPhone 才不會吃掉第一句
+}
+function setPause(p){
+ paused=p;$('#bPause').disabled=p;$('#bGo').disabled=!p;$('#bGo').classList.toggle('on',p);
+ if(p){gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}}
+ else{gen++;runItem()}
+}
+// 說明語音（可關掉）；題目、故事一定會唸
+function instr(text,done){if(voiceOn)say(text,done);else{stopSpeech();done&&setTimeout(done,300)}}
+function showSpd(){$('#spd').textContent=RNAME[rateIdx];$('#bars').innerHTML=RATES.map((_,k)=>`<i class="${k<=rateIdx?'on':''}" style="height:${6+k*3}px"></i>`).join('');$('#bSlow').disabled=rateIdx===0;$('#bFast').disabled=rateIdx===RATES.length-1;store.set('kc9_rate',rateIdx)}
+// 換速度：不另外說話，也不打斷流程；正在唸的那一句用新速度重唸，接著照常往下
+function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));showSpd();sfx('pop');
+ if(paused||!Q.length||qi>=Q.length)return;
+ if(Q[qi]&&(Q[qi].wait||Q[qi].fn))return;
+ gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}runItem()}
+$('#bPause').onclick=()=>{if(!paused)setPause(true)};
+$('#bGo').onclick=()=>{if(paused)setPause(false)};
+$('#bSlow').onclick=()=>spdChange(-1);
+$('#bFast').onclick=()=>spdChange(1);
+$('#bVoice').onclick=()=>{voiceOn=!voiceOn;$('#bVoice').textContent=voiceOn?'不要語音說明':'要語音說明';sfx('pop')};
+showSpd();
+
+
+/* ================= 星星、印章、特效 ================= */
+let stars=0;
+function addStar(n){stars+=n||1;$('#starN').textContent=stars}
+const PRAISE=['守住了！','神機妙算！','好計謀！','答對了！','好眼力！','厲害！','太神了！','找到寶物！','漂亮！','一級棒！','真聰明！'];
+function celebrate(){
+ const k=Math.floor(Math.random()*3);
+ sfx(['clap','fanfare','bell'][k]);if(k!==0)setTimeout(()=>sfx('clap'),300);
+ const t=document.createElement('div');t.className='toast';t.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];document.body.appendChild(t);setTimeout(()=>t.remove(),1400);
+ const fx=document.createElement('div');fx.className='fx';
+ const cols=['#ff5252','#ffd54a','#4caf50','#29b6f6','#ab47bc','#ff9800'];
+ for(let i=0;i<34;i++){const s=document.createElement('i');if(k===1||i%3===0)s.className='st';const a=Math.random()*Math.PI*2,r=90+Math.random()*170;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');s.style.background=cols[i%6];fx.appendChild(s)}
+ document.body.appendChild(fx);setTimeout(()=>fx.remove(),1400);
+}
+
+/* ================= 畫圖：角色（三國人物、戰馬、軍隊） ================= */
+const S='stroke="#4a2c14" stroke-width="1.6"';
+const shadow=(rx,cx)=>`<ellipse cx="${cx||0}" cy="1" rx="${rx}" ry="${rx/9}" fill="#000" opacity=".2"/>`;
+function person(o){o=o||{};const robe=o.robe||'#3f6fb0';
+ let hat='',back='';
+ if(o.armor)back=`<path d="M-15,-70 Q-36,-40 -30,-6 Q0,0 30,-6 Q36,-40 15,-70Z" fill="${o.cape||'#a32a22'}" stroke="#3a120e" stroke-width="1.4"/><path d="M-12,-64 Q-24,-38 -20,-10" stroke="#000" stroke-opacity=".2" stroke-width="3" fill="none"/>`;
+ if(o.hat==='crown')hat=`<path d="M-24,-107 L24,-109 L24,-104 L-24,-102Z" fill="#1d1d1d"/><rect x="-8" y="-108" width="16" height="10" rx="2" fill="#1d1d1d"/>`;
+ if(o.hat==='scholar')hat=`<path d="M-8,-98 Q-8,-110 0,-110 Q8,-110 8,-98Z" fill="#2b2b2b"/><path d="M-11,-99 h22" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>`;
+ if(o.hat==='lun')hat=`<path d="M-16,-91 Q-17,-112 0,-113 Q17,-112 16,-91 Q8,-97 0,-97 Q-8,-97 -16,-91Z" fill="#2c4a6e" stroke="#1a2c44" stroke-width="1.2"/><path d="M-10,-108 Q0,-104 10,-108" stroke="#5b7ea8" stroke-width="1.5" fill="none"/><path d="M-14,-92 Q-27,-82 -25,-62 M-11,-92 Q-21,-80 -17,-64" stroke="#2c4a6e" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ if(o.hat==='helmet')hat=`<path d="M-16,-88 Q-17,-109 0,-110 Q17,-109 16,-88 L19,-84 L-19,-84Z" fill="url(#gArmor)" stroke="#2b2b2b" stroke-width="1.2"/><path d="M-16,-92 h32" stroke="#c9a23a" stroke-width="2"/><path d="M-17,-86 L-19,-74 L-13,-76Z M17,-86 L19,-74 L13,-76Z" fill="url(#gArmor)" stroke="#2b2b2b" stroke-width=".8"/><path d="M0,-110 L0,-117" stroke="#555" stroke-width="2"/><path d="M0,-117 Q10,-128 4,-112 Q14,-122 7,-107" fill="${o.plume||'#d32f2f'}"/>`;
+ if(o.hat==='buns')hat=`<circle cx="-11" cy="-100" r="6.5" fill="#1f1a17"/><circle cx="11" cy="-100" r="6.5" fill="#1f1a17"/><path d="M-15,-102 h-3 M15,-102 h3" stroke="#e57373" stroke-width="2"/>`;
+ if(o.hat==='cloth')hat=`<path d="M-15,-92 Q-14,-108 0,-108 Q14,-108 15,-92 Q8,-98 0,-98 Q-8,-98 -15,-92Z" fill="#6d6d6d"/>`;
+ const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="url(#gSkin)" stroke="#9b6b4a" stroke-width=".8"/>`;
+ const sleeve=(x1,y1,x2,y2)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${robe}" stroke-width="13" stroke-linecap="round"/><path d="M${x1},${y1} L${x2},${y2}" stroke="url(#gShade)" stroke-width="13" stroke-linecap="round"/>`;
+ const HP=o.arm==='point'?[43,-80]:o.arm==='up'?[30,-95]:o.arm==='front'?[28,-56]:[25,-33];
+ const armR=o.arm==='point'?sleeve(14,-64,38,-78):o.arm==='up'?sleeve(14,-64,28,-90):o.arm==='front'?sleeve(14,-64,24,-56):sleeve(14,-66,24,-38);
+ let item='';
+ if(o.fan)item=`<g transform="translate(${HP[0]},${HP[1]}) rotate(${o.arm==='down'?-10:20})"><path d="M0,4 L0,-8" stroke="#6b4423" stroke-width="3"/><path d="M0,-8 Q-15,-20 -11,-38 Q0,-45 11,-38 Q15,-20 0,-8Z" fill="#fffdf6" stroke="#b8b0a0" stroke-width="1.2"/><path d="M0,-9 L0,-41 M0,-10 L-8,-35 M0,-10 L8,-35 M0,-10 L-12,-26 M0,-10 L12,-26" stroke="#d9d2c4" stroke-width="1"/></g>`;
+ if(o.broom)item=`<g transform="translate(${HP[0]},${HP[1]}) rotate(28)"><path d="M0,-26 L0,30" stroke="#8a6232" stroke-width="3"/><path d="M-7,30 L7,30 L13,46 L-13,46Z" fill="#d9b45a" stroke="#8a6a2a"/><path d="M-6,34 L-9,45 M0,34 L0,46 M6,34 L9,45" stroke="#a8862f"/></g>`;
+ if(o.spear)item=`<path d="M${HP[0]},${HP[1]+40} L${HP[0]},${HP[1]-60}" stroke="#6b4423" stroke-width="3"/><path d="M${HP[0]-4},${HP[1]-60} L${HP[0]},${HP[1]-74} L${HP[0]+4},${HP[1]-60}Z" fill="#cfd8dc" stroke="#555"/><path d="M${HP[0]},${HP[1]-58} q-5,6 0,10 q5,-4 0,-10" fill="#d32f2f"/>`;
+ if(o.flag)item=`<path d="M${HP[0]},${HP[1]+30} L${HP[0]},${HP[1]-50}" stroke="#6b4423" stroke-width="3"/><path d="M${HP[0]},${HP[1]-50} L${HP[0]+26},${HP[1]-44} L${HP[0]},${HP[1]-34}Z" fill="#c62828" stroke="#7a1a12"/>`;
+ const armor=o.armor?`<path d="M-17,-70 L17,-70 L20,-34 L-20,-34Z" fill="url(#gArmor)" stroke="#2b2b2b" stroke-width="1.2"/>${[-62,-55,-48,-41].map(y=>`<path d="M-17,${y} h34" stroke="#5f6a72" stroke-width="1"/>`).join('')}<ellipse cx="-16" cy="-68" rx="8" ry="5" fill="url(#gArmor)" stroke="#2b2b2b"/><ellipse cx="16" cy="-68" rx="8" ry="5" fill="url(#gArmor)" stroke="#2b2b2b"/><circle cx="0" cy="-52" r="5" fill="#c9a23a" stroke="#6b4e10"/>`:'';
+ const beard=o.beard==='long'?`<path d="M-8,-76 Q-6,-56 0,-52 Q6,-56 8,-76 Q0,-72 -8,-76Z" fill="#2a2420"/><path d="M-9,-79 Q-4,-81 0,-79 Q4,-81 9,-79" stroke="#2a2420" stroke-width="1.8" fill="none"/>`:o.beard?`<path d="M-7,-75 Q0,-64 7,-75 Q0,-71 -7,-75Z" fill="#2a2420"/><path d="M-8,-78 Q-3,-80 0,-78 Q3,-80 8,-78" stroke="#2a2420" stroke-width="1.6" fill="none"/>`:'';
+ return `${shadow(30)}${back}<path d="M-14,-6 h11 v6 h-13Z M3,-6 h11 l2,6 h-13Z" fill="#2a1d14"/>
+${sleeve(-14,-66,-24,-38)}${hand(-25,-33)}
+<path d="M-24,-6 L-16,-72 L16,-72 L24,-6 Q0,-1 -24,-6Z" fill="${robe}" stroke="#2b2b2b" stroke-width="1.6"/>
+<path d="M-24,-6 L-16,-72 L16,-72 L24,-6 Q0,-1 -24,-6Z" fill="url(#gShade)"/>
+<path d="M-16,-72 L4,-40 M0,-72 L-9,-54" stroke="#f6efe0" stroke-width="3" fill="none"/>
+<path d="M-20,-46 Q0,-42 20,-46 L20,-40 Q0,-36 -20,-40Z" fill="#d8b04a" stroke="#8a6a1a" stroke-width=".8"/>${armor}${o.spear||o.flag?item:''}${armR}${hand(HP[0],HP[1])}${o.spear||o.flag?'':item}
+<rect x="-5" y="-76" width="10" height="6" fill="url(#gSkin)"/>
+<ellipse cx="-15" cy="-86" rx="3" ry="4.5" fill="url(#gSkin)" stroke="#9b6b4a" stroke-width=".8"/><ellipse cx="15" cy="-86" rx="3" ry="4.5" fill="url(#gSkin)" stroke="#9b6b4a" stroke-width=".8"/>
+<path d="M-14,-88 Q-14,-102 0,-102 Q14,-102 14,-88 Q14,-72 0,-71 Q-14,-72 -14,-88Z" fill="url(#gSkin)" stroke="#9b6b4a" stroke-width="1.2"/>
+<path d="M-15,-88 Q-15,-104 0,-104 Q15,-104 15,-88 Q10,-97 0,-97 Q-10,-97 -15,-88Z" fill="#1f1a17"/>
+${o.hat?'':`<ellipse cx="0" cy="-105" rx="6" ry="5" fill="#1f1a17"/>`}
+${o.frown?`<path d="M-10,-93 l7,2 M10,-93 l-7,2" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>`:`<path d="M-9,-91 h6 M3,-91 h6" stroke="#2b2118" stroke-width="1.5" stroke-linecap="round"/>`}
+<ellipse cx="-5.5" cy="-87" rx="1.6" ry="2" fill="#1a1a1a"/><ellipse cx="5.5" cy="-87" rx="1.6" ry="2" fill="#1a1a1a"/>
+<path d="M0,-86 Q-1.5,-81 1,-80" stroke="#b07a55" stroke-width="1.1" fill="none"/>
+<circle cx="-8" cy="-81" r="2.4" fill="#f2a08a" opacity=".45"/><circle cx="8" cy="-81" r="2.4" fill="#f2a08a" opacity=".45"/>
+${o.laugh?`<path d="M-5,-78 Q0,-71 5,-78Z" fill="#8a2a1a"/>`:o.smile?`<path d="M-4,-77 Q0,-73 4,-77" stroke="#8a3a2a" stroke-width="1.6" fill="none"/>`:o.wow?`<ellipse cx="0" cy="-76" rx="2.6" ry="3.2" fill="#8a2a1a"/>`:`<path d="M-3,-76 h6" stroke="#8a3a2a" stroke-width="1.5"/>`}
+${beard}${hat}`}
+const kongming=o=>person(Object.assign({robe:'#9fb4c8',hat:'lun',beard:'long',fan:1,smile:1},o||{}));
+const simayi=o=>person(Object.assign({armor:1,robe:'#37474f',cape:'#263238',hat:'helmet',plume:'#212121',beard:'long'},o||{}));
+const simazhao=o=>person(Object.assign({armor:1,robe:'#455a64',cape:'#37474f',hat:'helmet',plume:'#424242'},o||{}));
+const shuSoldier=o=>person(Object.assign({armor:1,robe:'#8d3b2c',cape:'#b23a2a',hat:'helmet'},o||{}));
+const weiSoldier=o=>person(Object.assign({armor:1,robe:'#3f5468',cape:'#2f4458',hat:'helmet',plume:'#1e88e5',spear:1},o||{}));
+const bookboy=o=>person(Object.assign({robe:'#6aa36f',hat:'buns',smile:1},o||{}));
+const sweeper=o=>person(Object.assign({robe:'#8a8170',hat:'cloth',broom:1},o||{}));
+function horse(rider){return `${shadow(62,6)}
+${[[-40,'#6b3f22'],[-26,'#7a4a28'],[30,'#6b3f22'],[44,'#7a4a28']].map(([x,c])=>`<path d="M${x-5},-52 L${x-4},-6 L${x+4},-6 L${x+5},-52Z" fill="${c}"/><rect x="${x-6}" y="-7" width="12" height="7" rx="2" fill="#2b1d14"/>`).join('')}
+<path d="M-48,-66 Q-70,-60 -66,-24 Q-60,-46 -48,-54Z" fill="#3a2414"/>
+${rider?`<g transform="translate(-2,-54) scale(.92)">${rider}</g>`:''}
+<path d="M-50,-66 Q-50,-86 -10,-86 Q30,-88 46,-76 Q54,-60 40,-48 Q0,-40 -40,-46 Q-54,-50 -50,-66Z" fill="url(#gHorse)" stroke="#3a2414" stroke-width="1.6"/>
+<path d="M30,-78 L50,-114 Q58,-122 66,-116 L84,-96 Q88,-88 80,-86 L66,-92 L52,-64Z" fill="url(#gHorse)" stroke="#3a2414" stroke-width="1.6"/>
+<path d="M32,-80 L50,-114 L56,-118 L40,-80Z" fill="#2b1a0e"/>
+<path d="M58,-120 L60,-130 L64,-120Z" fill="#7a4a28" stroke="#3a2414"/>
+<circle cx="66" cy="-108" r="2.4" fill="#111"/><circle cx="66.6" cy="-108.6" r=".7" fill="#fff"/><circle cx="82" cy="-92" r="1.6" fill="#2b1a0e"/>
+${rider?`<path d="M-14,-86 Q0,-94 16,-86 L18,-70 L-16,-70Z" fill="#a32a22" stroke="#4a1410"/><path d="M-16,-72 h34" stroke="#d8b04a" stroke-width="2"/>`:`<path d="M-12,-86 Q0,-92 14,-86 L16,-74 L-14,-74Z" fill="#7a2a1a"/>`}
+<path d="M66,-100 L78,-90" stroke="#3a2414" stroke-width="1.2"/>`}
+function soldierMini(c){return `<path d="M5,4 L5,-30" stroke="#6b4423" stroke-width="1.6"/><path d="M3,-30 L5,-36 L7,-30Z" fill="#cfd8dc"/><path d="M-6,0 L-5,-18 L5,-18 L6,0Z" fill="${c||'#3f5468'}"/><rect x="-5" y="-18" width="10" height="8" fill="#90a4ae"/><circle cx="0" cy="-22" r="4.6" fill="#f1c9a0"/><path d="M-5,-23 Q0,-31 5,-23Z" fill="#78909c"/>`}
+function army(x,y,cols,rows,s,c,gap){gap=gap||14;let r='';for(let j=rows-1;j>=0;j--){const sc=s*(1-j*.09);for(let i=0;i<cols;i++)r+=`<g transform="translate(${x+i*gap*sc+(j%2)*gap*sc/2},${y-j*9*s}) scale(${sc})">${soldierMini(c)}</g>`}return r}
+function banner(x,y,h,ch,col){return `<path d="M${x},${y} L${x},${y-h}" stroke="#5a3a1e" stroke-width="2.5"/><path d="M${x},${y-h} L${x+26},${y-h} Q${x+22},${y-h+12} ${x+26},${y-h+24} L${x},${y-h+24}Z" fill="${col}" stroke="#3a1a10" stroke-width="1"/><text x="${x+12}" y="${y-h+18}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Kaiti TC,BiauKai,DFKai-SB,serif">${ch}</text>`}
+function qin(x,y,s){return `<g transform="translate(${x},${y}) scale(${s||1})"><rect x="-38" y="-14" width="76" height="14" rx="2" fill="#7a4a24" stroke="#3a2414"/><path d="M-34,-14 L-36,0 M34,-14 L36,0" stroke="#3a2414" stroke-width="3"/><path d="M-34,-20 L34,-22 L36,-16 L-36,-14Z" fill="#2b1a10"/>${[-19,-18,-17].map(yy=>`<path d="M-30,${yy} L30,${yy-1.5}" stroke="#e8d9b0" stroke-width=".7"/>`).join('')}</g>`}
+function incense(x,y){return `<path d="M${x-7},${y} L${x-5},${y-10} L${x+5},${y-10} L${x+7},${y}Z" fill="#5d4037"/><ellipse cx="${x}" cy="${y-10}" rx="6" ry="2" fill="#8d6e63"/><g class="a-smoke"><path d="M${x},${y-12} q-6,-10 0,-20 q6,-10 0,-20" stroke="#cfd8dc" stroke-width="2.5" fill="none" opacity=".8"/></g>`}
+function notes(x,y){return `<g class="a-bob"><text x="${x}" y="${y}" font-size="16" fill="#5b3a1e">♪</text><text x="${x+16}" y="${y-12}" font-size="13" fill="#5b3a1e">♫</text></g>`}
+function dust(x,y,w){return `<g class="a-bob" opacity=".7"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.35}" fill="#e0cba0"/><ellipse cx="${x+w*.6}" cy="${y-6}" rx="${w*.6}" ry="${w*.3}" fill="#e8d6b0"/></g>`}
+
+/* 放置角色：x,y 位置；s 大小；flip 面向左 */
+function P(x,y,s,content,o){o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?label(x+(o.lx||0),y+(o.ly||16),o.lab):''}</g>`}
+function label(x,y,t){const w=t.length*15+14;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="#fff" stroke="#5a1f17" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2010">${t}</text></g>`}
+function bubble(x,y,w,lines,tx,ty,o){o=o||{};const h=lines.length*21+14;
+ const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-12},${y+h-2} L${tx},${ty} L${x+12},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
+ return `<g class="a-pop" style="animation-delay:${o.delay||0}s">${tail}<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="${o.think?18:12}" fill="#fff" stroke="#555" stroke-width="2"/><path d="M${x-10},${y+h-1} L${x+10},${y+h-1}" stroke="#fff" stroke-width="4"/>${lines.map((l,i)=>`<text x="${x}" y="${y+25+i*21}" text-anchor="middle" font-size="16" font-weight="800" fill="${o.col||'#333'}">${l}</text>`).join('')}</g>`}
+
+/* 背景 */
+function sky(){return `<rect width="400" height="250" fill="url(#gSky)"/><g fill="#fff" opacity=".85"><ellipse cx="70" cy="34" rx="28" ry="8"/><ellipse cx="88" cy="28" rx="16" ry="8"/><ellipse cx="300" cy="24" rx="22" ry="6"/></g>`}
+function plainBg(){return sky()+`<path d="M0,140 L50,100 L100,128 L160,88 L220,130 L280,96 L340,126 L400,104 L400,160 L0,160Z" fill="url(#gMount)"/>
+<path d="M0,150 Q100,138 200,148 T400,146 L400,250 L0,250Z" fill="url(#gSand)"/>
+<path d="M0,190 Q120,176 240,192 T400,188" stroke="#cdb47e" stroke-width="3" fill="none"/>`}
+function tentBg(){return `<rect width="400" height="250" fill="#e9d6ad"/><path d="M0,0 L200,-10 L400,0 L400,40 Q200,70 0,40Z" fill="#c9a56a"/>
+${[40,120,200,280,360].map(x=>`<path d="M${x},20 Q${x+8},120 ${x},214" stroke="#cbb07e" stroke-width="3" fill="none"/>`).join('')}
+<rect x="10" y="40" width="14" height="176" fill="#7a4a24"/><rect x="376" y="40" width="14" height="176" fill="#7a4a24"/>
+${banner(30,150,90,'蜀','#c62828')}${banner(362,150,90,'蜀','#c62828')}
+<rect y="214" width="400" height="36" fill="url(#gFloor)"/>
+<path d="M120,214 L136,170 L264,170 L280,214Z" fill="#8a5a2e" stroke="#4a2c14"/><path d="M140,168 L260,168 L254,150 L146,150Z" fill="#f3e2b8" stroke="#8a6a3a"/>
+<path d="M160,156 q20,-6 40,2 t40,-2 M170,162 h20 M215,160 q10,3 25,0" stroke="#8a5a2e" stroke-width="1.5" fill="none"/>`}
+function cityBg(o){o=o||{};const gate=o.open?`<path d="M168,215 L168,168 Q200,138 232,168 L232,215Z" fill="#2b1a10"/><path d="M168,215 L150,212 L150,170 L168,168Z M232,215 L250,212 L250,170 L232,168Z" fill="#6b3f22" stroke="#3a2414"/>`:`<path d="M168,215 L168,168 Q200,138 232,168 L232,215Z" fill="#7a4a24" stroke="#3a2414" stroke-width="2"/><path d="M200,152 L200,215" stroke="#3a2414" stroke-width="2"/>${[175,185,195,205,215,225].map(x=>`<circle cx="${x}" cy="190" r="1.8" fill="#d8b04a"/>`).join('')}`;
+ return sky()+`<path d="M0,150 L60,118 L110,140 L170,108 L230,140 L300,112 L400,140 L400,160 L0,160Z" fill="url(#gMount)"/>
+<rect y="200" width="400" height="50" fill="url(#gSand)"/>
+<rect x="0" y="120" width="400" height="95" fill="url(#pBrick)"/><rect x="0" y="120" width="400" height="95" fill="url(#gWallShade)"/>
+${Array.from({length:20},(_,i)=>`<rect x="${i*20+2}" y="110" width="12" height="11" fill="#b77b58" stroke="#8a5a3e"/>`).join('')}
+<rect x="0" y="120" width="400" height="4" fill="#8a5a3e"/>
+<path d="M150,215 L150,160 Q200,120 250,160 L250,215Z" fill="#8a5a3e"/>${gate}
+<path d="M96,50 Q200,8 304,50 L292,56 Q200,22 108,56Z" fill="#37474f" stroke="#1c262b" stroke-width="1.5"/><path d="M90,52 Q80,46 78,40 M310,52 Q320,46 322,40" stroke="#37474f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="108" y="54" width="184" height="8" fill="#8e2a1e"/>
+<rect x="114" y="62" width="9" height="58" fill="url(#gPillar)"/><rect x="277" y="62" width="9" height="58" fill="url(#gPillar)"/>
+<rect x="176" y="57" width="48" height="12" rx="2" fill="#2f4f4f" stroke="#d8b04a" stroke-width="1.5"/><text x="200" y="67" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd54a">西城</text>
+${o.flags?banner(20,112,52,'蜀','#c62828')+banner(370,112,52,'蜀','#c62828'):''}`}
+function towerRail(){return `<rect x="108" y="108" width="184" height="4" fill="#8e2a1e"/>${Array.from({length:12},(_,i)=>`<rect x="${112+i*15.5}" y="111" width="3" height="9" fill="#8e2a1e"/>`).join('')}`}
+function roadBg(){return sky()+`<path d="M0,150 L70,92 L130,140 L200,80 L270,138 L340,96 L400,130 L400,170 L0,170Z" fill="url(#gMount)"/>
+<path d="M0,160 Q100,140 200,156 T400,150 L400,250 L0,250Z" fill="url(#gHill1)"/>
+<path d="M180,250 Q200,200 230,170 Q250,150 300,140" stroke="#d8c08a" stroke-width="30" fill="none"/>`}
+function bigLabel(x,y,t,c){return `<text x="${x}" y="${y}" text-anchor="middle" font-size="26" font-weight="900" fill="${c}" stroke="#fff" stroke-width="5" paint-order="stroke">${t}</text>`}
+
+/* ================= 場景 ================= */
+const onTower=(who,extra)=>P(200,124,.6,who)+(extra||'')+towerRail();
+const SC={
+ jieting:()=>tentBg()+P(130,215,1,kongming({arm:'down',smile:0,frown:1}),{lab:'孔明'})+P(290,215,.9,shuSoldier({arm:'front'}),{flip:1,lab:'士兵'})+bubble(290,26,150,['報告丞相！','街亭失守了！'],285,100,{col:'#c0392b'}),
+ dispatch:()=>tentBg()+P(115,215,1,kongming({arm:'point'}),{lab:'孔明'})+P(240,215,.72,shuSoldier({spear:1}),{cls:'a-run'})+P(290,215,.72,shuSoldier({flag:1}),{cls:'a-run2'})+P(340,215,.72,shuSoldier({spear:1}),{cls:'a-run3'})+label(300,236,'蜀國士兵')+bubble(165,14,170,['你們去誘敵，','你們去埋伏！'],150,92),
+ danger:()=>plainBg()+`<g class="a-inR">`+army(150,196,14,4,1.05,'#3f5468',16)+banner(178,150,64,'魏','#1565c0')+banner(310,150,64,'魏','#1565c0')+dust(385,186,28)+`</g>`+P(70,228,.9,shuSoldier({arm:'point'}),{lab:'探子',ly:12})+bubble(130,16,220,['司馬懿帶著十五萬大軍','殺過來了！'],80,110,{col:'#c0392b'})+label(270,238,'魏國大軍'),
+ order:()=>cityBg()+onTower(kongming({arm:'point'}))+label(200,138,'孔明')+P(70,226,.72,shuSoldier({flag:1}),{cls:'a-wig'})+P(330,226,.72,shuSoldier({flag:1}),{flip:1,cls:'a-wig'})+label(330,240,'把旗子收起來')+bubble(330,58,130,['旗子藏起來！','不准喧鬧！'],250,80,{col:'#8a1a10'}),
+ gate:()=>cityBg({open:1})+onTower(kongming({arm:'down'}))+label(200,138,'孔明')+P(95,226,.72,sweeper(),{cls:'a-wig'})+P(300,226,.72,sweeper(),{flip:1,cls:'a-wig'})+P(352,228,.66,sweeper(),{cls:'a-wig'})+label(110,240,'扮成百姓的士兵'),
+ tower:()=>`<g transform="translate(-200,-20) scale(2)">`+cityBg({open:1})+P(150,120,.45,bookboy())+P(250,120,.45,bookboy(),{flip:1})+P(200,136,.56,kongming({arm:'front',fan:0}))+qin(200,117,.62)+incense(236,108)+towerRail()+notes(238,76)+`</g>`+label(200,236,'孔明')+label(96,236,'書僮')+label(304,236,'書僮'),
+ see:()=>cityBg({open:1})+P(200,136,.56,kongming({arm:'front',fan:0}))+qin(200,117,.62)+towerRail()+notes(232,82)+P(300,226,.55,sweeper(),{cls:'a-wig'})+P(78,246,.72,horse(simayi({arm:'point'})),{lab:'司馬懿',ly:-4})+bubble(80,58,150,['咦？城門大開，','孔明還在彈琴？'],95,118),
+ suspect:()=>cityBg({open:1})+P(200,136,.56,kongming({arm:'front',fan:0}))+qin(200,117,.62)+towerRail()+P(105,252,1.25,simayi({frown:1}),{lab:'司馬懿',ly:-14})+bubble(300,130,170,['孔明一向謹慎，','城裡一定有埋伏！'],170,140,{think:1,col:'#263238'}),
+ son:()=>plainBg()+army(250,170,10,2,.7,'#3f5468',14)+P(120,222,1,simayi({frown:1}),{lab:'司馬懿'})+P(285,222,.95,simazhao({arm:'point'}),{flip:1,lab:'司馬昭'})+bubble(270,14,190,['父親，莫非城裡','根本沒有士兵？'],275,98),
+ retreat:()=>roadBg()+`<g class="a-runL">`+army(130,222,12,3,1,'#3f5468',16)+banner(150,186,60,'魏','#1565c0')+banner(270,186,60,'魏','#1565c0')+P(330,240,.62,horse(simayi()),{flip:1})+`</g>`+label(200,240,'魏軍撤退')+bubble(90,20,150,['快撤退！','趕快撤退！'],150,100),
+ laugh:()=>cityBg({open:1})+onTower(kongming({arm:'up',laugh:1}))+label(200,138,'孔明')+P(90,226,.8,shuSoldier({wow:1}),{lab:'將士'})+P(320,226,.8,shuSoldier({wow:1}),{flip:1})+bubble(320,58,110,['哈哈哈！'],240,84)+bubble(70,62,70,['？？'],88,140),
+ explain:()=>tentBg()+P(135,215,1,kongming({arm:'point'}),{lab:'孔明'})+P(285,215,.9,shuSoldier({wow:1}),{flip:1,lab:'將士'})+bubble(150,10,190,['我實在是','迫不得已呀！'],150,92),
+ praise:()=>tentBg()+P(200,215,1,kongming({arm:'up'}),{lab:'孔明'})+P(80,215,.85,shuSoldier({smile:1}))+P(320,215,.85,shuSoldier({smile:1}),{flip:1})+label(320,236,'將士')+bubble(320,30,140,['丞相真是','神機妙算！'],300,110),
+ moral:()=>cityBg({open:1,flags:1})+onTower(kongming({arm:'up'}))+`<rect x="60" y="146" width="280" height="46" rx="8" fill="#fff8e3" stroke="#c0392b" stroke-width="4"/>`+bigLabel(200,178,'知彼知己，百戰不殆','#c0392b'),
+};
+/* ================= 字詞寶箱：每個詞語專用的圖 ================= */
+const bee=(x,y,d)=>`<g class="a-bob" style="animation-delay:${d||0}s"><g transform="translate(${x},${y})"><ellipse cx="-2" cy="-7" rx="4.5" ry="3" fill="#e3f2fd" opacity=".9" stroke="#90a4ae" stroke-width=".6"/><ellipse cx="4" cy="-7" rx="4.5" ry="3" fill="#e3f2fd" opacity=".9" stroke="#90a4ae" stroke-width=".6"/><ellipse rx="8" ry="5.5" fill="#ffca28" stroke="#3a2a10"/><path d="M-3,-5 v10 M2,-5 v10" stroke="#3a2a10" stroke-width="2"/><circle cx="7" cy="-1" r="1.3" fill="#111"/></g></g>`;
+const rock=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-46,0 Q-50,-34 -22,-50 Q8,-62 32,-42 Q52,-22 46,0Z" fill="#9e9a8f" stroke="#5a574e" stroke-width="2"/><path d="M-30,-30 Q-14,-44 6,-44" stroke="#c9c5ba" stroke-width="4" fill="none"/></g>`;
+const bush=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="-22" cy="-16" r="18" fill="url(#gLeaf)"/><circle cx="22" cy="-16" r="18" fill="url(#gLeaf)"/><circle cx="0" cy="-26" r="22" fill="url(#gLeaf)"/></g>`;
+const sack=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s||1})"><path d="M-15,0 Q-19,-24 -8,-30 L8,-30 Q19,-24 15,0Z" fill="#dcc08f" stroke="#7a5a2a" stroke-width="1.4"/><path d="M-8,-30 Q0,-37 8,-30" stroke="#7a5a2a" fill="none" stroke-width="1.6"/><text y="-10" text-anchor="middle" font-size="11" font-weight="900" fill="#7a3a10">糧</text></g>`;
+const arrow=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return `<path d="M${x1},${y1} L${x2},${y2}" stroke="${c||'#c62828'}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2 8"/><path d="M${x2},${y2} L${x2-h*Math.cos(a-.5)},${y2-h*Math.sin(a-.5)} L${x2-h*Math.cos(a+.5)},${y2-h*Math.sin(a+.5)}Z" fill="${c||'#c62828'}"/>`};
+const sweat=(x,y)=>`<path d="M${x},${y} q-5,8 0,11 q5,-3 0,-11Z" fill="#64b5f6" stroke="#1e88e5" stroke-width=".8"/>`;
+const shout=(x,y,f)=>`<path d="M${x},${y-10} q${f*8},10 0,20 M${x+f*7},${y-16} q${f*12},16 0,32" stroke="#e53935" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+const heart=(x,y,s)=>`<g class="a-beat"><path transform="translate(${x},${y}) scale(${s||1})" d="M0,6 C-14,-4 -12,-18 -3,-16 C0,-15 0,-12 0,-11 C0,-12 0,-15 3,-16 C12,-18 14,-4 0,6Z" fill="#e53935" stroke="#7a1010"/></g>`;
+const word=(x,y,t,c,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz||18}" font-weight="900" fill="${c||'#c62828'}" stroke="#fff" stroke-width="4" paint-order="stroke">${t}</text>`;
+function store9(x,y){return `<g transform="translate(${x},${y})"><rect x="-44" y="-56" width="88" height="56" fill="#c8a27a" stroke="#5a3a1e" stroke-width="2"/><path d="M-54,-54 L0,-82 L54,-54Z" fill="#5d4037" stroke="#3a2414" stroke-width="2"/><rect x="-14" y="-34" width="28" height="34" fill="#4e342e"/><rect x="-20" y="-74" width="40" height="13" rx="2" fill="#fff8e3" stroke="#5a3a1e"/><text y="-64" text-anchor="middle" font-size="10" font-weight="900" fill="#5a1f17">糧倉</text></g>`}
+function carrier(){return shuSoldier({arm:'up'})+`<g transform="translate(16,-104)">${sack(0,0,1.1)}</g>`}
+
+Object.assign(SC,{
+ w_diaodu:()=>tentBg()+P(105,215,1,kongming({arm:'point'}),{lab:'孔明'})+arrow(150,118,250,92)+arrow(150,130,270,150)+arrow(150,142,255,206)
+  +P(285,120,.48,shuSoldier({spear:1}))+label(330,82,'去誘敵')+P(305,178,.48,shuSoldier({spear:1}))+label(352,140,'去埋伏')+P(290,236,.48,shuSoldier({flag:1}))+label(345,214,'去修路'),
+ w_youdi:()=>roadBg()+bush(48,232,1.3)+`<g>`+P(40,214,.5,shuSoldier({spear:1}))+`</g>`+bush(30,240,1)+label(52,236,'埋伏')
+  +P(150,236,.72,shuSoldier({flag:1,arm:'up'}),{flip:1,cls:'a-bob',lab:'誘敵的士兵',ly:4})+bubble(150,30,130,['來追我呀！'],150,140)
+  +P(285,236,.7,weiSoldier({frown:1}),{flip:1})+P(345,236,.66,weiSoldier({frown:1}),{flip:1})+label(318,238,'敵人上當了')+arrow(268,182,200,182),
+ w_maifu:()=>roadBg()+P(70,222,.62,shuSoldier({spear:1}))+rock(70,236,1.15)+P(335,222,.62,shuSoldier({spear:1}),{flip:1})+rock(335,236,1.15)
+  +label(70,238,'躲起來的士兵')+label(335,238,'躲起來的士兵')+`<g class="a-march">`+P(185,212,.55,weiSoldier())+P(225,214,.55,weiSoldier())+`</g>`+label(205,232,'敵人')+bubble(200,20,180,['等敵人走過來，','再突然衝出去！'],120,120),
+ w_beixu:()=>plainBg()+store9(310,212)+[[272,212],[290,212],[350,212],[260,196]].map(([x,y])=>sack(x,y,.9)).join('')+P(110,222,.75,carrier(),{cls:'a-march'})+P(185,222,.7,carrier(),{cls:'a-march'})
+  +label(310,234,'先把糧草存起來')+bubble(110,20,190,['先準備好，','需要時就有得用！'],120,104),
+ w_fengyong:()=>plainBg()+`<path d="M40,150 L40,60" stroke="#6b4423" stroke-width="7"/><path d="M40,70 Q70,62 92,70" stroke="#6b4423" stroke-width="5"/><ellipse cx="80" cy="92" rx="16" ry="20" fill="#e0a83a" stroke="#7a5a1a" stroke-width="2"/><path d="M66,86 h28 M65,96 h30 M68,106 h24" stroke="#7a5a1a"/>`
+  +[[120,80],[140,100],[160,70],[175,110],[190,88],[150,125],[205,72],[125,60]].map(([x,y],k)=>bee(x,y,k*.15)).join('')+label(110,140,'蜜蜂一大群')
+  +`<g class="a-inR">`+army(215,214,10,4,1,'#3f5468',16)+banner(240,170,56,'魏','#1565c0')+`</g>`+label(300,240,'大軍一大群湧過來'),
+ w_jinghuang:()=>cityBg()+`<g class="a-shake">`+P(95,226,.82,sweeper({wow:1,arm:'up',broom:0}))+sweat(80,140)+sweat(112,136)+`</g>`+`<g class="a-shake">`+P(200,226,.82,shuSoldier({wow:1,arm:'up'}))+sweat(212,132)+`</g>`+`<g class="a-shake">`+P(305,226,.82,bookboy({wow:1,arm:'up',smile:0}),{flip:1})+sweat(292,146)+`</g>`
+  +word(150,150,'！！')+word(258,140,'！？')+bubble(200,18,170,['怎麼辦？怎麼辦？'],200,96),
+ w_gangwei:()=>cityBg()+[70,160,250,340].map(x=>`<ellipse cx="${x}" cy="121" rx="22" ry="5" fill="#ffd54a" stroke="#c49000" stroke-width="2"/>`).join('')+[70,160,250,340].map(x=>P(x,121,.62,shuSoldier({spear:1}))).join('')
+  +label(70,190,'崗位')+label(160,190,'崗位')+label(250,190,'崗位')+label(340,190,'崗位')+word(200,236,'每個人守好自己的位置','#5a1f17',17),
+ w_xuannao:()=>tentBg()+P(90,215,.85,shuSoldier({laugh:1,arm:'up'}))+shout(118,100,1)+P(175,215,.85,shuSoldier({wow:1,arm:'point'}))+shout(208,112,1)+P(260,215,.85,sweeper({laugh:1,broom:0,arm:'up'}),{flip:1})+shout(236,104,-1)+P(340,215,.85,bookboy({wow:1,arm:'up'}),{flip:1})+shout(316,110,-1)
+  +`<g class="a-bob">`+word(130,50,'哇啦哇啦！')+word(290,60,'吵吵鬧鬧！','#e65100')+`</g>`+label(200,238,'大聲吵鬧'),
+ w_tangruo:()=>cityBg({open:1})+P(110,226,.85,sweeper(),{cls:'a-wig'})+bubble(270,22,230,['倘若（如果）魏軍來了，','還是繼續低頭掃地。'],150,120,{think:1,col:'#1f4f8a'})
+  +`<g transform="translate(250,140)"><rect x="-58" y="-12" width="116" height="62" rx="8" fill="#fff" stroke="#555" stroke-width="2"/>`+army(-45,44,6,2,.75,'#3f5468',13)+banner(-10,40,40,'魏','#1565c0')+`</g>`+label(250,215,'想像：如果……'),
+ w_qiding:()=>tentBg()+`<rect x="70" y="150" width="260" height="64" rx="8" fill="#a8322a" opacity=".85"/>`+P(200,232,1.05,kongming({arm:'front',fan:0}))+qin(200,190,1.05)+incense(310,206)
+  +notes(270,92)+notes(110,100)+`<g opacity=".7"><path d="M120,140 q10,-6 20,0 t20,0 M260,140 q10,-6 20,0 t20,0" stroke="#5b7ea8" stroke-width="2.5" fill="none"/></g>`+label(200,240,'很平靜，很輕鬆'),
+ w_pangruo:()=>cityBg({open:1})+army(255,200,10,4,1,'#3f5468',15)+banner(280,150,52,'魏','#1565c0')+P(280,236,.6,weiSoldier({wow:1}),{flip:1})+bubble(330,40,120,['他都不怕？'],300,130)
+  +P(110,240,1.05,sweeper({smile:1}),{cls:'a-wig'})+label(120,30,'好像旁邊沒有人一樣'),
+ w_jinshen:()=>sky()+`<path d="M0,150 L80,120 L160,150Z M240,150 L330,118 L400,150Z" fill="url(#gMount)"/><rect x="0" y="150" width="130" height="100" fill="url(#gSand)"/><rect x="270" y="150" width="130" height="100" fill="url(#gSand)"/><rect x="130" y="150" width="140" height="100" fill="#3e2c22"/><path d="M130,150 L130,250 M270,150 L270,250" stroke="#2a1d14" stroke-width="4"/>
+  <rect x="120" y="146" width="160" height="10" rx="5" fill="#8a5a2e" stroke="#4a2c14"/>`+P(200,148,.78,person({robe:'#6d8fa8',frown:1,arm:'up'}),{cls:'a-bob'})+word(200,24,'一步一步慢慢走','#1f4f8a',18)+label(200,236,'做事很小心')+sweat(178,62),
+ w_chetui:()=>roadBg()+`<g class="a-runL">`+army(160,222,10,3,1,'#3f5468',16)+banner(180,186,56,'魏','#1565c0')+`</g>`+`<path d="M330,120 L230,120 L230,100 L180,135 L230,170 L230,150 L330,150Z" fill="#ffd54a" stroke="#c49000" stroke-width="3"/>`+word(275,142,'往後退','#5a1f17',17)+label(200,240,'軍隊往後退走'),
+ w_jinghun:()=>tentBg()+P(200,226,1.2,shuSoldier({wow:1,arm:'front'}),{cls:'a-shake'})+heart(232,168,1.6)+sweat(178,92)+sweat(226,88)+word(320,90,'撲通！','#e53935',22)+word(320,120,'撲通！','#e53935',18)+bubble(90,30,130,['剛剛好可怕…'],150,92),
+ w_pobude:()=>cityBg({open:1})+P(200,124,.6,kongming({arm:'front',frown:1}))+towerRail()+army(20,236,12,3,.9,'#3f5468',14)+P(320,226,.6,shuSoldier())+P(360,226,.6,shuSoldier())
+  +label(90,230,'魏軍十五萬')+label(340,236,'蜀軍兩千五百')+bubble(300,20,180,['沒有別的辦法，','只好這樣做了！'],230,80),
+ w_shenji:()=>tentBg()+`<g class="a-sun" opacity=".55">${Array.from({length:12},(_,k)=>`<path d="M200,120 L${200+Math.cos(k*Math.PI/6)*170},${120+Math.sin(k*Math.PI/6)*170}" stroke="#ffd54a" stroke-width="10"/>`).join('')}</g>`
+  +P(200,215,1.05,kongming({arm:'up',smile:1}),{lab:'孔明'})+P(70,215,.8,shuSoldier({wow:1}))+P(330,215,.8,shuSoldier({wow:1}),{flip:1})+word(200,32,'計謀像神一樣高明！','#c62828',20)+bubble(330,58,110,['太厲害了！'],330,120),
+});
+
+function svg(c,cls){return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" class="${cls||''}">${c}</svg>`}
+function icon(c,vb){return `<svg viewBox="${vb}">${c}</svg>`}
+const IC={
+ kongming:()=>icon(kongming({arm:'down'}),'-44 -130 90 134'),
+ simayi:()=>icon(simayi(),'-44 -132 88 136'),
+ bookboy:()=>icon(bookboy(),'-40 -114 80 118'),
+ soldier:()=>icon(shuSoldier({spear:1}),'-44 -148 90 152'),
+ sweeper:()=>icon(sweeper(),'-40 -112 90 162'),
+ horse:()=>icon(horse(),'-76 -136 170 140'),
+ flag:(ch,col)=>icon(`<path d="M14,96 L14,6" stroke="#5a3a1e" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="6" r="5" fill="#d8b04a"/><path d="M17,10 L88,10 Q80,32 88,54 L17,54Z" fill="${col||'#c62828'}" stroke="#5a1a10" stroke-width="2"/><text x="50" y="44" text-anchor="middle" font-size="36" font-weight="900" fill="#fff" font-family="Kaiti TC,BiauKai,DFKai-SB,serif">${ch}</text>`,'0 0 100 100'),
+ castle:(ok)=>icon(`<rect x="8" y="40" width="84" height="44" fill="url(#pBrick)" stroke="#5a3a1e" stroke-width="2"/>${[10,26,42,58,74].map(x=>`<rect x="${x}" y="32" width="10" height="9" fill="#b77b58" stroke="#5a3a1e"/>`).join('')}<path d="M40,84 L40,62 Q50,52 60,62 L60,84Z" fill="#2b1a10"/>${ok?`<path d="M50,32 L50,4" stroke="#5a3a1e" stroke-width="3"/><path d="M50,4 L74,10 L50,18Z" fill="#c62828"/>`:''}`,'0 0 100 90'),
+ seal:(ch)=>IC.flag(ch),
+};
+
+/* ================= 故事資料（白話） ================= */
+const K9_STORY=[
+ {sc:'jieting',L:['三國時代，蜀國的丞相孔明，正帶兵和魏國打仗。','有一天，傳來壞消息：重要的街亭，被魏軍搶走了！']},
+ {sc:'dispatch',L:['孔明馬上調度兵馬：有的去引誘敵人，有的去修路，有的埋伏在山谷裡。','最後，孔明自己帶著五千名士兵，到西城縣搬運糧草。']},
+ {sc:'danger',sfx:'run',L:['忽然，探子跑來報告：「司馬懿帶著十五萬大軍，朝西城殺過來了！」','這時候，孔明身邊沒有大將，城裡只剩下兩千五百名士兵。','大家聽了，都嚇得驚慌失措。']},
+ {sc:'order',L:['孔明登上城樓一看，遠處塵土飛揚，魏軍果然分成兩路殺過來了。','孔明下命令：把旗子全部藏起來，每個人守好崗位，不准隨便走動，也不准大聲說話。']},
+ {sc:'gate',L:['孔明又叫士兵把四座城門全部打開，','每座城門派二十名士兵，打扮成老百姓，低著頭掃街道。','孔明說：「魏軍來了，也不可以亂動，我自有辦法。」']},
+ {sc:'tower',sfx:'bell',L:['孔明披上外衣，戴上頭巾，帶著兩個書僮和一張琴，','坐在城門上的樓臺，點上香，輕輕鬆鬆的彈起琴來。']},
+ {sc:'see',L:['司馬懿的先鋒部隊來到城下，看到這個樣子，都不敢前進。','司馬懿親自騎馬來看，只見孔明坐在城樓上，笑容滿面的彈琴。','城門大開，二十多個百姓低著頭掃地，好像旁邊沒有人一樣。']},
+ {sc:'suspect',L:['司馬懿越看越覺得可疑。','他想：「孔明平生最謹慎，從來不冒險。城門大開，裡面一定有埋伏！」','於是，他下令全軍撤退。']},
+ {sc:'son',L:['他的兒子司馬昭問：「莫非孔明根本沒有士兵，故意擺出這個樣子？」','司馬懿說：「孔明一生謹慎，不會輕易冒險。我們如果攻進去，一定會中計。還是趕快撤退吧！」']},
+ {sc:'retreat',sfx:'run',L:['就這樣，魏軍兩路人馬，全部撤走了。']},
+ {sc:'laugh',L:['孔明看到魏軍走遠了，拍手大笑。','將士們都嚇呆了，問：「司馬懿是魏國名將，帶著十五萬精兵，為什麼一看到丞相，就馬上退兵？」']},
+ {sc:'explain',L:['孔明說：「司馬懿知道我平生謹慎，不會冒險。他看到這個樣子，就懷疑有埋伏，所以退兵了。」','「我也不是想冒險，實在是迫不得已呀！」']},
+ {sc:'praise',sfx:'bell',L:['大家聽了，都佩服得不得了，說：「丞相真是神機妙算！」']},
+ {sc:'moral',sfx:'bell',L:['孔明了解敵人，也了解自己，所以能打勝仗。','這就是「知彼知己，百戰不殆」。']},
+];
+function scene(p,cls){return svg(SC[p.sc](p.arg),cls)}
+
+/* ================= 原文（三國演義）和課文對照 ================= */
+// 每一塊：[原文, 課文, 說明]
+const CLS=[
+ {sc:'laugh',k:[['司馬懿','司馬懿'],['乃','是','乃：是'],['魏之名將','魏國名將','之：的。魏之名將，就是魏國的名將'],['，','，'],['今','今日','今：今日、現在'],['統','率領','統：率領'],['十五萬精兵','十五萬精兵'],['到此','前來','到此：來到這裡'],['。','。']]},
+ {sc:'explain',k:[['孔明','孔明'],['曰','說','曰：說'],['：「','：「'],['此人','司馬懿','此人：這個人，指司馬懿'],['料','推測','料：推測'],['吾','我','吾：我'],['平生謹慎','平生謹慎'],['……」','……」']]},
+ {sc:'explain',k:[['吾','我','吾：我'],['非','絕非','非：絕非、不是'],['行險','想要冒險','行險：冒險'],['，','，'],['蓋','實在是','蓋：實在是'],['因不得已','迫不得已'],['而用之','','而用之：才用這個計策'],['。','呀！']]},
+ {sc:'moral',k:[['知彼','了解敵人','彼：對方、敵人'],['知己','也了解自己','己：自己'],['，','，'],['百戰','打一百次仗'],['不殆','也不會有危險','殆：危險'],['。','。']]},
+];
+const ORIGINAL=['司馬懿乃魏之名將，今統十五萬精兵到此。','孔明曰：「此人料吾平生謹慎……」','吾非行險，蓋因不得已而用之。','知彼知己，百戰不殆。'];
+const PUN=/^[，。！？：「」、…]+$/;
+const COLORS=['#ffe0b2','#c8e6c9','#bbdefb','#f8bbd0','#d1c4e9','#fff59d','#b2dfdb'];
+
+/* ================= 玩家、地圖 ================= */
+const CHARS=[{id:'km',nm:'小孔明',ic:()=>IC.kongming()},{id:'boy',nm:'小書僮',ic:()=>IC.bookboy()},{id:'sol',nm:'小士兵',ic:()=>IC.soldier()},{id:'horse',nm:'小戰馬',ic:()=>IC.horse()}];
+let player={name:'',ch:'km'};
+let doneMap={};
+function loadDone(){try{doneMap=JSON.parse(store.get('kongcheng9_'+(player.name||'_'))||'{}')}catch(e){doneMap={}}}
+function saveDone(){store.set('kongcheng9_'+(player.name||'_'),JSON.stringify(doneMap))}
+const LEVELS=[
+ {id:'t',nm:'名師教室',seal:'師',ic:()=>IC.flag('師','#c62828'),go:()=>classroom(0)},
+ {id:'c',nm:'字詞寶箱',seal:'詞',ic:()=>IC.flag('詞','#1565c0'),go:()=>quiz('c','字詞寶箱',wordQs(),'看看紅色的詞語是什麼意思，點一下答案。')},
+ {id:'d',nm:'原文對照',seal:'原',ic:()=>IC.flag('原','#6a1b9a'),go:()=>quiz('d','原文對照',compareQs(),'紅色的字是三國演義的原文，在課文裡是什麼意思？點一下答案。')},
+ {id:'e',nm:'推理偵探',seal:'謀',ic:()=>IC.flag('謀','#2e7d32'),go:()=>quiz('e','推理偵探',THINK_QS(),'想一想空城計的故事，選出最好的答案。')},
+ {id:'f',nm:'故事排排看',seal:'序',ic:()=>IC.flag('序','#ef6c00'),go:()=>orderGame()},
+ {id:'h',nm:'成語擂台',seal:'語',ic:()=>IC.flag('語','#00838f'),go:()=>quiz('h','成語擂台',IDIOM_QS(),'句子的空格要填哪一個詞語？點一下答案。')},
+];
+let firstMap=true;
+function showMap(){
+ stopSpeech();setPause(false);
+ $('#top').classList.remove('hide');
+ const n=LEVELS.filter(l=>doneMap[l.id]).length;
+ main.innerHTML=`<div class="map"><h2>西城守城地圖</h2><div class="maprow"><button class="btn red small" id="mTeam">小組競賽</button><button class="btn small" id="mSet">老師設定：換聲音</button></div><div class="tiles">${LEVELS.map((l,i)=>`<button class="tile" data-i="${i}"><span class="no">${i+1}</span><span class="ic">${l.ic()}</span><span class="nm">${l.nm}</span>${doneMap[l.id]?`<span class="stamp">${l.seal}</span>`:''}</button>`).join('')}</div>
+ <div class="chestbar">${IC.castle(n>=LEVELS.length)}<span>${n>=LEVELS.length?'西城守住了！你是神機妙算的小軍師！':`守城旗子 ${n} / ${LEVELS.length}，插滿就守住西城！`}</span></div></div>`;
+ main.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const l=LEVELS[+b.dataset.i];ac();sfx('pop');l.go()});
+ $('#mTeam').onclick=()=>{ac();sfx('pop');teamSetup()};
+ $('#mSet').onclick=()=>{ac();voiceSetup()};
+ if(n>=LEVELS.length&&!doneMap._chest){doneMap._chest=1;saveDone();celebrate();say((player.name||'')+'，你插滿了全部的旗子，西城守住了！你是神機妙算的小軍師！');return}
+ if(firstMap){firstMap=false;instr((player.name?player.name+'，':'')+'歡迎來到西城守城地圖！每一關都可以玩。建議先上第一關名師教室，聽完老師講解，再來玩遊戲。點一面旗子就能開始。')}
+ else instr('選一面旗子繼續玩。');
+}
+$('#bHome').onclick=()=>showMap();
+const AUTO_NEXT={t:'c'}; // 名師教室上完：自動接到第一個遊戲，不用按鍵
+function finishLevel(id,again){
+ stopSpeech();
+ if(AUTO_NEXT[id]){const l0=LEVELS.find(x=>x.id===id);doneMap[id]=1;saveDone();sfx('stamp');setTimeout(celebrate,300);
+  const nx0=LEVELS.find(x=>x.id===AUTO_NEXT[id]);
+  main.innerHTML=`<div class="center"><div class="bigseal">${l0.seal}</div><div class="donebox">「${l0.nm}」完成！<br>插上一面「${l0.seal}」字旗</div><div class="donebox" style="font-size:clamp(17px,4.6vw,24px);color:#8a1a10">接下來：${nx0.nm}</div></div>`;
+  speakSeq([{say:`插上一面${l0.seal}字旗！接下來，${nx0.nm}。`},{wait:700}],()=>nx0.go());return}
+ const l=LEVELS.find(x=>x.id===id);const first=!doneMap[id];doneMap[id]=1;saveDone();
+ sfx('stamp');setTimeout(celebrate,400);
+ const idx=LEVELS.indexOf(l);const nx=LEVELS[idx+1];
+ main.innerHTML=`<div class="center"><div class="bigseal">${l.seal}</div><div class="donebox">「${l.nm}」過關！<br>插上一面「${l.seal}」字旗</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn small" id="fAgain">再玩一次</button><button class="btn small" id="fMap">回地圖</button>${nx?`<button class="btn red pulse" id="fNext">下一關：${nx.nm}</button>`:''}</div></div>`;
+ $('#fAgain').onclick=()=>l.go();$('#fMap').onclick=()=>showMap();if(nx)$('#fNext').onclick=()=>nx.go();
+ say(`過關了！插上一面${l.seal}字旗。`+(nx?`要玩下一關，請按紅色的下一關。`:'按回地圖，看看你守住西城了沒有！'));
+}
+
+
+/* ================= 章節拉把 ================= */
+function scrubHTML(n,cur,unit){return `<div class="scrub"><span class="lb2">章節</span><input type="range" id="scrub" min="1" max="${n}" step="1" value="${cur+1}" style="--p:${n>1?cur/(n-1)*100:100}%" aria-label="章節拉把"><span class="lb2" id="scrubN">第 ${cur+1} / ${n} ${unit}</span><div class="tip" id="scrubTip"></div></div>`}
+function bindScrub(n,unit,titles,go){
+ const r=$('#scrub'),tip=$('#scrubTip'),lab=$('#scrubN');if(!r)return;
+ const show=()=>{const v=+r.value;r.style.setProperty('--p',(n>1?(v-1)/(n-1)*100:100)+'%');lab.textContent=`第 ${v} / ${n} ${unit}`;
+  tip.textContent=`第 ${v} ${unit}：${titles[v-1]}`;tip.style.display='block';
+  const rc=r.getBoundingClientRect(),pc=r.parentNode.getBoundingClientRect();tip.style.left=(rc.left-pc.left+17+(rc.width-34)*(n>1?(v-1)/(n-1):0))+'px'};
+ r.addEventListener('input',()=>{show();sfx('pop')});
+ const commit=()=>{tip.style.display='none';go(+r.value-1)};
+ r.addEventListener('change',commit);
+}
+/* ================= 名師教室（一整堂課，自動往下講，不用按鍵） ================= */
+const CH=['第一章　白話故事：空城計','第二章　字詞寶箱','第三章　原文和課文對照','第四章　推理偵探：孔明的計謀'];
+const CH_INTRO=['我們先聽一聽，孔明空城計的故事。','課文裡有很多重要的詞語，我們一個一個來認識。','課文是從三國演義改寫的。我們來比一比，原文和課文有什麼不一樣。','孔明只有兩千五百名士兵，為什麼能嚇退十五萬大軍？我們來當偵探！'];
+const LB_CL='原文（三國演義）',LB_MD='課文',SAY_CL='原文。',SAY_MD='課文。';
+const SLIP_INTRO=['這是《三國演義》的原文，是用淺顯的文言文寫的。','課文「空城計」，是用現在的話改寫的。','兩個對照著讀，就能明白文言文的用法。'];
+const SLIP_FINAL='太棒了！我們把原文再唸一次。';
+const W_LB1='課文',W_LB2='換句話說';
+const W_SAY=(w,a)=>`「${w}」的意思是：${a}。`;
+const MAG_CH='計';
+const BOOK={}; // 這一課的課本對照字詞放在「原文和課文對照」
+// [詞, 課文句子, 意思, 換句話說, 圖, 小提醒, 兩個錯的選項]
+const WORDS=[
+ ['調度','孔明調度兵馬','安排、指揮','孔明安排、指揮士兵和馬匹','w_diaodu','',['跳舞','吃飯']],
+ ['誘敵','有的負責誘敵','引誘敵人上當','有的士兵負責把敵人引過來上當','w_youdi','',['幫助敵人','害怕敵人']],
+ ['埋伏','有的埋伏於山谷中','先躲起來，等敵人來時突然攻擊','有的士兵躲在山谷裡，等敵人經過','w_maifu','',['睡覺休息','回家吃飯']],
+ ['以備不時之需','搬運糧草，以備不時之需','先準備好，需要的時候就能用','先把糧草準備好，需要的時候就有得用','w_beixu','',['馬上用完','丟掉不要']],
+ ['蜂擁而來','十五萬大軍朝西城縣蜂擁而來','像一大群蜜蜂一樣，擠著湧過來','十五萬大軍一大群湧過來','w_fengyong','',['慢慢散開','一個一個排隊']],
+ ['驚慌失措','眾人全都嚇得驚慌失措','又害怕又慌張，不知道該怎麼辦','大家害怕得不知道該怎麼辦','w_jinghuang','',['很開心','很平靜']],
+ ['崗位','各人堅守崗位','每個人負責守的位置','每個士兵守好自己負責的位置','w_gangwei','',['山崗','帽子']],
+ ['喧鬧','不得高聲喧鬧','大聲吵鬧','不可以大聲吵鬧','w_xuannao','',['安靜','睡覺']],
+ ['倘若','倘若魏軍到了','如果','如果魏軍來了','w_tangruo','',['因為','所以']],
+ ['氣定神閒','孔明氣定神閒的彈著琴','心情平靜，輕鬆自在','孔明很平靜、很輕鬆的彈琴','w_qiding','',['很生氣','很緊張']],
+ ['旁若無人','百姓低頭灑掃，旁若無人','好像旁邊沒有別人一樣','掃地的人好像沒有看到魏軍一樣','w_pangruo','',['旁邊有很多人','大聲叫人']],
+ ['謹慎','孔明平生謹慎','做事很小心，不隨便冒險','孔明一向做事很小心','w_jinshen','',['粗心大意','喜歡冒險']],
+ ['撤退','還是趕緊撤退吧','軍隊往後退走','還是趕快把軍隊退走吧','w_chetui','',['往前衝','原地休息']],
+ ['驚魂未定','將士們驚魂未定','受到驚嚇，心還沒有平靜下來','士兵們嚇得心還在怦怦跳','w_jinghun','',['很放心','很得意']],
+ ['迫不得已','實在是迫不得已呀','被情況逼得沒有辦法','實在是沒有別的辦法了','w_pobude','',['很想要','很好玩']],
+ ['神機妙算','丞相真是神機妙算','計謀非常高明，好像神一樣','丞相的計謀太高明了','w_shenji','',['很笨','運氣不好']],
+];
+const ZL=[
+ {k:'intro',L:['孔明只有兩千五百名士兵，司馬懿卻有十五萬大軍。','孔明為什麼能嚇退司馬懿？我們來當偵探，一步一步想！']},
+ {k:'think',sc:'order',q:'孔明為什麼要把旗子藏起來？',ans:'讓魏軍看不出城裡有多少士兵',ex:['旗子藏起來，魏軍就看不出城裡到底有沒有士兵。']},
+ {k:'think',sc:'gate',q:'孔明為什麼要打開城門，叫士兵扮成百姓掃地？',ans:'假裝一點也不怕，好像城裡有埋伏',ex:['城門大開，還有人輕鬆的掃地，','看起來好像故意引魏軍進城一樣。']},
+ {k:'think',sc:'tower',q:'孔明為什麼要坐在城樓上彈琴？',ans:'表現得很輕鬆，讓司馬懿起疑心',ex:['孔明氣定神閒的彈琴，一點也不慌張。','司馬懿就會想：他是不是有埋伏？']},
+ {k:'think',sc:'suspect',q:'司馬懿為什麼不敢攻進城？',ans:'他知道孔明平生謹慎，以為城裡有埋伏',ex:['司馬懿想：孔明一向謹慎，不會冒險。','所以城門大開，一定是陷阱。']},
+ {k:'think',sc:'explain',q:'孔明怎麼知道，司馬懿會退兵？',ans:'孔明了解司馬懿，猜得到他會怎麼想',ex:['孔明知道司馬懿會這樣推測，','所以才敢用空城計。']},
+ {k:'sum'},
+];
+const SUMS=[['一、藏旗子','守好崗位，不准喧鬧'],['二、開城門','士兵扮成百姓掃街'],['三、城樓彈琴','點香彈琴，氣定神閒'],['四、司馬懿起疑','以為有埋伏，全軍撤退']];
+const SUM_TITLE='孔明的空城計，我們整理一下。';
+const SUM_SAY=(s,k)=>`${s[0]}：${s[1]}。`;
+function magnifier(){return `<svg viewBox="0 0 200 200"><circle cx="85" cy="85" r="62" fill="#fffbe8" stroke="#6b4423" stroke-width="12"/><circle cx="85" cy="85" r="62" fill="none" stroke="#c9a86a" stroke-width="4"/><path d="M130,130 L182,182" stroke="#6b4423" stroke-width="20" stroke-linecap="round"/><text x="85" y="112" text-anchor="middle" font-size="80" font-weight="900" fill="#c0392b" font-family="Kaiti TC,BiauKai,DFKai-SB,serif">${MAG_CH}</text><path d="M48,52 Q60,34 82,30" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`}
+function buildCourse(){
+ const P=[];
+ P.push({ch:0,t:'title'});K9_STORY.forEach(p=>P.push({ch:0,t:'story',p}));
+ P.push({ch:1,t:'title'});WORDS.forEach(w=>P.push({ch:1,t:'word',w}));
+ P.push({ch:2,t:'title'});P.push({ch:2,t:'slips',mode:'intro'});CLS.forEach((s,i)=>P.push({ch:2,t:'sent',i}));P.push({ch:2,t:'slips',mode:'final'});
+ P.push({ch:3,t:'title'});ZL.forEach(z=>P.push({ch:3,t:'zhi',z}));
+ return P;
+}
+function ptitle(pg){switch(pg.t){
+ case'title':return CH[pg.ch];case'story':return pg.p.L[0].replace(/[「」]/g,'').slice(0,14);
+ case'slips':return pg.mode==='intro'?'三國演義的原文':'原文再唸一次';case'sent':return ORIGINAL[pg.i];
+ case'word':return `「${pg.w[0]}」是什麼意思`;case'zhi':return pg.z.q||pg.z.c||(pg.z.k==='sum'?'空城計整理':pg.z.L[0].slice(0,14));}}
+const zmark=(c,extra)=>c.replace('之',`<span class="zbox" id="zb">之</span><span id="za">${extra||''}</span>`);
+function classroom(start){
+ const P=buildCourse();let i=start||0;
+ const firstOf=ch=>P.findIndex(p=>p.ch===ch);
+ function render(){
+  stopSpeech();const pg=P[i];let stage='',right='',items=[],bind=null;
+  const tb=L=>`<div class="tbox">${L.map((s,k)=>`<span data-k="${k}">${s}</span>`).join('')}</div>`;
+  const readL=(L,pre)=>L.map((s,k)=>({say:s,start:()=>{main.querySelectorAll('.tbox span').forEach(x=>x.classList.toggle('now',+x.dataset.k===k))}}));
+  if(pg.t==='title'){
+   stage=`<div class="center" style="background:linear-gradient(#f6e3ae,#e2c27a);gap:8px"><div class="bigseal" style="width:min(26vw,110px);height:min(26vw,110px);font-size:min(16vw,68px);border-width:6px">師</div><div class="subt">名師教室</div><div class="donebox" style="font-size:clamp(18px,5vw,28px)">${CH[pg.ch]}</div>
+   <div class="pickrow">${CH.map((c,k)=>`<button class="btn small ${k===pg.ch?'red':''}" data-go="${k}">${c.split('　')[0]}</button>`).join('')}</div></div>`;
+   right=tb([CH_INTRO[pg.ch]]);
+   items=[{say:CH[pg.ch].replace('　','，')},...readL([CH_INTRO[pg.ch]]),{wait:500}];
+   bind=()=>main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{i=firstOf(+b.dataset.go);render()});
+  }
+  else if(pg.t==='story'){
+   const p=pg.p;stage=scene(p);right=tb(p.L);if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
+   items=[...readL(p.L),{wait:900}];
+  }
+  else if(pg.t==='slips'){
+   stage=`<div class="slips" style="background:#5b3a1c;width:100%">${ORIGINAL.map((s,k)=>`<div data-k="${k}">${s}</div>`).join('')}</div>`;
+   if(pg.mode==='intro'){const L=SLIP_INTRO;right=tb(L);items=[...readL(L),{wait:500}]}
+   else{const L=[SLIP_FINAL];right=tb(L);
+    items=[...readL(L)];ORIGINAL.forEach((s,k)=>items.push({say:s,start:()=>main.querySelectorAll('.slips div').forEach(x=>x.classList.toggle('now',+x.dataset.k===k))}));items.push({wait:800})}
+  }
+  else if(pg.t==='sent'){
+   const n=pg.i,S2=CLS[n];let ci=0;const colOf=[];S2.k.forEach((c,k)=>{colOf[k]=PUN.test(c[0])?null:COLORS[(ci++)%COLORS.length]});
+   const clRow=S2.k.map((c,k)=>PUN.test(c[0])?`<span>${c[0]}</span>`:`<span class="ck ${c[2]?'key':''}" data-k="${k}" style="background:${colOf[k]}">${c[0]}</span>`).join('');
+   const mdRow=S2.k.map((c,k)=>!c[1]?'':(PUN.test(c[0])&&PUN.test(c[1]))?`<span>${c[1]}</span>`:`<span class="ck" data-k="${k}" style="background:${colOf[k]||'transparent'}">${c[1]}</span>`).join('');
+   stage=scene(S2);
+   right=`<div class="gu cl"><span class="lb">${LB_CL}　第 ${n+1} 句 / 共 ${CLS.length} 句</span><div class="row" id="rC">${clRow}</div></div>
+   <div class="gu md"><span class="lb">${LB_MD}</span><div class="row" id="rM">${mdRow}</div></div><div class="note" id="note">點一點有顏色的字，聽聽它的意思</div>`;
+   const hl=k=>main.querySelectorAll('.ck').forEach(e=>e.classList.toggle('hl',+e.dataset.k===k));
+   const whole=(row,on)=>main.querySelectorAll('#'+row+' .ck').forEach(e=>e.classList.toggle('whole',on));
+   items=[{say:SAY_CL,gap:150},{say:ORIGINAL[n],start:()=>whole('rC',true),end:()=>whole('rC',false)},{say:SAY_MD,gap:150},{say:S2.k.map(c=>c[1]).join(''),start:()=>whole('rM',true),end:()=>whole('rM',false)}];
+   S2.k.forEach((c,k)=>{if(c[2])items.push({say:c[2].replace('：','，'),start:()=>{hl(k);$('#note').textContent=c[2]}})});
+   items.push({fn:()=>hl(-1)},{wait:1500});
+   bind=()=>main.querySelectorAll('.ck').forEach(e=>e.onclick=()=>{const k=+e.dataset.k,c=S2.k[k];hl(k);const t=c[2]||(c[1]?`${c[0]}：${c[1].replace(/^，/,'')}`:`${c[0]}：沒有特別的意思`);$('#note').textContent=t;stopSpeech();speakSeq([{say:t.replace('：','，')},{wait:1500}],go)});
+  }
+  else if(pg.t==='word'){
+   const [w,s,a,m,sc,tip,ds]=pg.w;const opts=shuffle([a,...ds]);
+   stage=scene({sc})+`<div class="wcard ${w.length>3?'long':''}"><b>${w}</b>${a.length<=6?`<small>＝${a}</small>`:''}</div>`;
+   right=`${BOOK[w]?`<div class="note" style="color:#5a1a0a">課本注釋　${w}：${BOOK[w]}</div>`:''}<div class="gu cl"><span class="lb">${W_LB1}</span><div class="row">${s.replace(w,`<span class="zbox">${w}</span>`)}</div></div>
+   <div class="gu md"><span class="lb">${W_LB2}</span><div class="row">${m}</div></div>
+   ${tip?`<div class="note" style="color:#1f4f8a">${tip}</div>`:''}
+   <div class="gu" id="kk" style="visibility:hidden;text-align:center"><span class="lb">考考你：「${w}」是什麼意思？</span><div class="chips">${opts.map(o=>`<span data-o="${o}">${o}</span>`).join('')}</div></div>`;
+   items=[{say:BOOK[w]?`課本的解釋：「${w}」，${BOOK[w]}。`:W_SAY(w,a)},{say:`課文裡說：${s}。`},{say:`${W_LB2}：${m}。`}];
+   if(tip)items.push({say:tip});
+   items.push({fn:()=>{$('#kk').style.visibility='visible';sfx('pop')}},{say:`考考你：「${w}」是什麼意思？`});
+   opts.forEach((o,k)=>items.push({say:`第${k+1}個，${o}`}));
+   items.push({wait:2000},{fn:()=>{main.querySelectorAll('.chips span').forEach(x=>x.classList.add(x.dataset.o===a?'ans':'dim'));sfx('ok')}},{say:`答案是：${a}。`},{wait:900});
+  }
+  else if(pg.t==='zhi'){
+   const z=pg.z;
+   if(z.k==='intro'){stage=`<div class="center">${magnifier().replace('<svg','<svg style="height:80%;max-height:240px"')}</div>`;right=tb(z.L);items=[...readL(z.L),{wait:600}]}
+   else if(z.k==='who'||z.k==='none'){
+    stage=scene(z);
+    right=`<div class="gu cl"><span class="lb">文言文</span><div class="row">${zmark(z.c)}</div></div>
+    <div class="note" id="zq">${z.q}</div><div class="gu md" id="zm" style="visibility:hidden"><span class="lb">白話文</span><div class="row">${z.m}</div></div>`;
+    const reveal=()=>{if(z.k==='who'){$('#za').innerHTML=`<span class="zans">→ ${IC[z.ic]()}${z.ans}</span>`}else{$('#zb').classList.add('strike');$('#za').innerHTML=`<span class="zans">助詞，無義</span>`}$('#zm').style.visibility='visible';sfx('ok')};
+    items=[{say:z.c},{say:z.q},{say:'猜猜看。'},{wait:2000},{fn:reveal},...z.ex.map(s=>({say:s})),{wait:800}];
+   }
+   else if(z.k==='use'){
+    stage=`<div class="center"><div class="qtext"><span class="big" style="font-size:clamp(34px,10vw,64px)">${zmark(z.c)}</span></div><div class="donebox">（${z.m}）</div></div>`;
+    right=`<div class="note" id="zq">${z.q}</div><div class="note" id="zr" style="visibility:hidden;color:#1b5e20">答案：${z.ans}</div>`;
+    const reveal=()=>{$('#za').innerHTML=`<span class="zans">→ ${z.ans}</span>`;$('#zr').style.visibility='visible';sfx('ok')};
+    items=[{say:z.c},{say:'意思是：'+z.m},{say:z.q},{say:'猜猜看。'},{wait:2000},{fn:reveal},...z.ex.map(s=>({say:s})),{wait:800}];
+   }
+   else if(z.k==='think'){
+    stage=scene(z);
+    right=`<div class="note" style="color:#3b2010">${z.q}</div><div class="gu" id="zr" style="visibility:hidden;background:#e8f8e4;border-color:#2e7d32"><span class="lb" style="background:#2e7d32">答案</span><div class="row" style="font-size:clamp(18px,4.8vw,28px)">${z.ans}</div></div><div class="note" id="zx" style="color:#1f4f8a"></div>`;
+    const reveal=()=>{$('#zr').style.visibility='visible';sfx('ok')};
+    items=[{say:z.q},{say:'猜猜看。'},{wait:2000},{fn:reveal},{say:'答案是：'+z.ans+'。'},...z.ex.map(s=>({say:s,start:()=>{$('#zx').textContent=s}})),{wait:900}];
+   }
+   else{
+    stage=`<div class="sumgrid">${SUMS.map((s,k)=>`<div data-k="${k}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+    right=tb([SUM_TITLE]);
+    items=[{say:SUM_TITLE}];
+    SUMS.forEach((s,k)=>items.push({say:SUM_SAY(s,k),start:()=>main.querySelectorAll('.sumgrid div').forEach(x=>x.classList.toggle('now',+x.dataset.k===k))}));
+    items.push({wait:900});
+   }
+  }
+  main.innerHTML=`<div class="story wide"><div class="stage"><div class="chhead">名師教室｜${CH[pg.ch].split('　')[0]}</div>${stage}</div><div class="right">${right}</div>
+  <div class="nav">${scrubHTML(P.length,i,'頁')}<button class="btn small" id="cPrev">上一頁</button><button class="btn small" id="cAgain">再聽一次</button><button class="btn small" id="cNext">下一頁</button></div></div>`;
+  bind&&bind();
+  const play=()=>speakSeq(items.slice(),go);
+  $('#cPrev').onclick=()=>{if(i>0){i--;render()}};
+  $('#cNext').onclick=()=>go();
+  $('#cAgain').onclick=()=>{if(pg.t==='word'||pg.t==='zhi')render();else play()};
+  bindScrub(P.length,'頁',P.map(ptitle),k=>{if(k!==i){i=k;render()}else play()});
+  setTimeout(play,250);
+ }
+ function go(){if(i<P.length-1){i++;render()}else finishLevel('t')}
+ render();
+}
+
+/* ================= 題庫 ================= */
+function wordQs(){
+ return shuffle(WORDS).slice(0,8).map(([w,s,a,m,sc,tip,ds])=>{
+  const opts=shuffle([a,...ds]);
+  return {q:`<span class="big">${s.replace(w,`<span class="red">${w}</span>`)}</span><br>紅色的「${w}」是什麼意思？`,say:`${s}。紅色的${w}，是什麼意思？`,
+   pic:svg(SC[sc](),'still'),opts:opts.map(t=>({t})),a:opts.indexOf(a),ex:`「${w}」就是「${a}」`};
+ });
+}
+function compareQs(){
+ const C=[
+  ['司馬懿乃魏之名將','乃','是',['不是','想要']],
+  ['今統十五萬精兵到此','統','率領',['統一','打敗']],
+  ['今統十五萬精兵到此','今','今日、現在',['以前','明天']],
+  ['孔明曰','曰','說',['太陽','笑']],
+  ['此人料吾平生謹慎','料','推測',['材料','照顧']],
+  ['此人料吾平生謹慎','吾','我',['你','他']],
+  ['此人料吾平生謹慎','此人','司馬懿',['孔明','書僮']],
+  ['吾非行險','非','絕非',['非常','一定']],
+  ['蓋因不得已而用之','蓋','實在是',['蓋子','蓋房子']],
+  ['司馬懿乃魏之名將','之','的',['去','他']],
+  ['知彼知己，百戰不殆','彼','敵人、對方',['自己','朋友']],
+  ['知彼知己，百戰不殆','殆','危險',['勝利','開心']],
+ ];
+ return shuffle(C).slice(0,8).map(([s,w,a,ds])=>{const o=shuffle([a,...ds]);
+  return {q:`<span class="big">${s.replace(w,`<span class="red">${w}</span>`)}</span><br>紅色的「${w}」，在課文裡是什麼意思？`,say:`${s}。紅色的${w}，在課文裡是什麼意思？`,opts:o.map(t=>({t})),a:o.indexOf(a),ex:`「${w}」就是「${a}」`}});
+}
+function THINK_QS(){
+ const L=(arr)=>{const o=shuffle(arr.map((t,i)=>({...t,ok:i===0})));return {opts:o,a:o.findIndex(x=>x.ok)}};
+ return [
+  {q:'司馬懿帶了多少大軍？',pic:svg(SC.danger(),'still'),...L([{t:'十五萬'},{t:'兩千五百'},{t:'五千'}]),ex:'司馬懿帶了十五萬大軍'},
+  {q:'魏軍來的時候，孔明城裡只剩多少士兵？',...L([{t:'兩千五百名'},{t:'十五萬名'},{t:'二十名'}]),ex:'城裡只剩兩千五百名士兵'},
+  {q:'孔明為什麼要把旗子藏起來？',pic:svg(SC.order(),'still'),...L([{t:'讓魏軍看不出城裡有多少士兵'},{t:'因為旗子太舊了'},{t:'要把旗子送給魏軍'}]),ex:'魏軍就看不出城裡有多少人'},
+  {q:'魏軍來的時候，孔明在城樓上做什麼？',...L([{t:'氣定神閒的彈琴',pic:IC.kongming()},{t:'拿弓箭射魏軍'},{t:'躲起來睡覺'}]),ex:'孔明輕輕鬆鬆的彈琴'},
+  {q:'司馬懿為什麼退兵？',pic:svg(SC.suspect(),'still'),...L([{t:'以為城裡有埋伏'},{t:'他的軍隊沒有糧食了'},{t:'孔明送他禮物'}]),ex:'司馬懿以為城裡有埋伏'},
+  {q:'孔明說，他用空城計是因為？',...L([{t:'迫不得已'},{t:'想冒險玩一玩'},{t:'想表演彈琴'}]),ex:'孔明實在是迫不得已'},
+  {q:'孔明能成功，最重要的原因是什麼？',...L([{t:'他很了解司馬懿會怎麼想'},{t:'他的琴彈得最好聽'},{t:'他的士兵最多'}]),ex:'孔明知彼知己'},
+  {q:'空城計告訴我們什麼道理？',...L([{t:'知彼知己，百戰不殆'},{t:'鷸蚌相爭，漁翁得利'},{t:'狐假虎威'}]),ex:'了解敵人也了解自己，就不會失敗'},
+ ];
+}
+function IDIOM_QS(){
+ const I=[
+  ['聽到失火警報，大家嚇得＿＿，不知道該往哪裡跑。','驚慌失措',['氣定神閒','神機妙算']],
+  ['比賽快開始了，哥哥卻＿＿的坐著喝水，一點也不緊張。','氣定神閒',['驚慌失措','蜂擁而來']],
+  ['媽媽早就猜到我會忘記帶便當，真是＿＿。','神機妙算',['迫不得已','驚魂未定']],
+  ['雨下得太大，運動會只好延期，這是＿＿的決定。','迫不得已',['神機妙算','氣定神閒']],
+  ['下課鐘一響，同學們從四面八方＿＿，擠滿了福利社。','蜂擁而來',['驚魂未定','旁若無人']],
+  ['差一點被車子撞到，小華＿＿，心還在怦怦跳。','驚魂未定',['氣定神閒','神機妙算']],
+  ['比賽前，教練研究對手，也了解自己的隊伍，這就是＿＿。','知彼知己，百戰不殆',['鷸蚌相爭，漁翁得利','狐假虎威']],
+  ['過馬路要很＿＿，先看清楚左右的車子。','謹慎',['喧鬧','驚慌']],
+  ['他在圖書館大聲講電話，好像＿＿。','旁若無人',['驚魂未定','迫不得已']],
+ ];
+ return shuffle(I).slice(0,8).map(([s,a,ds])=>{const o=shuffle([a,...ds]);
+  return {q:s.replace('＿＿','<span class="red">＿＿</span>'),say:s+'空格裡要填什麼？',opts:o.map(t=>({t})),a:o.indexOf(a),ex:s.replace('＿＿','「'+a+'」')}});
+}
+
+/* ================= 選擇題遊戲 ================= */
+function quiz(id,title,qs,help){
+ let i=0,busy=false,wrongs=0,firstLevelEnter=true;
+ function show(){
+  stopSpeech();busy=false;wrongs=0;const q=qs[i];
+  main.innerHTML=`<div class="quiz"><div class="qtop"><span class="qtitle">${title}</span><button class="btn small" id="qAgain">再聽題目</button><div class="dots">${qs.map((_,k)=>`<i class="${k<i?'ok':k===i?'cur':''}"></i>`).join('')}</div></div>
+  <div class="qcard">${q.pic?`<div class="qpic">${q.pic}</div>`:''}<div class="qtext">${q.q}</div></div>
+  <div class="opts">${q.opts.map((o,k)=>`<div class="opt" role="button" data-k="${k}">${o.pic||''}<span class="t">${o.t}</span><button class="ear" data-e="${k}">聽</button></div>`).join('')}</div>
+  <div class="exbar" id="ex"></div></div>`;
+  const opts=main.querySelectorAll('.opt');
+  $('#qAgain').onclick=()=>readQ();
+  main.querySelectorAll('.ear').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.e;stopSpeech();say(`第${k+1}個，${q.opts[k].t}`)});
+  opts.forEach(o=>o.onclick=()=>pickOpt(+o.dataset.k,o,opts));
+  function readQ(){
+   const items=[];
+   if(firstLevelEnter&&help){items.push({say:help});}
+   items.push({say:q.say||q.q.replace(/<[^>]+>/g,'')});
+   q.opts.forEach((o,k)=>items.push({say:`第${k+1}個，${o.t}`,start:()=>opts[k].style.outline='3px solid #ffd54a',end:()=>opts[k].style.outline=''}));
+   speakSeq(items);
+  }
+  if(firstLevelEnter&&help&&!voiceOn){firstLevelEnter=false}
+  readQ();firstLevelEnter=false;
+ }
+ function pickOpt(k,el,opts){
+  if(busy||el.classList.contains('wrong'))return;
+  const q=qs[i];
+  if(k===q.a){
+   busy=true;stopSpeech();el.classList.add('right');opts.forEach(o=>o.style.outline='');
+   if(wrongs===0)addStar(1);celebrate();
+   $('#ex').textContent=q.ex;
+   setTimeout(()=>speakSeq([{say:q.ex},{wait:500}],()=>{i++;if(i<qs.length)show();else finishLevel(id)}),700);
+  }else{
+   wrongs++;sfx('bad');el.classList.add('wrong');busy=true;setTimeout(()=>busy=false,600);
+   stopSpeech();
+   if(wrongs>=2){opts[q.a].classList.add('hint');say('看看發亮的那一個。')}else say('不是這個，再試一次。');
+  }
+ }
+ show();
+}
+
+/* ================= 故事排排看 ================= */
+function orderGame(){
+ const ROUNDS=[
+  {nm:'空城計（上）',c:[['jieting','街亭失守了'],['dispatch','孔明調度兵馬'],['danger','司馬懿帶大軍殺來'],['order','孔明下令藏好旗子'],['gate','打開城門，士兵扮百姓掃街']]},
+  {nm:'空城計（下）',c:[['tower','孔明在城樓上彈琴'],['see','司馬懿看到城門大開'],['suspect','司馬懿懷疑有埋伏'],['retreat','魏軍全部撤退'],['laugh','孔明拍手大笑']]},
+ ];
+ let r=0;
+ function round(){
+  stopSpeech();const R=ROUNDS[r];let step=0,busy=false,wrongs=0;
+  const order=shuffle(R.c.map((_,k)=>k));
+  main.innerHTML=`<div class="quiz"><div class="qtop"><span class="qtitle">故事排排看：${R.nm}（第 ${r+1} / 2 回）</span><button class="btn small" id="oAgain">再聽說明</button></div>
+  <div class="slots">${R.c.map((_,k)=>`<div class="slot" data-s="${k}">${k+1}</div>`).join('')}</div>
+  <div class="qtext" id="oQ" style="font-size:clamp(17px,4.6vw,24px)">第 1 個發生的是哪一張？</div>
+  <div class="cards">${order.map(k=>`<div class="card" role="button" data-k="${k}">${svg(SC[R.c[k][0]](),'still')}<span class="t">${R.c[k][1]}</span><button class="ear" data-e="${k}">聽</button></div>`).join('')}</div></div>`;
+  const ask=()=>{const t=step===0?`${R.nm}的故事，第一個發生的是哪一張？請點一下。`:`接下來，第${step+1}個發生的是哪一張？`;$('#oQ').textContent=`第 ${step+1} 個發生的是哪一張？`;
+   const items=[{say:t}];if(step===0)order.forEach(k=>items.push({say:R.c[k][1],start:()=>{const c=main.querySelector(`.card[data-k="${k}"]`);c&&(c.style.outline='3px solid #ffd54a')},end:()=>{const c=main.querySelector(`.card[data-k="${k}"]`);c&&(c.style.outline='')}}));speakSeq(items)};
+  $('#oAgain').onclick=ask;
+  main.querySelectorAll('.card .ear').forEach(b=>b.onclick=e=>{e.stopPropagation();stopSpeech();say(R.c[+b.dataset.e][1])});
+  main.querySelectorAll('.card').forEach(c=>c.onclick=()=>{
+   if(busy)return;const k=+c.dataset.k;
+   if(k===step){
+    busy=true;stopSpeech();sfx('ok');if(wrongs===0)addStar(1);wrongs=0;
+    const sl=main.querySelector(`.slot[data-s="${step}"]`);sl.innerHTML=svg(SC[R.c[k][0]](),'still')+`<b>${step+1}</b>`;sl.style.borderStyle='solid';
+    c.style.visibility='hidden';step++;
+    speakSeq([{say:R.c[k][1]}],()=>{busy=false;if(step<R.c.length)ask();else{celebrate();speakSeq([{say:'排好了！整個故事都對了！'},{wait:600}],()=>{r++;if(r<ROUNDS.length)round();else finishLevel('f')})}});
+   }else{
+    wrongs++;sfx('bad');c.classList.remove('wrong');void c.offsetWidth;c.classList.add('wrong');busy=true;setTimeout(()=>busy=false,600);
+    stopSpeech();say('還沒輪到它喔，再想想看。');
+    if(wrongs>=2){const rc=main.querySelector(`.card[data-k="${step}"]`);rc&&rc.classList.add("hint")}
+   }
+  });
+  if(r===0)instr('把故事的圖卡，照發生的先後順序排好。',ask);else ask();
+ }
+ round();
+}
+
+
+/* ================= 小組競賽 ================= */
+const TEAMS=[{nm:'青龍隊',col:'#2e7d32',ic:()=>IC.flag('龍','#2e7d32')},{nm:'白虎隊',col:'#607d8b',ic:()=>IC.flag('虎','#607d8b')},{nm:'朱雀隊',col:'#c62828',ic:()=>IC.flag('雀','#c62828')},{nm:'玄武隊',col:'#283593',ic:()=>IC.flag('武','#283593')}];
+function teamSetup(){
+ stopSpeech();let n=2,per=5;
+ const draw=()=>{main.innerHTML=`<div class="center"><div class="subt">小組競賽</div>
+ <div style="font-weight:900;font-size:clamp(18px,5vw,24px)">有幾隊要比賽？</div>
+ <div class="pickrow">${[2,3,4].map(k=>`<button class="btn small ${n===k?'sel':''}" data-n="${k}">${k} 隊</button>`).join('')}</div>
+ <div class="rank" style="flex-direction:row;flex-wrap:wrap;justify-content:center">${TEAMS.slice(0,n).map(T=>`<div style="border-color:${T.col};font-size:clamp(15px,4vw,20px)">${T.ic()}${T.nm}</div>`).join('')}</div>
+ <div style="font-weight:900;font-size:clamp(18px,5vw,24px)">每一隊答幾題？</div>
+ <div class="pickrow">${[3,5,8].map(k=>`<button class="btn small ${per===k?'sel':''}" data-p="${k}">${k} 題</button>`).join('')}</div>
+ <button class="btn red pulse" id="tGo" style="font-size:clamp(22px,6vw,30px)">開始比賽！</button></div>`;
+ main.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;sfx('pop');draw();say(`${n}隊比賽`)});
+ main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{per=+b.dataset.p;sfx('pop');draw();say(`每一隊答${per}題`)});
+ $('#tGo').onclick=()=>teamGame(n,per);};
+ draw();
+ instr('小組競賽！請老師選好有幾隊、每一隊答幾題，再按開始比賽。各隊輪流回答，答對就得一分。');
+}
+function teamGame(n,per){
+ let pool=[];while(pool.length<n*per)pool=pool.concat(shuffle([...wordQs(),...compareQs(),...THINK_QS(),...IDIOM_QS()]));
+ pool=pool.slice(0,n*per);
+ const score=Array(n).fill(0);let turn=0,busy=false;
+ function show(){
+  stopSpeech();busy=false;const q=pool[turn],t=turn%n,T=TEAMS[t];
+  main.innerHTML=`<div class="quiz"><div class="teams">${TEAMS.slice(0,n).map((X,k)=>`<div class="team ${k===t?'now':''}" style="border-color:${X.col}">${X.ic()}<span>${X.nm}</span><b>${score[k]}</b></div>`).join('')}</div>
+  <div class="turn" style="background:${T.col}">輪到「${T.nm}」　第 ${Math.floor(turn/n)+1} / ${per} 輪</div>
+  <div class="qcard">${q.pic?`<div class="qpic">${q.pic}</div>`:''}<div class="qtext">${q.q}</div></div>
+  <div class="opts">${q.opts.map((o,k)=>`<div class="opt" role="button" data-k="${k}">${o.pic||''}<span class="t">${o.t}</span><button class="ear" data-e="${k}">聽</button></div>`).join('')}</div>
+  <div class="exbar" id="ex"></div></div>`;
+  const opts=main.querySelectorAll('.opt');
+  main.querySelectorAll('.ear').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.e;stopSpeech();say(`第${k+1}個，${q.opts[k].t}`)});
+  opts.forEach(o=>o.onclick=()=>{
+   if(busy)return;busy=true;stopSpeech();const k=+o.dataset.k;
+   if(k===q.a){o.classList.add('right');score[t]++;celebrate();$('#ex').textContent=`${T.nm}得一分！${q.ex}`;
+    setTimeout(()=>speakSeq([{say:`${T.nm}答對了，得一分！`},{wait:400}],nextQ),600);}
+   else{o.classList.add('wrong');sfx('bad');opts[q.a].classList.add('right');$('#ex').style.color='#8a1a10';$('#ex').textContent=`答案是：${q.opts[q.a].t}`;
+    setTimeout(()=>speakSeq([{say:`可惜，答案是，${q.opts[q.a].t}`},{wait:500}],nextQ),500);}
+  });
+  const items=[{say:`輪到${T.nm}。`},{say:q.say||q.q.replace(/<[^>]+>/g,'')}];
+  q.opts.forEach((o,k)=>items.push({say:`第${k+1}個，${o.t}`,start:()=>opts[k].style.outline='3px solid #ffd54a',end:()=>opts[k].style.outline=''}));
+  sfx('bell');speakSeq(items);
+ }
+ function nextQ(){turn++;if(turn<pool.length)show();else result()}
+ function result(){
+  stopSpeech();const order=score.map((s,k)=>({s,k})).sort((a,b)=>b.s-a.s);const top=order[0].s;const winners=order.filter(x=>x.s===top).map(x=>TEAMS[x.k].nm);
+  main.innerHTML=`<div class="center"><div class="subt">比賽結果</div><div class="rank">${order.map((x,i)=>`<div class="${x.s===top?'win':''}">${i+1}.　${TEAMS[x.k].ic()}${TEAMS[x.k].nm}<b>${x.s} 分</b></div>`).join('')}</div>
+  <div class="donebox">${winners.length>1?winners.join('、')+' 一樣厲害，平手！':winners[0]+' 獲勝！'}</div>
+  <div class="pickrow"><button class="btn small" id="tAgain">再比一次</button><button class="btn small" id="tMap">回地圖</button></div></div>`;
+  $('#tAgain').onclick=()=>teamSetup();$('#tMap').onclick=()=>showMap();
+  sfx('fanfare');setTimeout(celebrate,300);setTimeout(celebrate,1200);
+  say(winners.length>1?`${winners.join('和')}一樣厲害，平手！大家都很棒！`:`恭喜${winners[0]}獲勝！大家都很棒！`);
+ }
+ show();
+}
+
+/* ================= 老師設定：換聲音 ================= */
+function voiceSetup(){
+ stopSpeech();loadVoices();
+ const list=VOICES.filter(v=>isZh(v)&&scoreVoice(v)>-100).sort((a,b)=>scoreVoice(b)-scoreVoice(a));
+ const cur=voicePref;
+ const row=(id,nm,sub)=>`<div class="${cur===id?'sel':''}"><span>${nm}${sub?`<br><small style="font-weight:600;color:#6b4423">${sub}</small>`:''}</span><button class="btn small" data-t="${id}">試聽</button><button class="btn small red" data-u="${id}">用這個</button></div>`;
+ main.innerHTML=`<div class="center"><div class="subt">老師設定：換聲音</div>
+ <div style="font-weight:800;font-size:clamp(14px,3.8vw,18px);max-width:560px">建議用「自動」：會挑這台裝置上最好聽的臺灣國語聲音。如果聽起來怪怪的，可以試聽別的聲音，按「用這個」。</div>
+ <div class="vlist">${row('auto','自動（建議）',autoVoice?'目前會用：'+autoVoice.name:'使用裝置預設的聲音')}${list.map(v=>row(v.name,v.name,v.lang+(isTW(v)?'・臺灣':''))).join('')}</div>
+ ${list.length?'':'<div style="font-weight:800">這台裝置沒有提供其他聲音，會使用系統預設的聲音。</div>'}
+ <button class="btn" id="vBack">回地圖</button></div>`;
+ const test=id=>{const old=voicePref;voicePref=id;say('空城計。孔明坐在城樓上彈琴。',()=>{});setTimeout(()=>{voicePref=old},50)};
+ main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const old=voicePref;voicePref=b.dataset.t;stopSpeech();Q=[{say:'空城計。孔明坐在城樓上彈琴。'}];qi=0;qDone=()=>{};const g0=gen;runItem();setTimeout(()=>{voicePref=old},300)});
+ main.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{voicePref=b.dataset.u;store.set('kc9_voice',voicePref);sfx('ok');say('好，以後就用這個聲音。');voiceSetup()});
+ $('#vBack').onclick=()=>showMap();
+}
+/* ================= 封面 ================= */
+function cover(){
+ $('#top').classList.add('hide');
+ main.innerHTML=`<div class="center cover"><div class="coverpic">${svg(SC.tower())}</div><div class="covertitle">空城計</div>
+ <div class="subt">三國城樓守城戰</div><button class="btn red pulse" id="cStart" style="font-size:clamp(22px,6vw,32px)">點一下開始</button></div>`;
+ $('#cStart').onclick=()=>{ac();sfx('bell');setup()};
+}
+function setup(){
+ main.innerHTML=`<div class="center cover">
+ <div class="subt">三國城樓守城戰</div>
+ <div class="namebox">你的名字：<input id="nm" maxlength="8" placeholder="寫名字" value="${player.name}"></div>
+ <div style="font-weight:900;font-size:clamp(17px,4.6vw,22px)">選一個好朋友陪你：</div>
+ <div class="chars">${CHARS.map(c=>`<button data-c="${c.id}" class="${player.ch===c.id?'sel':''}">${c.ic()}<span>${c.nm}</span></button>`).join('')}</div>
+ <button class="btn red pulse" id="cGo" style="font-size:clamp(22px,6vw,30px)">出發！</button></div>`;
+ main.querySelectorAll('.chars button').forEach(b=>b.onclick=()=>{player.ch=b.dataset.c;main.querySelectorAll('.chars button').forEach(x=>x.classList.toggle('sel',x===b));sfx('pop');stopSpeech();say(CHARS.find(c=>c.id===player.ch).nm)});
+ $('#cGo').onclick=()=>{
+  player.name=($('#nm').value||'').trim();
+  if(/Line\//i.test(navigator.userAgent)){
+   const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');u.searchParams.set('n',player.name);u.searchParams.set('c',player.ch);location.href=u.toString();return;
+  }
+  start();
+ };
+ say('歡迎來到三國城樓守城戰！請寫下你的名字，選一個好朋友，再按紅色的出發。');
+}
+function start(){
+ loadDone();
+ const c=CHARS.find(x=>x.id===player.ch)||CHARS[0];
+ $('#who').innerHTML=c.ic()+`<span>${player.name||c.nm}</span>`;
+ stars=0;addStar(0);
+ showMap();
+}
+(function init(){
+ const u=new URLSearchParams(location.search);
+ if(u.get('openExternalBrowser')){player.name=u.get('n')||'';player.ch=u.get('c')||'fox';start();}
+ else cover();
+})();
+</script>
+</body>
+</html>
