@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>手搖飲料店</title>
+<script>window.SPEAK_CONFIG = { helpButton: false };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -309,7 +311,7 @@ input[type=text]{font-size:18px;padding:8px 10px;border-radius:12px;border:2px s
       <div class="lb">② 選一個角色</div>
       <div class="avs" id="avPick"></div>
     </div>
-    <div class="row" style="margin-top:0"><button class="btn primary big" id="btnStart">開始闖關</button><button class="btn big" id="btnHear">再聽一次說明</button></div>
+    <div class="row" style="margin-top:0"><button class="btn primary big" id="btnStart">開始闖關</button><button class="btn big" id="btnHear">再聽一次說明</button><button class="btn big" id="btnNoSound">🔇 沒聲音？</button></div>
     <div class="linebar" id="lineBar" hidden>在 LINE 裡面打開，可能聽不到聲音。<br><a id="lineLink" href="#">用瀏覽器打開（才聽得到聲音）</a></div>
   </section>
 
@@ -340,6 +342,7 @@ input[type=text]{font-size:18px;padding:8px 10px;border-radius:12px;border:2px s
       <button class="btn" id="btnSlow">唸慢一點</button>
       <button class="btn" id="btnFast">唸快一點</button>
       <button class="btn" id="btnVoice">不要語音說明</button>
+      <button class="btn" id="btnNoSound2">🔇 沒聲音？</button>
     </div>
     <div class="prog" id="gProg"></div>
     <div class="hint" id="gHint"></div>
@@ -434,19 +437,28 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
 
 /* ================== 語音 ================== */
+/* 聲音由共用的 js/speak.js 處理（自動轉 Chrome／Safari、三星沒聲音時自動換聲音、顯示解決方法）。
+   萬一 speak.js 沒有載入，就用下面原本的方式唸。 */
 const synth=window.speechSynthesis;let seqId=0,spokeOK=false;
+const HAS_SPEAK=!!(window.Speak&&Speak.say);
 function clean(t){let z=String(t);for(const k in SPK)z=z.split(k).join(SPK[k]);return z.replace(/＿+/g,'什麼').replace(/□/g,'什麼').replace(/[「」『』]/g,'').replace(/……/g,'，').trim();}
 function speak(text){return new Promise(res=>{
-  if(!synth){res();return;}
   const c=clean(text);if(!c){res();return;}
-  try{synth.cancel();}catch(e){}
   let done=false;const fin=()=>{if(!done){done=true;res();}};
+  setTimeout(fin,1500+c.length*380/S.rate);            // 保險：無論如何都會往下走，遊戲不會卡住
+  if(HAS_SPEAK){
+    if(Math.abs(Speak.getRate()-S.rate)>0.001&&!Speak.isPlaying())Speak.setRate(S.rate);
+    const t0=Date.now();Speak.say(c).then(()=>{if(Date.now()-t0>1200)spokeOK=true;fin();});   // 真的唸了一段時間，才算有聲音
+    return;
+  }
+  if(!synth){fin();return;}
+  try{synth.cancel();}catch(e){}
   const u=new SpeechSynthesisUtterance(c);u.lang='zh-TW';u.rate=S.rate;u.onend=fin;u.onerror=fin;u.onstart=()=>{spokeOK=true;};
-  setTimeout(fin,1500+c.length*380/S.rate);
   setTimeout(()=>{try{synth.speak(u);}catch(e){fin();}},60);
 });}
-function stopSpeech(){seqId++;try{synth&&synth.cancel();}catch(e){}}
+function stopSpeech(){seqId++;if(HAS_SPEAK){Speak.stop();return;}try{synth&&synth.cancel();}catch(e){}}
 async function speakSeq(parts){stopSpeech();const my=seqId;for(const p of parts){if(my!==seqId)return;await speak(p);if(my!==seqId)return;await new Promise(r=>setTimeout(r,280));}}
+function noSound(){stopSpeech();if(HAS_SPEAK)Speak.showHelp();else alert('請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。');}
 
 /* ================== 音效與慶祝 ================== */
 let AC=null;
@@ -497,14 +509,14 @@ function renderStart(){
 function drawAv(){const h=$('#avPick');h.innerHTML='';AVS.forEach(([e,n])=>{const b=document.createElement('button');b.className='av'+(e===pickAv?' on':'');b.innerHTML='<span>'+e+'</span>'+n;
   b.onclick=()=>{pickAv=e;drawAv();tone(700,0,.08,'square',.05);if(Date.now()-introAt>600)speak('你選了'+n+'！');};h.appendChild(b);});}
 function startIntro(){introAt=Date.now();ac();speak(START_SAY);}
-document.addEventListener('pointerdown',()=>{if(!spokeOK&&!$('#start').hidden&&!introAt)startIntro();},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#btnNoSound,#spkModal,#spkBar'))return;if(!spokeOK&&!$('#start').hidden&&!introAt)startIntro();},true);
 $('#btnHear').onclick=()=>{introAt=1;speak(START_SAY);};
 $('#btnStart').onclick=()=>{ac();const name=($('#nameIn').value||'').trim().slice(0,8)||'小朋友';
   if(!R.players[name])R.players[name]={lv:{}};R.players[name].av=pickAv;R.cur=name;saveR();
   show('home');renderHome();speak(name+'，歡迎你！'+HOME_SAY);};
 renderStart();
 setTimeout(()=>{if(!introAt){speak(START_SAY);}},400);
-if(/\bLine\//i.test(navigator.userAgent)){$('#lineBar').hidden=false;const u=location.href.split('#')[0];$('#lineLink').href=u+(u.includes('?')?'&':'?')+'openExternalBrowser=1';}
+if(!HAS_SPEAK&&/\bLine\//i.test(navigator.userAgent)){$('#lineBar').hidden=false;const u=location.href.split('#')[0];$('#lineLink').href=u+(u.includes('?')?'&':'?')+'openExternalBrowser=1';}
 applySkin();
 
 /* ================== 首頁地圖 ================== */
@@ -860,6 +872,7 @@ $('#btnPlayer').onclick=()=>{nav();renderStart();show('start');introAt=1;speak('
 
 /* ================== 遊戲畫面工具列 ================== */
 $('#btnHome').onclick=goHome;
+$('#btnNoSound').onclick=noSound;$('#btnNoSound2').onclick=noSound;
 $('#btnRead').onclick=()=>{G.readNow&&G.readNow();};
 const rateName=()=>S.rate<=.6?'很慢':S.rate<=.8?'慢':S.rate<=1?'普通':S.rate<=1.2?'快':'很快';
 $('#btnSlow').onclick=()=>{S.rate=Math.max(.5,+(S.rate-.15).toFixed(2));saveS();toast('語速：'+rateName());speak('我會唸慢一點');};
