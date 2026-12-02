@@ -2083,35 +2083,35 @@ chapters:[
  {title:'作者是誰？',stage:car+P(200,200,1.1,me({sit:1}),{lab:'作者'})+st(1,G.label(200,40,'日本作家',{c:'#c62828'})),
   lines:['作者：芥川龍之介。','他是日本的作家。','這一課改寫自他的〈橘子〉。'],block:1,steps:F(['作者：芥川龍之介。','他是日本的作家。','這一課改寫自他的〈橘子〉。'],{0:{sfx:'chug'},1:{show:1,sfx:'twinkle'}})},
  B.ask({q:'一個人坐火車，又覺得很累，心情會是怎樣呢？'}),
- {title:'冬天的傍晚',stage:car+P(140,200,1,me({sit:1}),{lab:'我'})+st(1,G.bubble(290,20,160,['好累……'],190,90,{think:1,col:'#455a64'})),
+ {title:'冬天的傍晚',qtag:'坐火車很累，心情會怎樣？',stage:car+P(140,200,1,me({sit:1}),{lab:'我'})+st(1,G.bubble(290,20,160,['好累……'],190,90,{think:1,col:'#455a64'})),
   lines:['冬天的傍{ㄅㄤ}晚，','我坐在二等車廂裡。','車廂裡，只有我一個人。','我覺得好疲倦，','就像快下雪的天空，好沉鬱{ㄩˋ}。'],block:1,
   steps:F(['冬天的傍{ㄅㄤ}晚，','我坐在二等車廂裡。','車廂裡，只有我一個人。','我覺得好疲倦，','就像快下雪的天空，好沉鬱{ㄩˋ}。'],{0:{sfx:'wind'},2:{sfx:'tick'},3:{show:1,sfx:'sigh'},4:{sfx:'wind'}})},
  {title:'慌張的女孩',stage:car+P(110,200,1,me({sit:1}),{lab:'我'})+st(2,`<g class="ms-goR">${P(260,206,1,girl({pose:'hold'}),{lab:'女孩'})}</g>`),
   lines:['嗶——發車的笛聲響起。','喀啦、喀啦，一陣木屐聲。','一個十三、四歲的女孩，','慌慌張張的走了進來。'],block:1,
   steps:F(['嗶——發車的笛聲響起。','喀啦、喀啦，一陣木屐聲。','一個十三、四歲的女孩，','慌慌張張的走了進來。'],{0:{sfx:'toot'},1:{sfx:'clack'},2:{show:2,sfx:'gasp'},3:{sfx:'clack'}})},
  B.ask({q:'女孩的手是什麼樣子？她手裡拿著什麼呢？'}),
- {title:'仔細看看女孩',stage:girlBig(),
+ {title:'仔細看看女孩',qtag:'女孩的手？手裡拿什麼？',stage:girlBig(),
   lines:['她的頭髮乾乾的，盤成髮髻{ㄐㄧˋ}。','臉頰紅紅的，有一道道裂痕。','綠色圍巾髒髒的，掛在包袱{ㄈㄨˊ}上。','她的雙手滿是凍瘡，','緊緊抓著一張紅色的三等車票。'],block:1,
   steps:F(['她的頭髮乾乾的，盤成髮髻{ㄐㄧˋ}。','臉頰紅紅的，有一道道裂痕。','綠色圍巾髒髒的，掛在包袱{ㄈㄨˊ}上。','她的雙手滿是凍瘡，','緊緊抓著一張紅色的三等車票。'],{0:{show:1,sfx:'pop'},1:{show:2,sfx:'pop'},2:{show:3,sfx:'pop'},3:{show:4,sfx:'pop'},4:{show:5,sfx:'tada'}})},
- {title:'我心灰意冷',stage:car+P(110,200,1,me({sit:1,mouth:'sad'}),{lab:'我'})+P(270,206,1,girl(),{lab:'女孩'})+st(1,`<g class="ms-tw">${P(120,60,1,'<text font-size="34">💤</text>')}</g>`),
+ {title:'我心灰意冷',qtag:'女孩的手？手裡拿什麼？',stage:car+P(110,200,1,me({sit:1,mouth:'sad'}),{lab:'我'})+P(270,206,1,girl(),{lab:'女孩'})+st(1,`<g class="ms-tw">${P(120,60,1,'<text font-size="34">💤</text>')}</g>`),
   lines:['女孩走錯了車廂。','我覺得她又狼狽、又無趣。','我心灰意冷，','閉上了眼睛……'],block:1,
   steps:F(['女孩走錯了車廂。','我覺得她又狼狽、又無趣。','我心灰意冷，','閉上了眼睛……'],{1:{sfx:'sigh'},3:{show:1,sfx:'snore'}})},
- {title:'女孩要開窗',stage:car+P(110,200,1,me({sit:1,mouth:'o'}),{lab:'我'})+`<g class="ms-shake">${P(250,206,1,girl({pose:'up'}),{lab:'女孩'})}</g>`+st(1,G.label(330,40,'嘿咻！',{c:'#c62828'})),
+ {title:'女孩要開窗',qtag:'女孩的手？手裡拿什麼？',stage:car+P(110,200,1,me({sit:1,mouth:'o'}),{lab:'我'})+`<g class="ms-shake">${P(250,206,1,girl({pose:'up'}),{lab:'女孩'})}</g>`+st(1,G.label(330,40,'嘿咻！',{c:'#c62828'})),
   lines:['我睜開眼，女孩竟然坐到我身邊！','她一直想打開車窗。','玻璃窗好難開，','她用力到臉都紅了。','我冷冷的想：她打不開的。'],block:1,
   steps:F(['我睜開眼，女孩竟然坐到我身邊！','她一直想打開車窗。','玻璃窗好難開，','她用力到臉都紅了。','我冷冷的想：她打不開的。'],{0:{sfx:'boing'},1:{sfx:'creak'},2:{show:1,sfx:'creak'}})},
  B.ask({q:'女孩為什麼一定要打開車窗呢？'}),
- {title:'衝進隧道！',stage:tunnel+P(110,200,1,me({sit:1,mouth:'o'}),{lab:'我'})+P(250,206,1,girl({pose:'up'}),{lab:'女孩'})+st(2,`<g class="ms-shake">${G.label(200,40,'咳！咳！',{c:'#212121',bg:'#eceff1'})}</g>`),
+ {title:'衝進隧道！',qtag:'女孩為什麼要開窗？',stage:tunnel+P(110,200,1,me({sit:1,mouth:'o'}),{lab:'我'})+P(250,206,1,girl({pose:'up'}),{lab:'女孩'})+st(2,`<g class="ms-shake">${G.label(200,40,'咳！咳！',{c:'#212121',bg:'#eceff1'})}</g>`),
   lines:['嗚——火車衝進隧道！','女孩卯足全力，窗戶開了！','黑煙一下子衝進車廂，','我咳到喘不過氣。','女孩卻全神貫注的看著前方。'],block:1,
   steps:F(['嗚——火車衝進隧道！','女孩卯足全力，窗戶開了！','黑煙一下子衝進車廂，','我咳到喘不過氣。','女孩卻全神貫注的看著前方。'],{0:{sfx:'toot'},1:{sfx:'whoosh'},2:{sfx:'wind'},3:{sfx:'cough',show:2},4:{sfx:'beat'}})},
  B.ask({q:'火車鑽出隧道以後，窗外會出現誰呢？'}),
- {title:'岔路的三個男孩',stage:outside+`<g class="ms-goR">${P(90,150,1,train)}</g>`+st(2,P(250,204,1,boys('ms-hop')))+st(3,G.label(300,40,'姐姐！姐姐！',{c:'#e65100'})),
+ {title:'岔路的三個男孩',qtag:'窗外會出現誰？',stage:outside+`<g class="ms-goR">${P(90,150,1,train)}</g>`+st(2,P(250,204,1,boys('ms-hop')))+st(3,G.label(300,40,'姐姐！姐姐！',{c:'#e65100'})),
   lines:['火車鑽出隧道，','經過一條岔路。','欄柵{ㄓㄚˋ}後面，站著三個紅臉蛋的男孩。','他們舉高雙手，大聲喊叫。'],block:1,
   steps:F(['火車鑽出隧道，','經過一條岔路。','欄柵{ㄓㄚˋ}後面，站著三個紅臉蛋的男孩。','他們舉高雙手，大聲喊叫。'],{0:{sfx:'chug'},1:{sfx:'tick'},2:{show:2,sfx:'gasp'},3:{show:3,sfx:'cheer'}})},
- {title:'飛呀飛的橘子',stage:outside+P(90,150,1,train)+P(250,204,1,boys('ms-hop'))+st(2,[0,1,2,3,4].map(k=>`<g class="ms-upDown" style="animation-delay:${k*.3}s">${P(140+k*30,90+(k%2)*20,1.3,orange)}</g>`).join(''))+st(3,G.label(200,40,'原來是這樣！',{c:'#c62828'})),
+ {title:'飛呀飛的橘子',qtag:'女孩為什麼要開窗？',stage:outside+P(90,150,1,train)+P(250,204,1,boys('ms-hop'))+st(2,[0,1,2,3,4].map(k=>`<g class="ms-upDown" style="animation-delay:${k*.3}s">${P(140+k*30,90+(k%2)*20,1.3,orange)}</g>`).join(''))+st(3,G.label(200,40,'原來是這樣！',{c:'#c62828'})),
   lines:['女孩伸出滿是凍瘡的手，','用力的左右揮動。','五、六顆橘子，從天上飛落下來！','我頓時恍然大悟。','女孩打開窗，是要把橘子送給弟弟們！'],block:1,
   steps:F(['女孩伸出滿是凍瘡的手，','用力的左右揮動。','五、六顆橘子，從天上飛落下來！','我頓時恍然大悟。','女孩打開窗，是要把橘子送給弟弟們！'],{1:{sfx:'whoosh'},2:{show:2,sfx:'drop'},3:{show:3,sfx:'tada'},4:{sfx:'cheer'}})},
  B.ask({q:'看見橘子飛出去，作者的心情會變成怎樣呢？'}),
- {title:'莫名的喜悅',stage:car+P(110,200,1,me({sit:1}),{lab:'我'})+P(270,206,1,girl(),{lab:'女孩'})+st(3,`<g class="ms-tw">${P(150,60,1,'<text font-size="34">💛</text>')}</g>`),
+ {title:'莫名的喜悅',qtag:'作者的心情會變怎樣？',stage:car+P(110,200,1,me({sit:1}),{lab:'我'})+P(270,206,1,girl(),{lab:'女孩'})+st(3,`<g class="ms-tw">${P(150,60,1,'<text font-size="34">💛</text>')}</g>`),
   lines:['女孩要去外地工作，','弟弟們特地來送行。','橘子，是她送給弟弟們的禮物。','我的心裡升起一股喜悅，','忘記了所有的疲倦。'],block:1,
   steps:F(['女孩要去外地工作，','弟弟們特地來送行。','橘子，是她送給弟弟們的禮物。','我的心裡升起一股喜悅，','忘記了所有的疲倦。'],{0:{sfx:'chug'},2:{sfx:'heart'},3:{show:3,sfx:'sparkle'},4:{sfx:'twinkle'}})},
  B.quiz({q:'女孩為什麼一直想打開車窗？',opts:['要把橘子扔給送行的弟弟們','她覺得太熱','她想看隧道'],a:0,ex:'為的是送給特地來為她送行的弟弟們。'}),
@@ -2564,7 +2564,7 @@ B.char=o=>{
 /* 考考你：唸題目、唸選項，停 2 秒，再說答案 */
 B.ask=o=>{const stage=o.pic||`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#e3f2fd','#bbdefb'],[['🤔',200,105,110,'ms-bob'],['❓',80,60,56,'ms-tw'],['❓',320,60,50,'ms-tw',0,.6],['👂',320,170,46,'ms-pulse','仔細聽'],['💭',80,170,46,'ms-pulse',0,.4]],'想一想')}</svg>`;
  const panel=`<div class="ms-tbox focus"><span class="blk now" data-k="0" style="color:#1565c0">${R('想一想：'+o.q)}</span><div class="ms-ask-hint st" data-k="9" style="margin-top:10px;font-size:.8em;color:#c0392b">${R(o.hint||'答案就在後面的故事裡，仔細聽喔！')}</div></div>`;
- return {t:'ask',title:'想一想',stage,panel,steps:[{s:'想一想：'+o.q,sfx:'question'},{wait:o.wait||2200},{s:o.hint||'答案就在後面的故事裡，仔細聽喔！',show:9,sfx:'twinkle'}],endWait:600}};
+ return {t:'ask',title:'想一想',stage,panel,steps:[{s:'想一想：'+o.q,sfx:'question'},{show:9},{wait:o.wait||1000}],endWait:200}};
 B.quiz=o=>{
  const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#fff8e1','#ffe0b2'],[['🤔',200,110,110,'ms-bob'],['❓',85,60,50,'ms-tw'],['❓',315,65,46,'ms-tw',0,.6],['💡',315,165,44,'ms-pulse',0,1],['✏️',85,165,40,'ms-hop',0,.3]],'想一想')}</svg>`;
  const panel=`<div class="ms-gu" style="text-align:center"><span class="ms-lb">考考你</span><div class="ms-row ms-qtext">${R(o.q)}</div><div class="ms-opts">${o.opts.map((x,k)=>`<span data-o="${k}"><i>${k+1}</i>${R(x)}</span>`).join('')}</div></div><div class="ms-note ms-ex" style="visibility:hidden;color:#1b5e20">${R(o.ex||'')}</div>`;
@@ -2609,6 +2609,7 @@ body.ms-open .scrollcue{display:none!important}
 #msOv .ms-wrap{height:100%;display:flex;flex-direction:column;padding:6px;gap:6px}
 #msOv .ms-stage{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#fff8e3;border:4px solid #6b4423;border-radius:12px;overflow:hidden}
 #msOv .ms-stage>svg{width:100%;height:100%}
+#msOv .ms-qtag{position:absolute;top:40px;left:50%;transform:translateX(-50%);z-index:3;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:999px;padding:3px 16px;font-size:clamp(15px,min(4.2vw,3.4vh),24px);font-weight:900;white-space:nowrap;max-width:92%;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:msFocusIn .5s}
 #msOv .ms-right{flex:0 1 auto;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto}
 #msOv .ms-right>*{flex-shrink:0}
 #msOv .ms-chhead{position:absolute;left:6px;top:6px;z-index:3;background:#c0392b;color:#fff;font-weight:900;font-size:clamp(12px,3.2vw,16px);border-radius:8px;padding:2px 8px;pointer-events:none}
@@ -2802,7 +2803,7 @@ function render(){
   items=toItems(pg);
   if(pg.sfx)setTimeout(()=>sfx(pg.sfx),150);
  }
- q('.ms-main',ov).innerHTML=`<div class="ms-wrap"><div class="ms-stage"><div class="ms-chhead">${esc(L.chapters[pg.ch].short||'')}</div>${stage}</div><div class="ms-right">${panel}</div>
+ q('.ms-main',ov).innerHTML=`<div class="ms-wrap"><div class="ms-stage"><div class="ms-chhead">${esc(L.chapters[pg.ch].short||'')}</div>${pg.qtag?`<div class="ms-qtag">❓ ${R(pg.qtag)}</div>`:''}${stage}</div><div class="ms-right">${panel}</div>
  <div class="ms-nav">${scrubHTML(P.length,i)}<button class="ms-btn" id="msPrev">上一頁</button><button class="ms-btn" id="msAgain">再聽一次</button><button class="ms-btn" id="msNext">下一頁</button></div></div>`;
  bind&&bind();
  if(pg.init)try{pg.init(ov)}catch(e){console.error(e)}
