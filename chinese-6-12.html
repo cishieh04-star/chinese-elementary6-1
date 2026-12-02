@@ -2039,6 +2039,21 @@ const tunnel=`<rect width="400" height="250" fill="#212121"/>${[...Array(6)].map
 const outside=`<rect width="400" height="250" fill="#90a4ae"/><path d="M0,150 L120,90 L220,140 L330,80 L400,120 L400,250 L0,250Z" fill="#a1887f"/><rect y="200" width="400" height="50" fill="#795548"/>${[...Array(8)].map((_,k)=>`<rect x="${200+k*22}" y="168" width="6" height="36" fill="#eceff1"/>`).join('')}<rect x="196" y="176" width="180" height="6" fill="#eceff1"/>`;
 const train=`<g><rect x="-80" y="-50" width="160" height="50" rx="8" fill="#2e7d32" stroke="#1b5e20" stroke-width="3"/>${[-60,-20,20].map(x=>`<rect x="${x}" y="-42" width="30" height="20" fill="#e3f2fd"/>`).join('')}<circle cx="-50" cy="4" r="9" fill="#212121"/><circle cx="50" cy="4" r="9" fill="#212121"/></g>`;
 const tagore=G.adult({shirt:'#fff8e1',hairc:'#eeeeee'});
+const PIC={'廂':G.emo(["#fff3e0", "#ffe0b2"],[["🚃", 230, 110, 120, "ms-bob", "車廂"], ["🚃", 70, 110, 60, "ms-bob", 0, 0.3]],"車廂"),
+ '頰':G.emo(["#e3f2fd", "#bbdefb"],[["☺️", 200, 110, 110, "ms-pulse"]],"紅紅的臉頰"),
+ '袱':G.emo(["#e8f5e9", "#c8e6c9"],[["👧", 140, 115, 90, "ms-bob", "女孩"]],"包袱")+P(270,200,1.6,`<g class="ms-bob"><circle r="34" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><path d="M-10,-30 l10,-16 l10,16" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/><path d="M-26,-6 q26,14 52,0" stroke="#6d4c41" stroke-width="3" fill="none"/></g>`),
+ '瘡':G.emo(["#e3f2fd", "#bbdefb"],[["🥶", 140, 105, 90, "ms-shake"], ["🖐️", 275, 115, 70, "ms-pulse", "凍瘡的手"]],"凍瘡"),
+ '髻':G.emo(["#ede7f6", "#d1c4e9"],[],"髮髻")+P(200,214,1.5,girl()),
+ '狽':G.emo(["#fffde7", "#fff59d"],[["😖", 200, 110, 100, "ms-shake"], ["💦", 290, 60, 40, "ms-tw"]],"狼狽"),
+ '憊':G.emo(["#e0f7fa", "#b2ebf2"],[["😩", 180, 110, 100, "ms-bob"], ["🪫", 305, 80, 50, "ms-pulse", "沒電了"]],"疲憊"),
+ '淒':G.emo(["#90a4ae", "#455a64"],[["🚂", 200, 120, 100, "ms-shake"], ["📢", 305, 55, 40, "ms-pulse"]],"淒厲的汽笛聲"),
+ '隧':G.emo(["#8d6e63", "#4e342e"],[["⛰️", 200, 120, 130, ""], ["🚃", 200, 165, 46, "ms-goR"]],"隧道"),
+ '貫':G.emo(["#e8f5e9", "#c8e6c9"],[["🧐", 180, 110, 100, "ms-pulse"], ["🎯", 305, 80, 50, "ms-bob"]],"全神貫注"),
+ '岔':G.emo(["#fce4ec", "#f8bbd0"],[["🔀", 200, 105, 100, "ms-pulse"]],"岔路"),
+ '柵':G.emo(["#ede7f6", "#d1c4e9"],[["🚧", 200, 115, 110, "ms-bob"]],"欄柵"),
+ '矮':G.emo(["#fffde7", "#fff59d"],[["👦", 130, 145, 50, "ms-hop", "矮"], ["🧑", 270, 105, 100, "ms-bob", "高"]],"矮小"),
+ '扔':G.emo(["#e0f7fa", "#b2ebf2"],[["✋", 110, 140, 60, "ms-shake"], ["🍊", 180, 80, 40, "ms-fly"], ["🍊", 250, 100, 40, "ms-fly", 0, 0.4], ["👦", 320, 140, 50, "ms-hop", "弟弟"]],"扔出去"),
+ '悶':G.emo(["#b0bec5", "#78909c"],[["😔", 200, 115, 100, "ms-bob"], ["☁️", 110, 45, 50, "ms-bob"], ["☁️", 290, 45, 50, "ms-bob", 0, 0.5]],"鬱悶")};
 return {id:'6-12',
 chapters:[
 {name:'第一章　課文〈橘子〉',short:'課文',intro:'一個疲倦的人坐上火車，對面坐著一個看起來很平凡的女孩。可是，女孩做了一件事，讓他的心整個改變了！',pages:[
@@ -2064,21 +2079,21 @@ chapters:[
  B.quiz({q:'故事最後，作者的心情變得怎麼樣？',opts:['升起一股莫名的喜悅','更加鬱悶','非常生氣'],a:0,ex:'靈魂深處升起了一股莫名的喜悅。'}),
 ]},
 {name:'第二章　生字教室',short:'生字',intro:'一起認識這一課的生字！',pages:[
- B.char({c:'廂',z:'ㄒㄧㄤ',bu:'广',n:12,how:'車廂的廂。',w:['車廂','廂房'],s:'我坐在二等車廂裡。',tip:'廂是广字頭，和房子有關；箱是竹字頭，是箱子。',pic:car}),
- B.char({c:'頰',z:'ㄐㄧㄚˊ',bu:'頁',n:16,how:'臉頰的頰。',w:['臉頰'],s:'乾裂的痕跡在紅色臉頰上。',pic:car+P(200,206,1.2,girl())}),
- B.char({c:'袱',z:'ㄈㄨˊ',bu:'衣',n:11,how:'包袱的袱。',w:['包袱'],s:'圍巾垂掛在包袱{ㄈㄨˊ}上。',pic:car+P(200,206,1.2,girl({pose:'hold'}))}),
- B.char({c:'瘡',z:'ㄔㄨㄤ',bu:'疒',n:15,how:'凍瘡的瘡。',w:['凍瘡','瘡疤'],s:'那雙手滿是凍瘡。',tip:'凍瘡：天氣太冷，手腳凍得又紅又腫又痛。',pic:car+P(200,206,1.2,girl({pose:'hold'}))}),
- B.char({c:'髻',z:'ㄐㄧˋ',bu:'髟',n:16,how:'髮髻的髻，把頭髮盤起來。',w:['髮髻'],s:'她的頭髮盤成一個髮髻{ㄐㄧˋ}。',pic:car+P(200,206,1.2,girl())}),
- B.char({c:'狽',z:'ㄅㄟˋ',bu:'犬',n:10,how:'狼狽的狽。',w:['狼狽'],s:'這個走錯車廂又狼狽的女孩。',pic:car+P(200,206,1.2,girl())}),
- B.char({c:'憊',z:'ㄅㄟˋ',bu:'心',n:16,how:'疲憊的憊，很累。',w:['疲憊'],s:'疲憊而又索然無味。',pic:car+P(200,200,1.1,me({sit:1}))}),
- B.char({c:'淒',z:'ㄑㄧ',bu:'水',n:11,how:'淒厲的淒。',w:['淒厲','淒涼'],s:'火車發出了淒厲的喊聲。',pic:tunnel}),
- B.char({c:'隧',z:'ㄙㄨㄟˋ',bu:'阜',n:16,how:'隧道的隧。',w:['隧道'],s:'火車衝進隧道。',pic:tunnel}),
- B.char({c:'貫',z:'ㄍㄨㄢˋ',bu:'貝',n:11,how:'全神貫注的貫。',w:['全神貫注','貫穿'],s:'她全神貫注的盯著前進的方向。',pic:tunnel+P(200,206,1.2,girl({pose:'up'}))}),
- B.char({c:'岔',z:'ㄔㄚˋ',bu:'山',n:7,how:'岔路的岔。',w:['岔路'],s:'火車經過山嶺中的岔路。',tip:'岔：山被分開，就是岔路。',pic:outside}),
- B.char({c:'柵',z:'ㄓㄚˋ',bu:'木',n:9,how:'欄柵的柵。',w:['欄柵'],s:'岔路的欄柵{ㄓㄚˋ}後，站著三個男孩。',pic:outside+P(250,204,1,boys())}),
- B.char({c:'矮',z:'ㄞˇ',bu:'矢',n:13,how:'矮小的矮。',w:['矮小'],s:'他們的個子都很矮小。',pic:outside+P(250,204,1,boys())}),
- B.char({c:'扔',z:'ㄖㄥ',bu:'手',n:5,how:'扔東西的扔。',w:['扔出去'],s:'把懷裡的橘子從窗口扔出去。',pic:outside+P(200,120,1.6,orange)}),
- B.char({c:'悶',z:'ㄇㄣˋ',bu:'心',n:12,how:'鬱悶的悶。',w:['鬱悶','悶熱'],s:'令人鬱{ㄩˋ}悶而又無聊的人生。',tip:'心被關在門裡，就會悶。',pic:car}),
+ B.char({c:'廂',z:'ㄒㄧㄤ',bu:'广',n:12,how:'車廂的廂。',w:['車廂','廂房'],s:'我坐在二等車廂裡。',tip:'廂是广字頭，和房子有關；箱是竹字頭，是箱子。',pic:PIC['廂']}),
+ B.char({c:'頰',z:'ㄐㄧㄚˊ',bu:'頁',n:16,how:'臉頰的頰。',w:['臉頰'],s:'乾裂的痕跡在紅色臉頰上。',pic:PIC['頰']}),
+ B.char({c:'袱',z:'ㄈㄨˊ',bu:'衣',n:11,how:'包袱的袱。',w:['包袱'],s:'圍巾垂掛在包袱{ㄈㄨˊ}上。',pic:PIC['袱']}),
+ B.char({c:'瘡',z:'ㄔㄨㄤ',bu:'疒',n:15,how:'凍瘡的瘡。',w:['凍瘡','瘡疤'],s:'那雙手滿是凍瘡。',tip:'凍瘡：天氣太冷，手腳凍得又紅又腫又痛。',pic:PIC['瘡']}),
+ B.char({c:'髻',z:'ㄐㄧˋ',bu:'髟',n:16,how:'髮髻的髻，把頭髮盤起來。',w:['髮髻'],s:'她的頭髮盤成一個髮髻{ㄐㄧˋ}。',pic:PIC['髻']}),
+ B.char({c:'狽',z:'ㄅㄟˋ',bu:'犬',n:10,how:'狼狽的狽。',w:['狼狽'],s:'這個走錯車廂又狼狽的女孩。',pic:PIC['狽']}),
+ B.char({c:'憊',z:'ㄅㄟˋ',bu:'心',n:16,how:'疲憊的憊，很累。',w:['疲憊'],s:'疲憊而又索然無味。',pic:PIC['憊']}),
+ B.char({c:'淒',z:'ㄑㄧ',bu:'水',n:11,how:'淒厲的淒。',w:['淒厲','淒涼'],s:'火車發出了淒厲的喊聲。',pic:PIC['淒']}),
+ B.char({c:'隧',z:'ㄙㄨㄟˋ',bu:'阜',n:16,how:'隧道的隧。',w:['隧道'],s:'火車衝進隧道。',pic:PIC['隧']}),
+ B.char({c:'貫',z:'ㄍㄨㄢˋ',bu:'貝',n:11,how:'全神貫注的貫。',w:['全神貫注','貫穿'],s:'她全神貫注的盯著前進的方向。',pic:PIC['貫']}),
+ B.char({c:'岔',z:'ㄔㄚˋ',bu:'山',n:7,how:'岔路的岔。',w:['岔路'],s:'火車經過山嶺中的岔路。',tip:'岔：山被分開，就是岔路。',pic:PIC['岔']}),
+ B.char({c:'柵',z:'ㄓㄚˋ',bu:'木',n:9,how:'欄柵的柵。',w:['欄柵'],s:'岔路的欄柵{ㄓㄚˋ}後，站著三個男孩。',pic:PIC['柵']}),
+ B.char({c:'矮',z:'ㄞˇ',bu:'矢',n:13,how:'矮小的矮。',w:['矮小'],s:'他們的個子都很矮小。',pic:PIC['矮']}),
+ B.char({c:'扔',z:'ㄖㄥ',bu:'手',n:5,how:'扔東西的扔。',w:['扔出去'],s:'把懷裡的橘子從窗口扔出去。',pic:PIC['扔']}),
+ B.char({c:'悶',z:'ㄇㄣˋ',bu:'心',n:12,how:'鬱悶的悶。',w:['鬱悶','悶熱'],s:'令人鬱{ㄩˋ}悶而又無聊的人生。',tip:'心被關在門裡，就會悶。',pic:PIC['悶']}),
  B.quiz({q:'小挑戰：「火車開進了（　）道」，要填哪個字？',big:'（　）道',opts:['隧','遂','燧'],a:0,ex:'隧道是穿過山的路，用左耳旁的隧。'}),
 ]},
 {name:'第三章　修辭教室：設問、譬喻、人物描寫',short:'修辭',intro:'問句有三種不同的用法！我們還要學作者怎麼用外表和行為，把女孩寫得活靈活現。',pages:[
@@ -2242,6 +2257,8 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}"><text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text></g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
@@ -2481,7 +2498,7 @@ B.char=o=>{
  return {t:'char',title:`生字「${PL(o.c)}」`,stage,panel,steps,endWait:900}};
 /* 考考你：唸題目、唸選項，停 2 秒，再說答案 */
 B.quiz=o=>{
- const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<div class="ms-center"><div class="ms-seal" style="transform:none">？</div><div class="ms-done">${R('想一想')}</div></div>`;
+ const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#fff8e1','#ffe0b2'],[['🤔',200,110,110,'ms-bob'],['❓',85,60,50,'ms-tw'],['❓',315,65,46,'ms-tw',0,.6],['💡',315,165,44,'ms-pulse',0,1],['✏️',85,165,40,'ms-hop',0,.3]],'想一想')}</svg>`;
  const panel=`<div class="ms-gu" style="text-align:center"><span class="ms-lb">考考你</span><div class="ms-row ms-qtext">${R(o.q)}</div><div class="ms-opts">${o.opts.map((x,k)=>`<span data-o="${k}"><i>${k+1}</i>${R(x)}</span>`).join('')}</div></div><div class="ms-note ms-ex" style="visibility:hidden;color:#1b5e20">${R(o.ex||'')}</div>`;
  const steps=[{s:'考考你：'+(o.say||o.q)}];
  o.opts.forEach((x,k)=>steps.push({s:`第${k+1}個，${x}`,fn:()=>{qa('.ms-opts span',ov).forEach(e=>e.classList.toggle('cur',+e.dataset.o===k))}}));
@@ -2645,6 +2662,14 @@ body.zy-off #msOv rt{display:none}
 #msOv .st.on .ms-draw,#msOv .ms-draw.on{animation:msDraw 1.4s ease-out forwards}
 @keyframes msDraw{to{stroke-dashoffset:0}}
 #msOv .ms-upDown{animation:msUD 2s ease-in-out infinite}
+#msOv .ms-shake{animation:msShake .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-pulse{animation:msPls 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-fall{animation:msFall 2.2s ease-in infinite}
+#msOv .ms-sway{animation:msSway 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes msShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
+@keyframes msPls{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes msFall{0%{transform:translateY(-60px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+@keyframes msSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes msUD{50%{transform:translateY(-40px)}}
 #dTeach{animation:msPulse 1.3s infinite;box-shadow:0 0 0 3px #ffd54a;font-size:1.08em}
 `;
@@ -2746,6 +2771,32 @@ function close(){
 }
 W.MS={open,close};
 D.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#dTeach');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+})();
+
+/* ===== 名師教室：文字太多時自動縮小，不會被遮住 ===== */
+(function(){let busy=0;
+ function fit(){busy=0;document.querySelectorAll('#msOv .ms-right').forEach(box=>{const kids=[...box.children];if(!kids.length)return;kids.forEach(e=>e.style.zoom='');
+  for(let n=0;n<4;n++){if(box.scrollHeight<=box.clientHeight+3)break;const cur=parseFloat(kids[0].style.zoom||1);const f=Math.max(.55,cur*(box.clientHeight-6)/box.scrollHeight);if(f>=cur-.005)break;kids.forEach(e=>e.style.zoom=f.toFixed(3))}})}
+ function req(){if(!busy){busy=1;requestAnimationFrame(()=>setTimeout(fit,40))}}
+ addEventListener('resize',req);
+ new MutationObserver(m=>{if(m.some(r=>!(r.target.closest&&r.target.closest('.ms-right')&&r.type==='attributes'&&r.attributeName==='style')))req()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+})();
+
+</script>
+<script>
+/* ===== 自動縮放：題目一定完整顯示，不需要往下捲 ===== */
+(function(){
+  const MIN=.6;let busy=0;
+  function fit(){busy=0;const sb=[...document.querySelectorAll('#app .screen .stagebody')].pop();if(!sb)return;
+    const kids=[...sb.children].filter(e=>!e.classList.contains('dockbar'));if(!kids.length)return;
+    kids.forEach(e=>e.style.zoom='');
+    for(let n=0;n<3;n++){const over=sb.scrollHeight-sb.clientHeight;if(over<=4)break;
+      const cur=parseFloat(kids[0].style.zoom||1);const f=Math.max(MIN,cur*(sb.clientHeight-8)/sb.scrollHeight);
+      if(f>=cur-.005)break;kids.forEach(e=>e.style.zoom=f.toFixed(3))}}
+  function req(){if(!busy){busy=1;requestAnimationFrame(()=>setTimeout(fit,30))}}
+  addEventListener('resize',req);
+  const go=()=>{const app=document.getElementById('app');if(!app)return setTimeout(go,200);new MutationObserver(req).observe(app,{childList:true,subtree:true,characterData:true});req()};go();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);
 })();
 
 </script>
