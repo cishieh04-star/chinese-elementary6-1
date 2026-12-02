@@ -2765,7 +2765,7 @@ function render(){
   const FOC=(L.focus||pg.focus)&&pg.block&&!pg.panel&&(pg.lines||[]).length>1;
   panel=pg.panel!=null?(typeof pg.panel==='function'?pg.panel():pg.panel):`<div class="ms-tbox ${FOC?'focus ':''}${((pg.lines||[]).length>3||(pg.lines||[]).join('').length>66)&&pg.block?'sm':''}">${(pg.lines||[]).map((s,k)=>`<span data-k="${k}" class="${pg.block?'blk':''}${FOC&&k===0?' now':''}">${R(s)}</span>`).join('')}${FOC?`<div class="ms-dots">${(pg.lines||[]).map((_,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div>`:''}</div>`;
   items=toItems(pg);
-  if(pg.sfx)setTimeout(()=>sfx(pg.sfx),150);else if(L.lively&&pg.t!=='title')setTimeout(()=>sfx('page'),120);
+  if(pg.sfx)setTimeout(()=>sfx(pg.sfx),150);
  }
  q('.ms-main',ov).innerHTML=`<div class="ms-wrap"><div class="ms-stage"><div class="ms-chhead">${esc(L.chapters[pg.ch].short||'')}</div>${stage}</div><div class="ms-right">${panel}</div>
  <div class="ms-nav">${scrubHTML(P.length,i)}<button class="ms-btn" id="msPrev">上一頁</button><button class="ms-btn" id="msAgain">再聽一次</button><button class="ms-btn" id="msNext">下一頁</button></div></div>`;
