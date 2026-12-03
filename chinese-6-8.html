@@ -597,7 +597,7 @@ function bigLabel(x,y,t,c){return `<text x="${x}" y="${y}" text-anchor="middle" 
 const SC={
  hunt:()=>forestBg()+P(56,206,.45,rabbit(),{lab:'兔子',ly:14})+P(190,215,1,tiger(),{cls:'a-prowl',lab:'老虎'})+bubble(285,30,150,['肚子好餓喔！','有什麼可以吃？'],255,118),
  catch:()=>forestBg()+P(150,215,1,tiger({open:1}),{lab:'老虎'})+P(285,215,.95,fox({scared:1}),{flip:1,cls:'a-shake',lab:'狐狸'})+bubble(130,26,140,['抓到你了！'],180,90)+bubble(320,60,70,['啊！'],295,140),
- talk:(L)=>forestBg()+P(110,215,.92,tiger(),{lab:'老虎'})+bubble(95,40,46,['？'],130,100,{think:1})+P(290,215,1.05,fox(),{flip:1,cls:'a-bob',lab:'狐狸'})+bubble(250,10,Math.max(...L.map(l=>l.length))*16+24,L,268,128,{col:'#8a1a10'}),
+ talk:(L=['你不敢吃我！'])=>forestBg()+P(110,215,.92,tiger(),{lab:'老虎'})+bubble(95,40,46,['？'],130,100,{think:1})+P(290,215,1.05,fox(),{flip:1,cls:'a-bob',lab:'狐狸'})+bubble(250,10,Math.max(...L.map(l=>l.length))*16+24,L,268,128,{col:'#8a1a10'}),
  sky:()=>forestBg()+`<g class="a-bob"><ellipse cx="200" cy="55" rx="80" ry="26" fill="#fff"/><ellipse cx="160" cy="48" rx="40" ry="24" fill="#fff"/><ellipse cx="240" cy="45" rx="44" ry="26" fill="#fff"/>
  <text x="200" y="64" text-anchor="middle" font-size="22" font-weight="900" fill="#b8860b">天上的神</text></g>`+P(110,215,.85,tiger(),{lab:'老虎'})+P(290,215,1,fox({sly:1}),{flip:1,lab:'狐狸'})+bubble(300,92,150,['天上的神命令我','管理百獸！'],290,150,{col:'#8a1a10'}),
  walk:()=>forestBg()+`<g class="a-march">`+P(265,215,.85,fox({sly:1}),{lab:'狐狸'})+P(115,215,.9,tiger(),{lab:'老虎'})+`</g>`+bubble(300,28,130,['跟我來！'],290,110),
@@ -634,27 +634,31 @@ const IC={
 
 /* ================= 故事資料（白話） ================= */
 const FOX_STORY=[
- {sc:'hunt',sfx:'roar',L:['森林裡，住著一隻大老虎。','有一天，老虎肚子好餓，到處找動物來吃。']},
- {sc:'catch',sfx:'roar',L:['老虎找呀找，一下子就抓到了一隻狐狸！','狐狸嚇了一大跳。']},
- {sc:'talk',arg:['你不敢吃我！'],L:['可是，狐狸很聰明，眼珠子一轉，大聲說：','「你不敢吃我！天上的神派我來管理所有的動物。」','「你要是吃了我，就是不聽從天上的神！」']},
- {sc:'talk',arg:['你不相信嗎？','跟在我後面看看！'],L:['狐狸又說：「你不相信嗎？」','「我走在前面，你跟在我後面，看看動物們見到我，有誰敢不逃跑！」']},
- {sc:'walk',L:['老虎覺得狐狸說得有道理，','就跟在狐狸的後面，一起走進森林。']},
- {sc:'run',sfx:'run',L:['兔子、小鹿和猴子，一看到牠們，','全都嚇得趕快逃跑了！']},
- {sc:'think',L:['老虎不知道，動物們其實是怕牠自己，','還以為大家怕的是狐狸呢！']},
- {sc:'foxMoral',sfx:'bell',L:['這就是「狐假虎威」。「假」是「借」的意思。','狐狸借了老虎的威風，去嚇唬別的動物。','後來，我們用「狐假虎威」，比喻一個人靠著別人的勢力，去欺負、嚇唬別人。']},
+ {sc:'hunt',sfx:'roar',L:['森林裡，住著一隻大老虎。|roar','有一天，老虎肚子好餓，','到處找動物來吃。|run']},
+ {sc:'catch',sfx:'roar',L:['老虎找呀找，|run','一下子抓到一隻狐狸！|gasp','狐狸嚇了一大跳。|beat']},
+ {ask:'被老虎抓到的狐狸，要怎麼逃走呢？',L:['想一想：被老虎抓到的狐狸，要怎麼逃走呢？']},
+ {sc:'talk',arg:['你不敢吃我！'],L:['可是，狐狸很聰明，|sparkle','眼珠子一轉，大聲說：','「你不敢吃我！|beat','天上的神派我來，','管理所有的動物。」','「你吃了我，','就是不聽天上的神！」|drum'],tag:'狐狸怎麼逃走？'},
+ {sc:'talk',arg:['你不相信嗎？','跟在我後面看看！'],L:['狐狸又說：','「你不相信嗎？|question','我走前面，你跟後面，|tick','看看誰敢不逃跑！」'],tag:'狐狸怎麼逃走？'},
+ {sc:'walk',L:['老虎覺得有道理，','就跟在狐狸後面，|tick','一起走進森林。']},
+ {ask:'動物們看到狐狸和老虎，會怎麼樣？',L:['想一想：動物們看到狐狸和老虎，會怎麼樣？']},
+ {sc:'run',sfx:'run',L:['兔子、小鹿和猴子，|pop','一看到牠們，','全都嚇得逃跑了！|run'],tag:'動物們會怎麼樣？'},
+ {sc:'think',L:['老虎不知道，','動物們其實是怕牠自己，|roar','還以為大家怕的是狐狸呢！|gasp'],tag:'動物們會怎麼樣？'},
+ {sc:'foxMoral',sfx:'bell',L:['這就是「狐假虎威」。|bell','「假」是「借」的意思。','狐狸借了老虎的威風，|roar','去嚇唬別的動物。','比喻靠著別人的勢力，','去欺負別人。|tada']}
 ];
 const YU_STORY=[
- {sc:'zhaoPlan',L:['很久很久以前，中國分成很多個國家。','趙國的國王，叫做趙惠王。','他覺得趙國的軍隊很強，想去攻打旁邊的燕國。']},
- {sc:'advisor',L:['有一個聰明的人，叫做蘇代。','他想：「兩個國家打仗，老百姓會很痛苦。」','於是，他去見趙惠王，說了一個故事。']},
- {sc:'clamOpen',L:['蘇代說：「我今天經過易水河邊，','看到一個蚌，張開殼在曬太陽。」']},
- {sc:'birdCome',sfx:'whoosh',L:['「這時候，飛來一隻鷸鳥，','伸出長長的嘴，想要吃蚌的肉。」']},
- {sc:'clamp',sfx:'snap',L:['「蚌嚇了一跳，馬上把殼合起來，','緊緊夾住了鷸鳥的嘴！」']},
- {sc:'birdSay',L:['「鷸鳥說：今天不下雨，明天不下雨，你就會被太陽曬死！」']},
- {sc:'clamSay',L:['「蚌也不認輸：你的嘴今天拔不出來，明天拔不出來，你就會餓死！」']},
- {sc:'fisher',L:['「牠們吵個不停，誰也不肯放開誰。','這時，一個漁夫走過來，','輕輕鬆鬆就把牠們一起抓走了！」']},
- {sc:'zhaoMean',L:['蘇代說：「如果趙國和燕國一直打下去，兩個國家都會累壞。','我擔心強大的秦國，就會像那個漁夫，把好處全部拿走！」']},
- {sc:'kingOk',sfx:'bell',L:['趙惠王聽了，說：「好吧！」','就不去攻打燕國了。']},
- {sc:'yuMoral',sfx:'bell',L:['這就是「鷸蚌相爭，漁翁得利」。','兩個人一直爭吵、互不相讓，','最後反而讓第三個人得到好處。']},
+ {sc:'zhaoPlan',L:['很久以前，中國分成很多國家。|bell','趙國的國王叫趙惠王。','他想去攻打燕國。|drum']},
+ {sc:'advisor',L:['有個聰明人，叫蘇代。|sparkle','他想：「打仗的話，','老百姓會很痛苦。」|sigh','他去見趙惠王，','說了一個故事。']},
+ {ask:'蘇代要說一個什麼樣的故事呢？',L:['想一想：蘇代要說一個什麼樣的故事呢？']},
+ {sc:'clamOpen',L:['蘇代說：','「我經過易水河邊，|wind','看到一個蚌，','張開殼在曬太陽。」|sparkle'],tag:'蘇代說什麼故事？'},
+ {sc:'birdCome',sfx:'whoosh',L:['「這時，飛來一隻鷸鳥，|whoosh','伸出長長的嘴，','想吃蚌的肉！」|gasp'],tag:'蘇代說什麼故事？'},
+ {sc:'clamp',sfx:'snap',L:['「蚌嚇了一跳，|gasp','馬上把殼合起來，|snap','緊緊夾住鷸鳥的嘴！」|beat'],tag:'蘇代說什麼故事？'},
+ {sc:'birdSay',L:['鷸鳥說：','「今天不下雨，明天不下雨，|wind','你就會被曬死！」']},
+ {sc:'clamSay',L:['蚌也不認輸：','「你的嘴拔不出來，|beat','你就會餓死！」']},
+ {ask:'鷸鳥和蚌吵個不停，最後誰得到好處？',L:['想一想：鷸鳥和蚌吵個不停，最後誰得到好處？']},
+ {sc:'fisher',L:['牠們吵個不停，|drum','誰也不放開誰。','這時，一個漁夫走過來，|tick','把牠們一起抓走了！|tada'],tag:'最後誰得到好處？'},
+ {sc:'zhaoMean',L:['蘇代說：','「趙國和燕國一直打，|drum','兩國都會累壞。','強大的秦國就像那個漁夫，|beat','會把好處全拿走！」'],tag:'最後誰得到好處？'},
+ {sc:'kingOk',sfx:'bell',L:['趙惠王聽了，說：','「好吧！」|bell','就不去攻打燕國了。|heart']},
+ {sc:'yuMoral',sfx:'bell',L:['這就是「鷸蚌相爭，漁翁得利」。|bell','兩個人一直爭吵，|drum','反而讓第三個人得到好處。|tada']}
 ];
 function scene(p,cls){return svg(SC[p.sc](p.arg),cls)}
 
@@ -776,10 +780,41 @@ function buildCourse(){
  return P;
 }
 function ptitle(pg){switch(pg.t){
- case'title':return CH[pg.ch];case'story':return pg.p.L[0].replace(/[「」]/g,'').slice(0,14);
+ case'title':return CH[pg.ch];case'story':return pg.p.ask?'想一想':String(pg.p.L[0]).split('|')[0].replace(/[「」]/g,'').slice(0,14);
  case'slips':return pg.mode==='intro'?'竹簡上的原文':'整篇原文再唸一次';case'sent':return ORIGINAL[pg.i];
  case'word':return `「${pg.w[0]}」是什麼意思`;case'zhi':return pg.z.c||(pg.z.k==='sum'?'「之」的用法整理':pg.z.L[0].slice(0,14));}}
 const zmark=(c,extra)=>c.replace('之',`<span class="zbox" id="zb">之</span><span id="za">${extra||''}</span>`);
+
+/* ===== 新版名師教室：一次一句、想一想、音效 ===== */
+function xsfx(n){try{switch(n){
+ case'toot':[[587,0],[740,0],[587,.55],[740,.55]].forEach(([f,w])=>tone(f,.45,'triangle',.11,w));break;
+ case'cough':noise(.12,.45,0,500,1.5);noise(.14,.4,.22,450,1.5);break;
+ case'sparkle':[1568,1760,2093,2349,2637].forEach((f,i)=>tone(f,.25,'sine',.06,i*.07));break;
+ case'drop':tone(900,.25,'sine',.14,0,300);tone(700,.25,'sine',.12,.2,250);break;
+ case'tick':tone(1200,.05,'square',.04);break;
+ case'blip':{const n=[523,587,659,698,784,880][Math.floor(Math.random()*6)];tone(n,.12,'sine',.07);tone(n*1.5,.12,'sine',.05,.06)}break;
+ case'heart':[392,494,587].forEach(f=>tone(f,.9,'sine',.07));break;
+ case'wind':noise(1.4,.22,0,600,.4);break;
+ case'tada':[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.09));tone(1047,.5,'triangle',.13,.3);break;
+ case'drum':for(let i=0;i<8;i++)noise(.05,.25,i*.06,200,1);break;
+ case'sigh':tone(420,.7,'sine',.1,0,230);break;
+ case'creak':tone(170,.4,'sawtooth',.05,0,240);tone(200,.35,'sawtooth',.05,.45,150);break;
+ case'cheer':for(let i=0;i<10;i++)tone(700+Math.random()*700,.12,'triangle',.05,i*.07);noise(.6,.12,0,2500,.5);break;
+ case'gasp':tone(300,.18,'sine',.12,0,700);break;
+ case'beat':[0,.18,.7,.88].forEach(w=>tone(90,.12,'sine',.25,w));break;
+ case'question':tone(523,.15,'sine',.12);tone(659,.15,'sine',.12,.15);tone(880,.3,'sine',.12,.3,988);break;
+ case'twinkle':[1319,1568,1319,1760].forEach((f,i)=>tone(f,.2,'sine',.06,i*.12));break;
+ default:sfx(n)}}catch(e){}}
+function xLines(L){const out=[];L.forEach(x=>{const [t,s]=String(x).split('|');out.push({t,s})});return out}
+const XCSS=document.createElement('style');XCSS.textContent=`.tbox.xfocus{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:4.2em}
+.tbox.xfocus>span{display:none;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.7;background:none!important}
+.tbox.xfocus>span.now{display:block;animation:xIn .45s cubic-bezier(.2,1.4,.4,1)}
+.xdots{display:flex;gap:7px;justify-content:center;margin-top:8px}.xdots i{width:13px;height:13px;border-radius:50%;background:#e0c98f;display:block}.xdots i.on{background:#c0392b}
+.xwrap{display:flex;flex-direction:column;width:100%;height:100%}.xwrap>.xsc{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}.xwrap>.xsc>svg{width:100%;height:100%}
+.xqtag{flex:0 0 auto;margin:36px auto 2px;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:999px;padding:3px 16px;font-size:clamp(15px,min(4.2vw,3.4vh),24px);font-weight:900;white-space:nowrap;max-width:92%;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.xask{font-size:min(30vw,150px);animation:xBob 1.6s ease-in-out infinite}
+@keyframes xIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}@keyframes xBob{50%{transform:translateY(-10px) rotate(-4deg)}}`;document.head.appendChild(XCSS);
+
 function classroom(start){
  const P=buildCourse();let i=start||0;
  const firstOf=ch=>P.findIndex(p=>p.ch===ch);
@@ -795,8 +830,19 @@ function classroom(start){
    bind=()=>main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{i=firstOf(+b.dataset.go);render()});
   }
   else if(pg.t==='story'){
-   const p=pg.p;stage=scene(p);right=tb(p.L);if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
-   items=[...readL(p.L),{wait:900}];
+   const p=pg.p;
+   if(p.ask){
+    stage=`<div class="center" style="background:linear-gradient(#e3f2fd,#bbdefb);width:100%;height:100%"><div class="xask">🤔</div><div style="font-size:min(10vw,44px)">❓ 👂 💭</div></div>`;
+    right=`<div class="tbox xfocus"><div style="color:#1565c0;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.6">想一想：${p.ask}</div><div style="color:#c0392b;font-size:.8em;margin-top:8px">答案就在後面的故事裡，仔細聽喔！</div></div>`;
+    items=[{say:'想一想：'+p.ask,start:()=>xsfx('question')},{wait:2000}];
+   }else{
+    const LL=xLines(p.L);
+    stage=p.tag?`<div class="xwrap"><div class="xqtag">❓ ${p.tag}</div><div class="xsc">${scene(p)}</div></div>`:scene(p);
+    right=`<div class="tbox xfocus">${LL.map((x,k)=>`<span data-k="${k}" class="${k===0?'now':''}">${x.t}</span>`).join('')}<div class="xdots">${LL.map((x,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div></div>`;
+    if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
+    items=LL.map((x,k)=>({say:x.t,gap:170,start:()=>{main.querySelectorAll('.tbox.xfocus>span').forEach(e=>e.classList.toggle('now',+e.dataset.k===k));main.querySelectorAll('.xdots i').forEach(e=>e.classList.toggle('on',+e.dataset.k<=k));xsfx(x.s||(k?'blip':''))}}));
+    items.push({wait:500});
+   }
   }
   else if(pg.t==='slips'){
    stage=`<div class="slips" style="background:#5b3a1c;width:100%">${ORIGINAL.map((s,k)=>`<div data-k="${k}">${s}</div>`).join('')}</div>`;

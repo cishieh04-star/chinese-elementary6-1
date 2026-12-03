@@ -612,20 +612,23 @@ const IC={
 
 /* ================= 故事資料（白話） ================= */
 const K9_STORY=[
- {sc:'jieting',L:['三國時代，蜀國的丞相孔明，正帶兵和魏國打仗。','有一天，傳來壞消息：重要的街亭，被魏軍搶走了！']},
- {sc:'dispatch',L:['孔明馬上調度兵馬：有的去引誘敵人，有的去修路，有的埋伏在山谷裡。','最後，孔明自己帶著五千名士兵，到西城縣搬運糧草。']},
- {sc:'danger',sfx:'run',L:['忽然，探子跑來報告：「司馬懿帶著十五萬大軍，朝西城殺過來了！」','這時候，孔明身邊沒有大將，城裡只剩下兩千五百名士兵。','大家聽了，都嚇得驚慌失措。']},
- {sc:'order',L:['孔明登上城樓一看，遠處塵土飛揚，魏軍果然分成兩路殺過來了。','孔明下命令：把旗子全部藏起來，每個人守好崗位，不准隨便走動，也不准大聲說話。']},
- {sc:'gate',L:['孔明又叫士兵把四座城門全部打開，','每座城門派二十名士兵，打扮成老百姓，低著頭掃街道。','孔明說：「魏軍來了，也不可以亂動，我自有辦法。」']},
- {sc:'tower',sfx:'bell',L:['孔明披上外衣，戴上頭巾，帶著兩個書僮和一張琴，','坐在城門上的樓臺，點上香，輕輕鬆鬆的彈起琴來。']},
- {sc:'see',L:['司馬懿的先鋒部隊來到城下，看到這個樣子，都不敢前進。','司馬懿親自騎馬來看，只見孔明坐在城樓上，笑容滿面的彈琴。','城門大開，二十多個百姓低著頭掃地，好像旁邊沒有人一樣。']},
- {sc:'suspect',L:['司馬懿越看越覺得可疑。','他想：「孔明平生最謹慎，從來不冒險。城門大開，裡面一定有埋伏！」','於是，他下令全軍撤退。']},
- {sc:'son',L:['他的兒子司馬昭問：「莫非孔明根本沒有士兵，故意擺出這個樣子？」','司馬懿說：「孔明一生謹慎，不會輕易冒險。我們如果攻進去，一定會中計。還是趕快撤退吧！」']},
- {sc:'retreat',sfx:'run',L:['就這樣，魏軍兩路人馬，全部撤走了。']},
- {sc:'laugh',L:['孔明看到魏軍走遠了，拍手大笑。','將士們都嚇呆了，問：「司馬懿是魏國名將，帶著十五萬精兵，為什麼一看到丞相，就馬上退兵？」']},
- {sc:'explain',L:['孔明說：「司馬懿知道我平生謹慎，不會冒險。他看到這個樣子，就懷疑有埋伏，所以退兵了。」','「我也不是想冒險，實在是迫不得已呀！」']},
- {sc:'praise',sfx:'bell',L:['大家聽了，都佩服得不得了，說：「丞相真是神機妙算！」']},
- {sc:'moral',sfx:'bell',L:['孔明了解敵人，也了解自己，所以能打勝仗。','這就是「知彼知己，百戰不殆」。']},
+ {sc:'jieting',L:['三國時代，|bell','蜀國的丞相孔明，','正在和魏國打仗。|drum','壞消息傳來：|gasp','重要的街亭被搶走了！|beat']},
+ {sc:'dispatch',L:['孔明馬上調度兵馬：|tick','有的去引誘敵人，','有的去修路，','有的埋伏在山谷裡。','孔明自己帶五千士兵，','到西城縣搬糧草。']},
+ {ask:'城裡只剩兩千五百個士兵，孔明要怎麼辦？',L:['想一想：城裡只剩兩千五百個士兵，孔明要怎麼辦？']},
+ {sc:'danger',sfx:'run',L:['探子跑來報告：|run','「司馬懿帶著十五萬大軍，|drum','殺過來了！」|gasp','孔明身邊沒有大將，','城裡只剩兩千五百士兵。|beat','大家都嚇壞了！|gasp'],tag:'孔明要怎麼辦？'},
+ {sc:'order',L:['孔明登上城樓一看，','遠處塵土飛揚！|wind','孔明下命令：','把旗子全部藏起來！|whoosh','不准走動，不准大聲說話！|tick'],tag:'孔明要怎麼辦？'},
+ {sc:'gate',L:['孔明又叫士兵，','把四座城門全部打開！|creak','每個門派二十個士兵，','打扮成老百姓掃地。|tick','「魏軍來了也不能動，','我自有辦法。」'],tag:'孔明要怎麼辦？'},
+ {sc:'tower',sfx:'bell',L:['孔明披上外衣，戴上頭巾，','帶著琴坐在城樓上。','點上香，|sparkle','輕輕鬆鬆的彈起琴來。|twinkle'],tag:'孔明要怎麼辦？'},
+ {ask:'看到彈琴的孔明，司馬懿會攻進城嗎？',L:['想一想：看到彈琴的孔明，司馬懿會攻進城嗎？']},
+ {sc:'see',L:['魏軍來到城下，都不敢前進。|beat','司馬懿親自來看，','只見孔明笑著彈琴。|twinkle','城門大開，','百姓低著頭掃地。|tick'],tag:'司馬懿會攻城嗎？'},
+ {sc:'suspect',L:['司馬懿越看越可疑。|beat','他想：「孔明最謹慎，','城裡一定有埋伏！」|gasp','於是，他下令撤退。|drum'],tag:'司馬懿會攻城嗎？'},
+ {sc:'son',L:['他的兒子問：','「會不會孔明根本沒有兵？」|question','司馬懿說：','「孔明一生謹慎，','攻進去一定會中計！」|beat'],tag:'司馬懿會攻城嗎？'},
+ {sc:'retreat',sfx:'run',L:['就這樣，','魏軍全部撤走了。|whoosh'],tag:'司馬懿會攻城嗎？'},
+ {ask:'十五萬大軍，為什麼一看到孔明就退兵？',L:['想一想：十五萬大軍，為什麼一看到孔明就退兵？']},
+ {sc:'laugh',L:['孔明看魏軍走遠，|whoosh','拍手大笑！|clap','將士們都嚇呆了：|gasp','「十五萬大軍，','為什麼一看到丞相就退兵？」'],tag:'為什麼退兵？'},
+ {sc:'explain',L:['孔明說：','「司馬懿知道我很謹慎，','他懷疑有埋伏，所以退兵。」|tick','「我也不想冒險，','實在是不得已呀！」|sigh'],tag:'為什麼退兵？'},
+ {sc:'praise',sfx:'bell',L:['大家都好佩服：','「丞相真是神機妙算！」|cheer']},
+ {sc:'moral',sfx:'bell',L:['孔明了解敵人，也了解自己，|sparkle','所以能打勝仗。|tada','這就是「知彼知己，百戰不殆」。|bell']}
 ];
 function scene(p,cls){return svg(SC[p.sc](p.arg),cls)}
 
@@ -749,10 +752,41 @@ function buildCourse(){
  return P;
 }
 function ptitle(pg){switch(pg.t){
- case'title':return CH[pg.ch];case'story':return pg.p.L[0].replace(/[「」]/g,'').slice(0,14);
+ case'title':return CH[pg.ch];case'story':return pg.p.ask?'想一想':String(pg.p.L[0]).split('|')[0].replace(/[「」]/g,'').slice(0,14);
  case'slips':return pg.mode==='intro'?'三國演義的原文':'原文再唸一次';case'sent':return ORIGINAL[pg.i];
  case'word':return `「${pg.w[0]}」是什麼意思`;case'zhi':return pg.z.q||pg.z.c||(pg.z.k==='sum'?'空城計整理':pg.z.L[0].slice(0,14));}}
 const zmark=(c,extra)=>c.replace('之',`<span class="zbox" id="zb">之</span><span id="za">${extra||''}</span>`);
+
+/* ===== 新版名師教室：一次一句、想一想、音效 ===== */
+function xsfx(n){try{switch(n){
+ case'toot':[[587,0],[740,0],[587,.55],[740,.55]].forEach(([f,w])=>tone(f,.45,'triangle',.11,w));break;
+ case'cough':noise(.12,.45,0,500,1.5);noise(.14,.4,.22,450,1.5);break;
+ case'sparkle':[1568,1760,2093,2349,2637].forEach((f,i)=>tone(f,.25,'sine',.06,i*.07));break;
+ case'drop':tone(900,.25,'sine',.14,0,300);tone(700,.25,'sine',.12,.2,250);break;
+ case'tick':tone(1200,.05,'square',.04);break;
+ case'blip':{const n=[523,587,659,698,784,880][Math.floor(Math.random()*6)];tone(n,.12,'sine',.07);tone(n*1.5,.12,'sine',.05,.06)}break;
+ case'heart':[392,494,587].forEach(f=>tone(f,.9,'sine',.07));break;
+ case'wind':noise(1.4,.22,0,600,.4);break;
+ case'tada':[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.09));tone(1047,.5,'triangle',.13,.3);break;
+ case'drum':for(let i=0;i<8;i++)noise(.05,.25,i*.06,200,1);break;
+ case'sigh':tone(420,.7,'sine',.1,0,230);break;
+ case'creak':tone(170,.4,'sawtooth',.05,0,240);tone(200,.35,'sawtooth',.05,.45,150);break;
+ case'cheer':for(let i=0;i<10;i++)tone(700+Math.random()*700,.12,'triangle',.05,i*.07);noise(.6,.12,0,2500,.5);break;
+ case'gasp':tone(300,.18,'sine',.12,0,700);break;
+ case'beat':[0,.18,.7,.88].forEach(w=>tone(90,.12,'sine',.25,w));break;
+ case'question':tone(523,.15,'sine',.12);tone(659,.15,'sine',.12,.15);tone(880,.3,'sine',.12,.3,988);break;
+ case'twinkle':[1319,1568,1319,1760].forEach((f,i)=>tone(f,.2,'sine',.06,i*.12));break;
+ default:sfx(n)}}catch(e){}}
+function xLines(L){const out=[];L.forEach(x=>{const [t,s]=String(x).split('|');out.push({t,s})});return out}
+const XCSS=document.createElement('style');XCSS.textContent=`.tbox.xfocus{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:4.2em}
+.tbox.xfocus>span{display:none;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.7;background:none!important}
+.tbox.xfocus>span.now{display:block;animation:xIn .45s cubic-bezier(.2,1.4,.4,1)}
+.xdots{display:flex;gap:7px;justify-content:center;margin-top:8px}.xdots i{width:13px;height:13px;border-radius:50%;background:#e0c98f;display:block}.xdots i.on{background:#c0392b}
+.xwrap{display:flex;flex-direction:column;width:100%;height:100%}.xwrap>.xsc{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}.xwrap>.xsc>svg{width:100%;height:100%}
+.xqtag{flex:0 0 auto;margin:36px auto 2px;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:999px;padding:3px 16px;font-size:clamp(15px,min(4.2vw,3.4vh),24px);font-weight:900;white-space:nowrap;max-width:92%;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.xask{font-size:min(30vw,150px);animation:xBob 1.6s ease-in-out infinite}
+@keyframes xIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}@keyframes xBob{50%{transform:translateY(-10px) rotate(-4deg)}}`;document.head.appendChild(XCSS);
+
 function classroom(start){
  const P=buildCourse();let i=start||0;
  const firstOf=ch=>P.findIndex(p=>p.ch===ch);
@@ -768,8 +802,19 @@ function classroom(start){
    bind=()=>main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{i=firstOf(+b.dataset.go);render()});
   }
   else if(pg.t==='story'){
-   const p=pg.p;stage=scene(p);right=tb(p.L);if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
-   items=[...readL(p.L),{wait:900}];
+   const p=pg.p;
+   if(p.ask){
+    stage=`<div class="center" style="background:linear-gradient(#e3f2fd,#bbdefb);width:100%;height:100%"><div class="xask">🤔</div><div style="font-size:min(10vw,44px)">❓ 👂 💭</div></div>`;
+    right=`<div class="tbox xfocus"><div style="color:#1565c0;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.6">想一想：${p.ask}</div><div style="color:#c0392b;font-size:.8em;margin-top:8px">答案就在後面的故事裡，仔細聽喔！</div></div>`;
+    items=[{say:'想一想：'+p.ask,start:()=>xsfx('question')},{wait:2000}];
+   }else{
+    const LL=xLines(p.L);
+    stage=p.tag?`<div class="xwrap"><div class="xqtag">❓ ${p.tag}</div><div class="xsc">${scene(p)}</div></div>`:scene(p);
+    right=`<div class="tbox xfocus">${LL.map((x,k)=>`<span data-k="${k}" class="${k===0?'now':''}">${x.t}</span>`).join('')}<div class="xdots">${LL.map((x,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div></div>`;
+    if(p.sfx)setTimeout(()=>sfx(p.sfx),100);
+    items=LL.map((x,k)=>({say:x.t,gap:170,start:()=>{main.querySelectorAll('.tbox.xfocus>span').forEach(e=>e.classList.toggle('now',+e.dataset.k===k));main.querySelectorAll('.xdots i').forEach(e=>e.classList.toggle('on',+e.dataset.k<=k));xsfx(x.s||(k?'blip':''))}}));
+    items.push({wait:500});
+   }
   }
   else if(pg.t==='slips'){
    stage=`<div class="slips" style="background:#5b3a1c;width:100%">${ORIGINAL.map((s,k)=>`<div data-k="${k}">${s}</div>`).join('')}</div>`;
