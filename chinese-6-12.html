@@ -2564,7 +2564,7 @@ B.char=o=>{
 /* 考考你：唸題目、唸選項，停 2 秒，再說答案 */
 B.ask=o=>{const stage=o.pic||`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#e3f2fd','#bbdefb'],[['🤔',200,105,110,'ms-bob'],['❓',80,60,56,'ms-tw'],['❓',320,60,50,'ms-tw',0,.6],['👂',320,170,46,'ms-pulse','仔細聽'],['💭',80,170,46,'ms-pulse',0,.4]],'想一想')}</svg>`;
  const panel=`<div class="ms-tbox focus"><span class="blk now" data-k="0" style="color:#1565c0">${R('想一想：'+o.q)}</span><div class="ms-ask-hint st" data-k="9" style="margin-top:10px;font-size:.8em;color:#c0392b">${R(o.hint||'答案就在後面的故事裡，仔細聽喔！')}</div></div>`;
- return {t:'ask',title:'想一想',stage,panel,steps:[{s:'想一想：'+o.q,sfx:'question'},{show:9},{wait:o.wait||1000}],endWait:200}};
+ return {t:'ask',title:'想一想',stage,panel,steps:[{s:'想一想：'+o.q,sfx:'question'},{show:9},{wait:o.wait||2000}],endWait:200}};
 B.quiz=o=>{
  const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#fff8e1','#ffe0b2'],[['🤔',200,110,110,'ms-bob'],['❓',85,60,50,'ms-tw'],['❓',315,65,46,'ms-tw',0,.6],['💡',315,165,44,'ms-pulse',0,1],['✏️',85,165,40,'ms-hop',0,.3]],'想一想')}</svg>`;
  const panel=`<div class="ms-gu" style="text-align:center"><span class="ms-lb">考考你</span><div class="ms-row ms-qtext">${R(o.q)}</div><div class="ms-opts">${o.opts.map((x,k)=>`<span data-o="${k}"><i>${k+1}</i>${R(x)}</span>`).join('')}</div></div><div class="ms-note ms-ex" style="visibility:hidden;color:#1b5e20">${R(o.ex||'')}</div>`;
@@ -2777,8 +2777,24 @@ function applyStep(st){
  if(st.sfx)sfx(st.sfx);
  if(st.fn)st.fn(ov);
 }
+const strip=t=>String(t||'').replace(/\{[^}]*\}/g,'').replace(/[\s「」『』“”〈〉《》（）()…—、，。！？；：,.!?;:]/g,'');
+function clauses(t){const out=[];let cur='';const a=String(t||'');for(let i=0;i<a.length;i++){const ch=a[i];if(ch==='{'){const j=a.indexOf('}',i);cur+=a.slice(i,j+1);i=j;continue}cur+=ch;if(/[，。！？；]/.test(ch)&&!(a[i+1]&&/[」』”]/.test(a[i+1])))out.push(cur),cur='';else if(/[」』”]/.test(ch)&&/[，。！？；]/.test(a[i-1]||''))out.push(cur),cur=''}if(cur.trim())out.push(cur);return out}
+function groupC(cs,max){const g=[];let cur=[],n=0;cs.forEach(c=>{const l=strip(c).length;if(cur.length&&n+l>max){g.push(cur);cur=[];n=0}cur.push(c);n+=l});if(cur.length)g.push(cur);return g}
+function splitPage(pg){
+ if(pg._split||!pg.block||pg.panel||!pg.lines)return pg;pg._split=1;
+ const MAX=20,steps=pg.steps||pg.lines.map((l,k)=>({s:l,hl:k}));
+ const nl=[],map=[];pg.lines.forEach((l,k)=>{const lc=clauses(l);const ok=strip(l).length>MAX+2&&lc.length>1;
+  const st=steps.filter(x=>x.hl===k);const sOk=ok&&st.length===1&&st[0].s!=null&&strip(st[0].s)===strip(l)&&clauses(st[0].s).length===lc.length;
+  if(sOk){const gi=groupC(lc,MAX);const sc=clauses(st[0].s);let p=0;map[k]=gi.map(g=>{const sp=sc.slice(p,p+g.length).join('');p+=g.length;nl.push(g.join(''));return {idx:nl.length-1,s:sp}})}
+  else{nl.push(l);map[k]=[{idx:nl.length-1}]}});
+ const ns=[];steps.forEach(x=>{if(x.hl==null||!map[x.hl]){ns.push(x);return}const m=map[x.hl];if(m.length===1||m[0].s==null){ns.push(Object.assign({},x,{hl:m[0].idx}));return}
+  m.forEach((mm,j)=>ns.push(Object.assign({},j===0?x:{},{s:mm.s,hl:mm.idx})))});
+ pg.lines=nl;pg.steps=ns;return pg}
+const AUTO_SFX=[[/嗶|笛聲|汽笛/,'toot'],[/火車|轟隆/,'chug'],[/咳/,'cough'],[/哈哈|歡呼|喝采|歡聲|萬歲|我們贏了/,'cheer'],[/唉|嘆/,'sigh'],[/哭|眼淚|流淚|淚/,'sigh'],[/打呼|睡著|閉上了眼/,'snore'],[/突然|竟然|沒想到|驚訝|嚇/,'gasp'],[/風|呼呼/,'wind'],[/雨|水珠|滴/,'drop'],[/門/,'creak'],[/咚|敲|鼓/,'drum'],[/心跳|緊張/,'beat'],[/星星|閃|光芒|發亮/,'twinkle'],[/愛|溫暖|感謝|喜悅|幸福/,'heart'],[/飛|衝|跑|跳/,'whoosh'],[/鐘聲|鈴/,'bell'],[/終於|成功|恍然大悟|原來/,'tada']];
+function autoSfx(t){const x=strip(t);for(const [re,n] of AUTO_SFX)if(re.test(x))return n;return null}
 function toItems(pg){
- const steps=pg.steps||(pg.lines||[]).map((l,k)=>({s:l,hl:k}));
+ let steps=pg.steps||(pg.lines||[]).map((l,k)=>({s:l,hl:k}));
+ if(L.lively&&!pg.noAuto&&pg.t!=='ask'&&pg.t!=='quiz'&&pg.t!=='char'&&pg.t!=='title'){let n=0;const used={};steps=steps.map(x=>{if(x.sfx||x.s==null||n>=3)return x;const a=autoSfx(x.s);if(!a||used[a])return x;used[a]=1;n++;return Object.assign({},x,{sfx:a})})}
  const items=[];
  steps.forEach(st=>{
   if(st.s==null){if(st.wait&&Object.keys(st).length===1){items.push({wait:st.wait});return}items.push({fn:()=>applyStep(st)});if(st.wait)items.push({wait:st.wait});return}
@@ -2800,6 +2816,7 @@ function render(){
  }else{
   stage=typeof pg.stage==='function'?pg.stage():(pg.stage||'');
   if(/^\s*<g|^\s*<rect|^\s*<path|^\s*<circle|^\s*<text|^\s*<ellipse/.test(stage))stage=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${stage}</svg>`;
+  if((L.focus||pg.focus)&&L.lively)splitPage(pg);
   const FOC=(L.focus||pg.focus)&&pg.block&&!pg.panel&&(pg.lines||[]).length>1;
   panel=pg.panel!=null?(typeof pg.panel==='function'?pg.panel():pg.panel):`<div class="ms-tbox ${FOC?'focus ':''}${((pg.lines||[]).length>3||(pg.lines||[]).join('').length>66)&&pg.block?'sm':''}">${(pg.lines||[]).map((s,k)=>`<span data-k="${k}" class="${pg.block?'blk':''}${FOC&&k===0?' now':''}">${R(s)}</span>`).join('')}${FOC?`<div class="ms-dots">${(pg.lines||[]).map((_,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div>`:''}</div>`;
   items=toItems(pg);

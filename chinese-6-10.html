@@ -2057,28 +2057,31 @@ const PIC={'郊':G.emo(["#fff3e0", "#ffe0b2"],[["🏘️", 90, 110, 70, "ms-bob"
  '烘':G.emo(["#ede7f6", "#d1c4e9"],[["🛏️", 200, 125, 100, "ms-bob", "床"], ["♨️", 200, 45, 50, "ms-tw"]],"暖烘烘的床"),
  '衷':G.emo(["#fffde7", "#fff59d"],[["💗", 190, 110, 100, "ms-pulse"], ["✉️", 305, 70, 50, "ms-bob", "信"]],"衷心"),
  '鋼':G.emo(["#e0f7fa", "#b2ebf2"],[["🎹", 200, 120, 110, "ms-bob"], ["🎵", 305, 55, 40, "ms-tw"], ["🎶", 95, 55, 40, "ms-tw", 0, 0.5]],"鋼琴")};
-return {id:'6-10',
+return {id:'6-10',focus:true,lively:true,
 chapters:[
 {name:'第一章　課文〈耶誕節〉',short:'課文',intro:'這是小說小婦人的開頭。爸爸去打仗了，家裡很窮，今年的耶誕節沒有禮物……四姐妹會怎麼度過這個耶誕節呢？',pages:[
  {title:'認識人物',stage:room+P(70,236,.8,meg(),{lab:'美格'})+P(160,236,.8,jo(),{lab:'喬'})+P(250,236,.8,beth(),{lab:'佩斯'})+P(330,236,.7,amy(),{lab:'愛米'}),
   lines:['作者露依莎・奧爾柯特是美國作家，本文改寫自小說小婦人。','大姐美格、二姐喬、三姐佩斯、妹妹愛米，','父親馬區先生從軍當牧師，','母親馬區夫人是一位慈祥的婦人。'],block:1,
   steps:[{s:'作者露依莎，奧爾柯特，是美國作家。這一課改寫自她的小說：小婦人。',hl:0},{s:'故事裡有四姐妹：大姐美格、二姐喬、三姐佩斯、妹妹愛米。',hl:1},{s:'她們的父親馬區先生從軍當牧師，許久都沒有回來了。',hl:2},{s:'她們的母親馬區夫人，是一位慈祥的婦人。',hl:3}]},
- {title:'沒有禮物的耶誕節',stage:room+P(230,236,.8,meg({mouth:'sad'}))+P(300,236,.8,amy({mouth:'sad'}))+st(1,G.label(120,40,'劈啪！劈啪！',{c:'#e65100'}))+st(2,G.bubble(270,10,170,['難道有不送','禮物的耶誕節？'],270,150,{col:'#c62828'})),
+ B.ask({q:'今年的耶誕節，四姐妹會收到禮物嗎？'}),
+ {title:'沒有禮物的耶誕節',qtag:'會收到禮物嗎？',stage:room+P(230,236,.8,meg({mouth:'sad'}))+P(300,236,.8,amy({mouth:'sad'}))+st(1,G.label(120,40,'劈啪！劈啪！',{c:'#e65100'}))+st(2,G.bubble(270,10,170,['難道有不送','禮物的耶誕節？'],270,150,{col:'#c62828'})),
   lines:['歲末降雪，耶誕節快來臨了。窗外已是薄暮時分，房間裡的爐火正燃燒得劈啪作響。','今天最大的話題，便是母親曾說，今年的耶誕節沒辦法送他們任何禮物。','「難道有不送禮物的耶誕節？」','「一整年的辛勞，為的就是一個快快樂樂的耶誕節呀！」'],block:1,
   steps:[{s:'歲末降雪，耶誕節快來臨了。窗外已是薄暮時分，房間裡的爐火正燃燒得劈啪作響。',hl:0,show:1,sfx:'pop'},{s:'因為母親不在家，孩子們隨意閒聊著。今天最大的話題，是母親說：今年的耶誕節，沒辦法送任何禮物。',hl:1},{s:'難道有不送禮物的耶誕節？',hl:2,show:2},{s:'一整年的辛勞，為{ㄨㄟˋ}的就是一個快快樂樂的耶誕節呀！',hl:3}]},
- {title:'姐妹們的抱怨',stage:room+P(170,236,.8,meg({mouth:'sad'}),{lab:'美格'})+P(240,236,.8,beth({mouth:'sad'}),{lab:'佩斯'})+P(320,236,.7,amy({mouth:'sad',pose:'hips'}),{lab:'愛米'}),
+ {title:'姐妹們的抱怨',qtag:'會收到禮物嗎？',stage:room+P(170,236,.8,meg({mouth:'sad'}),{lab:'美格'})+P(240,236,.8,beth({mouth:'sad'}),{lab:'佩斯'})+P(320,236,.7,amy({mouth:'sad',pose:'hips'}),{lab:'愛米'}),
   lines:['美格和喬都抱怨自己工作的辛苦，佩斯也哭著說做家務的辛勞。','愛米委屈的說：「同學們都笑我，只有這麼一件衣服！」','美格嘆氣：「我真是厭倦這種苦日子啊！」','大家懷念起父親破產前的生活。'],block:1,
   steps:[{s:'大姐美格和二姐喬都抱怨工作辛苦，三姐佩斯也哭著說做家務的辛勞。',hl:0},{s:'妹妹愛米更委屈：學校的同學們都笑我，只有這麼一件衣服！',hl:1},{s:'美格嘆了一口氣：唉！我真是厭倦這種苦日子啊！',hl:2},{s:'於是，大家懷念起父親破產前的生活。',hl:3}]},
- {title:'喬為父親辯護',stage:room+P(200,236,.9,jo({pose:'point'}),{lab:'喬'})+st(1,G.bubble(300,14,180,['貧窮有什麼','關係？'],230,120,{col:'#1565c0'})),
+ {title:'喬為父親辯護',qtag:'會收到禮物嗎？',stage:room+P(200,236,.9,jo({pose:'point'}),{lab:'喬'})+st(1,G.bubble(300,14,180,['貧窮有什麼','關係？'],230,120,{col:'#1565c0'})),
   lines:['喬馬上為父親辯護：「爸爸不是故意破產的，','他是因為設立學校才不幸失敗的，好人絕不該自私自利。','貧窮有什麼關係？有錢也不見得就會多幸福哇！」','喬的這番話點醒了失望和苦惱的姐妹們。'],block:1,
   steps:[{s:'這時，喬馬上為{ㄨㄟˋ}父親辯護：爸爸不是故意破產的，',hl:0},{s:'他是因為設立學校，才不幸失敗的。好人絕不該自私自利。',hl:1},{s:'貧窮有什麼關係？有錢也不見得就會多幸福哇！',hl:2,show:1},{s:'喬的這番話，點醒了失望和苦惱的姐妹們。',hl:3}]},
- {title:'送給母親的禮物',stage:room+P(120,230,1.2,slipper)+P(240,236,.8,beth({pose:'hold'}),{lab:'佩斯'})+st(1,`<g class="ms-hop">${P(330,200,1,'<text font-size="40">🎁</text>')}</g>`),
+ B.ask({q:'四姐妹決定把錢拿去做什麼？'}),
+ {title:'送給母親的禮物',qtag:'錢要拿去做什麼？',stage:room+P(120,230,1.2,slipper)+P(240,236,.8,beth({pose:'hold'}),{lab:'佩斯'})+st(1,`<g class="ms-hop">${P(330,200,1,'<text font-size="40">🎁</text>')}</g>`),
   lines:['佩斯連忙清掃壁爐，把母親的拖鞋取來，想趁她回來前把拖鞋烤暖和。','看到母親的拖鞋太破舊了，喬決定送一雙新拖鞋給母親當耶誕禮物，','另外三個姐妹也決定要送母親其他的禮物。','佩斯提醒大家：「我們要嚴守祕密，耶誕節當天讓媽媽親手拆開這些禮物。」'],block:1,
   steps:[{s:'佩斯想起母親快回來了，連忙清掃壁爐，把母親的拖鞋拿來，想趁她回來前把拖鞋烤暖和{ㄏㄨㄛ˙}。',hl:0},{s:'看到母親的拖鞋太破舊了，喬決定要送一雙新的拖鞋給母親，當耶誕節禮物。',hl:1,show:1},{s:'另外三個姐妹，也決定要送母親其他的禮物。',hl:2},{s:'佩斯提醒大家：我們要嚴守祕密，耶誕節當天，讓媽媽親手拆開這些禮物。',hl:3}]},
- {title:'是信！是信！',stage:room+P(200,236,1,mom({sit:1}),{lab:'媽媽'})+P(150,236,.75,meg())+P(250,236,.7,amy())+P(205,246,.6,beth({sit:1}))+P(235,170,.8,jo({pose:'up'}),{lab:'喬'})+st(1,P(200,120,1,letter)),
+ B.ask({q:'媽媽帶回什麼讓大家高興的東西？'}),
+ {title:'是信！是信！',qtag:'媽媽帶回什麼？',stage:room+P(200,236,1,mom({sit:1}),{lab:'媽媽'})+P(150,236,.75,meg())+P(250,236,.7,amy())+P(205,246,.6,beth({sit:1}))+P(235,170,.8,jo({pose:'up'}),{lab:'喬'})+st(1,P(200,120,1,letter)),
   lines:['馬區夫人從寒冷的外面走入溫暖的家，帽子和大衣肩上都落著一層雪。','她臉上露出罕見的微笑說：「有一件讓大家高興的事呢！」','喬馬上跳起來喊：「我知道了！是信，是信！爸爸萬歲！」','美格和愛米靠在她的兩旁，佩斯坐在她的腳邊，喬走到母親背後看信。'],block:1,
   steps:[{s:'不久，馬區夫人從寒冷的外面，走入溫暖的家裡。她過時的帽子和大衣肩上，都落著一層雪。孩子們熱烈的歡迎她。',hl:0},{s:'她親一親每個孩子，臉上露出罕見的微笑說：有一件讓大家高興的事呢！',hl:1},{s:'喬馬上跳起來喊：我知道了！是信，是信！爸爸萬歲！',hl:2,show:1,sfx:'clap'},{s:'美格和愛米靠在兩旁，佩斯坐在腳邊，喬則是走到母親背後，因為她怕自己感動得落淚，被母親看見呢！',hl:3}]},
- {title:'父親的信',stage:room+P(200,150,1.6,letter)+st(1,G.bubble(310,24,160,['戰場上','很冷吧？'],250,120,{think:1,col:'#1565c0'})),
+ {title:'父親的信',qtag:'媽媽帶回什麼？',stage:room+P(200,150,1.6,letter)+st(1,G.bubble(310,24,160,['戰場上','很冷吧？'],250,120,{think:1,col:'#1565c0'})),
   lines:['父親的信中並沒有寫戰場上的危險和困難，只寫著軍中的生活，','最後鼓勵女兒們負起身為「小婦人」的責任。','姐妹們想著：「戰場上很冷吧？家裡不但有壁爐烤火，還有暖烘烘的床可以睡覺。」','四姐妹默默的掉下眼淚，決定今後再也不抱怨了。'],block:1,
   steps:[{s:'父親的信中，並沒有寫戰場上的危險和困難，也沒有感傷的心情，只寫著軍中的生活。',hl:0},{s:'最後，他對女兒們滿滿的愛護和體貼，鼓勵她們負起身為小婦人的責任。',hl:1},{s:'姐妹們想著：戰場上很冷吧？家裡不但有壁爐烤火，有熱騰騰的晚飯，還有暖烘烘的床可以睡覺。',hl:2,show:1},{s:'四姐妹都默默的掉下眼淚，衷心覺得對不起父親，決定今後再也不抱怨了。',hl:3}]},
  {title:'溫暖的晚安曲',stage:night+P(170,198,.9,piano)+`<g class="ms-tw">${P(260,130,1,'<text font-size="28">🎵</text>')}</g>`,
@@ -2192,6 +2195,27 @@ function sfx(n){try{switch(n){
  case'fan':[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.12,i*.12));break;
  case'boing':tone(220,.35,'sine',.18,0,520);break;
  case'whoosh':noise(.6,.3,0,800,.5);break;
+ case'toot':[[587,0],[740,0],[587,.55],[740,.55]].forEach(([f,w])=>tone(f,.45,'triangle',.11,w));break;
+ case'chug':for(let i=0;i<6;i++)noise(.07,.28,i*.16,300+(i%2)*200,1.2);break;
+ case'cough':noise(.12,.45,0,500,1.5);noise(.14,.4,.22,450,1.5);break;
+ case'sparkle':[1568,1760,2093,2349,2637].forEach((f,i)=>tone(f,.25,'sine',.06,i*.07));break;
+ case'drop':tone(900,.25,'sine',.14,0,300);tone(700,.25,'sine',.12,.2,250);break;
+ case'tick':tone(1200,.05,'square',.04);break;
+ case'blip':{const n=[523,587,659,698,784,880][Math.floor(Math.random()*6)];tone(n,.12,'sine',.07);tone(n*1.5,.12,'sine',.05,.06)}break;
+ case'heart':[392,494,587].forEach(f=>tone(f,.9,'sine',.07));break;
+ case'wind':noise(1.4,.22,0,600,.4);break;
+ case'clack':for(let i=0;i<4;i++)tone(900-(i%2)*200,.05,'square',.06,i*.2);break;
+ case'tada':[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.09));tone(1047,.5,'triangle',.13,.3);break;
+ case'drum':for(let i=0;i<8;i++)noise(.05,.25,i*.06,200,1);break;
+ case'page':noise(.25,.15,0,2500,.6);break;
+ case'sigh':tone(420,.7,'sine',.1,0,230);break;
+ case'snore':noise(.5,.18,0,250,2);noise(.5,.14,.8,350,2);break;
+ case'creak':tone(170,.4,'sawtooth',.05,0,240);tone(200,.35,'sawtooth',.05,.45,150);break;
+ case'cheer':for(let i=0;i<10;i++)tone(700+Math.random()*700,.12,'triangle',.05,i*.07);noise(.6,.12,0,2500,.5);break;
+ case'gasp':tone(300,.18,'sine',.12,0,700);break;
+ case'beat':[0,.18,.7,.88].forEach(w=>tone(90,.12,'sine',.25,w));break;
+ case'question':tone(523,.15,'sine',.12);tone(659,.15,'sine',.12,.15);tone(880,.3,'sine',.12,.3,988);break;
+ case'twinkle':[1319,1568,1319,1760].forEach((f,i)=>tone(f,.2,'sine',.06,i*.12));break;
 }}catch(e){}}
 
 /* ---------- 語音：可暫停、可調速 ---------- */
@@ -2200,7 +2224,7 @@ const isAndroid=/Android/i.test(navigator.userAgent);
 let rateIdx=+(store.get('ms_rate')||2);if(!(rateIdx>=0&&rateIdx<RATES.length))rateIdx=2;
 let paused=false;
 const synth=W.speechSynthesis||null;
-const effRate=()=>RATES[rateIdx]*(isAndroid?0.9:1);
+const effRate=()=>RATES[rateIdx]*(isAndroid?0.9:1)*(L&&L.lively?0.93:1);
 let VOICES=[],autoVoice=null,badVoices={};
 function isTW(v){return /zh[-_]TW|zh[-_]Hant|臺灣|台灣|Taiwan/i.test(v.lang+' '+v.name)}
 function scoreVoice(v){let s=isTW(v)?50:-999;const n=v.name;
@@ -2220,7 +2244,7 @@ function runItem(){
  if(paused)return;
  if(qi>=Q.length){const d=qDone;qDone=null;Q=[];d&&d();return}
  const it=Q[qi];
- const next=()=>{if(g!==gen)return;clearTimeout(fallT);try{it.end&&it.end()}catch(e){}qi++;setTimeout(()=>{if(g===gen)runItem()},it.gap!=null?it.gap:350)};
+ const next=()=>{if(g!==gen)return;clearTimeout(fallT);try{it.end&&it.end()}catch(e){}qi++;setTimeout(()=>{if(g===gen)runItem()},it.gap!=null?it.gap:(L&&L.lively?170:350))};
  if(it.fn){try{it.fn()}catch(e){console.error(e)}qi++;runItem();return}
  if(it.wait){fallT=setTimeout(()=>{if(g===gen){qi++;runItem()}},it.wait);return}
  try{it.start&&it.start()}catch(e){console.error(e)}
@@ -2253,7 +2277,7 @@ function setPause(p){
  else{gen++;runItem()}
 }
 function showSpd(){const s=q('#msSpd');if(!s)return;s.textContent=RNAME[rateIdx];q('#msBars').innerHTML=RATES.map((_,k)=>`<i class="${k<=rateIdx?'on':''}" style="height:${6+k*3}px"></i>`).join('');q('#msSlow').disabled=rateIdx===0;q('#msFast').disabled=rateIdx===RATES.length-1;store.set('ms_rate',rateIdx)}
-function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));showSpd();sfx('pop');
+function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));if(L&&L.lively)store.set('ms_rate_lv',rateIdx);showSpd();sfx('pop');
  if(paused||!Q.length||qi>=Q.length)return;
  if(Q[qi]&&(Q[qi].wait||Q[qi].fn))return;
  gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}runItem()}
@@ -2490,7 +2514,7 @@ ${G.st(3,G.tile(330,130,ch,{s:90}))}`;
 
 /* ================= 頁面建造器 ================= */
 const B={};
-B.R=R;B.G=G;B.sfx=sfx;
+B.R=R;B.G=G;B.sfx=sfx;W.MS_SFX=sfx;
 /* 一般頁：stage（圖）＋ lines（文字）＋ steps（講解步驟） */
 B.page=o=>o;
 /* 生字頁 */
@@ -2507,6 +2531,9 @@ B.char=o=>{
  if(o.tip)steps.push({s:o.tip,show:7});
  return {t:'char',title:`生字「${PL(o.c)}」`,stage,panel,steps,endWait:900}};
 /* 考考你：唸題目、唸選項，停 2 秒，再說答案 */
+B.ask=o=>{const stage=o.pic||`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#e3f2fd','#bbdefb'],[['🤔',200,105,110,'ms-bob'],['❓',80,60,56,'ms-tw'],['❓',320,60,50,'ms-tw',0,.6],['👂',320,170,46,'ms-pulse','仔細聽'],['💭',80,170,46,'ms-pulse',0,.4]],'想一想')}</svg>`;
+ const panel=`<div class="ms-tbox focus"><span class="blk now" data-k="0" style="color:#1565c0">${R('想一想：'+o.q)}</span><div class="ms-ask-hint st" data-k="9" style="margin-top:10px;font-size:.8em;color:#c0392b">${R(o.hint||'答案就在後面的故事裡，仔細聽喔！')}</div></div>`;
+ return {t:'ask',title:'想一想',stage,panel,steps:[{s:'想一想：'+o.q,sfx:'question'},{show:9},{wait:o.wait||2000}],endWait:200}};
 B.quiz=o=>{
  const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#fff8e1','#ffe0b2'],[['🤔',200,110,110,'ms-bob'],['❓',85,60,50,'ms-tw'],['❓',315,65,46,'ms-tw',0,.6],['💡',315,165,44,'ms-pulse',0,1],['✏️',85,165,40,'ms-hop',0,.3]],'想一想')}</svg>`;
  const panel=`<div class="ms-gu" style="text-align:center"><span class="ms-lb">考考你</span><div class="ms-row ms-qtext">${R(o.q)}</div><div class="ms-opts">${o.opts.map((x,k)=>`<span data-o="${k}"><i>${k+1}</i>${R(x)}</span>`).join('')}</div></div><div class="ms-note ms-ex" style="visibility:hidden;color:#1b5e20">${R(o.ex||'')}</div>`;
@@ -2551,6 +2578,9 @@ body.ms-open .scrollcue{display:none!important}
 #msOv .ms-wrap{height:100%;display:flex;flex-direction:column;padding:6px;gap:6px}
 #msOv .ms-stage{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#fff8e3;border:4px solid #6b4423;border-radius:12px;overflow:hidden}
 #msOv .ms-stage>svg{width:100%;height:100%}
+#msOv .ms-stage.hasq{flex-direction:column;justify-content:flex-start}
+#msOv .ms-stage.hasq>svg{flex:1 1 auto;min-height:0;width:100%}
+#msOv .ms-qtag{flex:0 0 auto;margin:34px auto 2px;z-index:3;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:999px;padding:3px 16px;font-size:clamp(15px,min(4.2vw,3.4vh),24px);font-weight:900;white-space:nowrap;max-width:92%;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:msFocusIn .5s}
 #msOv .ms-right{flex:0 1 auto;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto}
 #msOv .ms-right>*{flex-shrink:0}
 #msOv .ms-chhead{position:absolute;left:6px;top:6px;z-index:3;background:#c0392b;color:#fff;font-weight:900;font-size:clamp(12px,3.2vw,16px);border-radius:8px;padding:2px 8px;pointer-events:none}
@@ -2559,6 +2589,13 @@ body.ms-open .scrollcue{display:none!important}
 #msOv .ms-tbox>span{display:inline;border-radius:8px;padding:0 3px;transition:background .3s}
 #msOv .ms-tbox>span.now{background:#ffd54a}
 #msOv .ms-tbox>span.blk{display:block}
+#msOv .ms-tbox.focus{display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center}
+#msOv .ms-tbox.focus>span.blk{display:none;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.8}
+#msOv .ms-tbox.focus>span.blk.now{display:block;background:none;animation:msFocusIn .45s cubic-bezier(.2,1.4,.4,1)}
+#msOv .ms-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}
+#msOv .ms-dots i{width:13px;height:13px;border-radius:50%;background:#e0c98f;display:block;transition:.3s}
+#msOv .ms-dots i.on{background:#c0392b;transform:scale(1.25)}
+@keyframes msFocusIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
 #msOv rt{font-size:.42em;font-weight:700;color:#5a3a1a}
 body.zy-off #msOv rt{display:none}
 #msOv .ms-red{color:#c0392b}
@@ -2702,23 +2739,39 @@ function build(){
 const chName=ci=>L.chapters[ci].name;
 function applyStep(st){
  if(!ov)return;
- if(st.hl!=null)qa('.ms-tbox>span',ov).forEach(x=>x.classList.toggle('now',+x.dataset.k===st.hl));
+ if(st.hl!=null){const fx=q('.ms-tbox.focus',ov);const was=fx&&q('.ms-tbox>span.now',ov);qa('.ms-tbox>span',ov).forEach(x=>x.classList.toggle('now',+x.dataset.k===st.hl));qa('.ms-dots i',ov).forEach(d=>d.classList.toggle('on',+d.dataset.k<=st.hl));if(fx&&L.lively&&!st.sfx&&!(was&&+was.dataset.k===st.hl))sfx('blip')}
  if(st.show!=null)[].concat(st.show).forEach(k=>qa(`.st[data-k="${k}"]`,ov).forEach(e=>e.classList.add('on')));
  if(st.hide!=null)[].concat(st.hide).forEach(k=>qa(`.st[data-k="${k}"]`,ov).forEach(e=>e.classList.remove('on')));
  if(st.now!=null)qa('[data-n]',ov).forEach(e=>e.classList.toggle('now',+e.dataset.n===st.now));
  if(st.sfx)sfx(st.sfx);
  if(st.fn)st.fn(ov);
 }
+const strip=t=>String(t||'').replace(/\{[^}]*\}/g,'').replace(/[\s「」『』“”〈〉《》（）()…—、，。！？；：,.!?;:]/g,'');
+function clauses(t){const out=[];let cur='';const a=String(t||'');for(let i=0;i<a.length;i++){const ch=a[i];if(ch==='{'){const j=a.indexOf('}',i);cur+=a.slice(i,j+1);i=j;continue}cur+=ch;if(/[，。！？；]/.test(ch)&&!(a[i+1]&&/[」』”]/.test(a[i+1])))out.push(cur),cur='';else if(/[」』”]/.test(ch)&&/[，。！？；]/.test(a[i-1]||''))out.push(cur),cur=''}if(cur.trim())out.push(cur);return out}
+function groupC(cs,max){const g=[];let cur=[],n=0;cs.forEach(c=>{const l=strip(c).length;if(cur.length&&n+l>max){g.push(cur);cur=[];n=0}cur.push(c);n+=l});if(cur.length)g.push(cur);return g}
+function splitPage(pg){
+ if(pg._split||!pg.block||pg.panel||!pg.lines)return pg;pg._split=1;
+ const MAX=20,steps=pg.steps||pg.lines.map((l,k)=>({s:l,hl:k}));
+ const nl=[],map=[];pg.lines.forEach((l,k)=>{const lc=clauses(l);const ok=strip(l).length>MAX+2&&lc.length>1;
+  const st=steps.filter(x=>x.hl===k);const sOk=ok&&st.length===1&&st[0].s!=null&&strip(st[0].s)===strip(l)&&clauses(st[0].s).length===lc.length;
+  if(sOk){const gi=groupC(lc,MAX);const sc=clauses(st[0].s);let p=0;map[k]=gi.map(g=>{const sp=sc.slice(p,p+g.length).join('');p+=g.length;nl.push(g.join(''));return {idx:nl.length-1,s:sp}})}
+  else{nl.push(l);map[k]=[{idx:nl.length-1}]}});
+ const ns=[];steps.forEach(x=>{if(x.hl==null||!map[x.hl]){ns.push(x);return}const m=map[x.hl];if(m.length===1||m[0].s==null){ns.push(Object.assign({},x,{hl:m[0].idx}));return}
+  m.forEach((mm,j)=>ns.push(Object.assign({},j===0?x:{},{s:mm.s,hl:mm.idx})))});
+ pg.lines=nl;pg.steps=ns;return pg}
+const AUTO_SFX=[[/嗶|笛聲|汽笛/,'toot'],[/火車|轟隆/,'chug'],[/咳/,'cough'],[/哈哈|歡呼|喝采|歡聲|萬歲|我們贏了/,'cheer'],[/唉|嘆/,'sigh'],[/哭|眼淚|流淚|淚/,'sigh'],[/打呼|睡著|閉上了眼/,'snore'],[/突然|竟然|沒想到|驚訝|嚇/,'gasp'],[/風|呼呼/,'wind'],[/雨|水珠|滴/,'drop'],[/門/,'creak'],[/咚|敲|鼓/,'drum'],[/心跳|緊張/,'beat'],[/星星|閃|光芒|發亮/,'twinkle'],[/愛|溫暖|感謝|喜悅|幸福/,'heart'],[/飛|衝|跑|跳/,'whoosh'],[/鐘聲|鈴/,'bell'],[/終於|成功|恍然大悟|原來/,'tada']];
+function autoSfx(t){const x=strip(t);for(const [re,n] of AUTO_SFX)if(re.test(x))return n;return null}
 function toItems(pg){
- const steps=pg.steps||(pg.lines||[]).map((l,k)=>({s:l,hl:k}));
+ let steps=pg.steps||(pg.lines||[]).map((l,k)=>({s:l,hl:k}));
+ if(L.lively&&!pg.noAuto&&pg.t!=='ask'&&pg.t!=='quiz'&&pg.t!=='char'&&pg.t!=='title'){let n=0;const used={};steps=steps.map(x=>{if(x.sfx||x.s==null||n>=3)return x;const a=autoSfx(x.s);if(!a||used[a])return x;used[a]=1;n++;return Object.assign({},x,{sfx:a})})}
  const items=[];
  steps.forEach(st=>{
   if(st.s==null){if(st.wait&&Object.keys(st).length===1){items.push({wait:st.wait});return}items.push({fn:()=>applyStep(st)});if(st.wait)items.push({wait:st.wait});return}
   items.push({say:SP(st.s),gap:st.gap,start:()=>applyStep(st)});
   if(st.wait)items.push({wait:st.wait});
  });
- items.push({fn:()=>qa('.ms-tbox>span',ov).forEach(x=>x.classList.remove('now'))});
- items.push({wait:pg.endWait||900});
+ items.push({fn:()=>{if(!q('.ms-tbox.focus',ov))qa('.ms-tbox>span',ov).forEach(x=>x.classList.remove('now'))}});
+ items.push({wait:L.lively?Math.round((pg.endWait||900)*.55):(pg.endWait||900)});
  return items}
 function render(){
  stopSpeech();const pg=P[i];let stage='',panel='',items=[],bind=null;
@@ -2732,11 +2785,13 @@ function render(){
  }else{
   stage=typeof pg.stage==='function'?pg.stage():(pg.stage||'');
   if(/^\s*<g|^\s*<rect|^\s*<path|^\s*<circle|^\s*<text|^\s*<ellipse/.test(stage))stage=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${stage}</svg>`;
-  panel=pg.panel!=null?(typeof pg.panel==='function'?pg.panel():pg.panel):`<div class="ms-tbox ${((pg.lines||[]).length>3||(pg.lines||[]).join('').length>66)&&pg.block?'sm':''}">${(pg.lines||[]).map((s,k)=>`<span data-k="${k}" class="${pg.block?'blk':''}">${R(s)}</span>`).join('')}</div>`;
+  if((L.focus||pg.focus)&&L.lively)splitPage(pg);
+  const FOC=(L.focus||pg.focus)&&pg.block&&!pg.panel&&(pg.lines||[]).length>1;
+  panel=pg.panel!=null?(typeof pg.panel==='function'?pg.panel():pg.panel):`<div class="ms-tbox ${FOC?'focus ':''}${((pg.lines||[]).length>3||(pg.lines||[]).join('').length>66)&&pg.block?'sm':''}">${(pg.lines||[]).map((s,k)=>`<span data-k="${k}" class="${pg.block?'blk':''}${FOC&&k===0?' now':''}">${R(s)}</span>`).join('')}${FOC?`<div class="ms-dots">${(pg.lines||[]).map((_,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div>`:''}</div>`;
   items=toItems(pg);
   if(pg.sfx)setTimeout(()=>sfx(pg.sfx),150);
  }
- q('.ms-main',ov).innerHTML=`<div class="ms-wrap"><div class="ms-stage"><div class="ms-chhead">${esc(L.chapters[pg.ch].short||'')}</div>${stage}</div><div class="ms-right">${panel}</div>
+ q('.ms-main',ov).innerHTML=`<div class="ms-wrap"><div class="ms-stage${pg.qtag?' hasq':''}"><div class="ms-chhead">${esc(L.chapters[pg.ch].short||'')}</div>${pg.qtag?`<div class="ms-qtag">❓ ${R(pg.qtag)}</div>`:''}${stage}</div><div class="ms-right">${panel}</div>
  <div class="ms-nav">${scrubHTML(P.length,i)}<button class="ms-btn" id="msPrev">上一頁</button><button class="ms-btn" id="msAgain">再聽一次</button><button class="ms-btn" id="msNext">下一頁</button></div></div>`;
  bind&&bind();
  if(pg.init)try{pg.init(ov)}catch(e){console.error(e)}
@@ -2756,6 +2811,7 @@ function finish(){
  speakSeq([{say:'名師教室上完了！你好認真，真棒！現在，去玩遊戲吧！'},{wait:600}]);
 }
 function open(start){
+ if(L&&L.lively){const v=store.get('ms_rate_lv');rateIdx=(v!=null&&+v>=0&&+v<RATES.length)?+v:3}
  try{if(typeof W.stopSay==='function')W.stopSay()}catch(e){}try{synth&&synth.cancel()}catch(e){}
  ac();
  if(!q('#msCss')){const s=D.createElement('style');s.id='msCss';s.textContent=CSS;D.head.appendChild(s);const d=D.createElement('div');d.innerHTML=G.defs;D.body.appendChild(d.firstChild)}

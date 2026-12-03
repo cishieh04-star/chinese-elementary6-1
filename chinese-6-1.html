@@ -850,31 +850,34 @@ const TR=G.track();
 const cls=G.board();
 const heavy=`<g class="ms-shake">${P(300,150,1.6,G.baton())}</g>`;
 const feel=(t,c)=>`<div class="ms-gu" style="text-align:center"><span class="ms-lb" style="background:${c}">${R('政彬的心情')}</span><div class="ms-row">${R(t)}</div></div>`;
-return {id:'6-1',
+return {id:'6-1',focus:true,lively:true,
 chapters:[
 {name:'第一章　課文〈跑道〉',short:'課文',intro:'運動會的四百公尺接力賽要開始了！可是第一棒的政彬，心裡有一個解不開的結……他能不能放下心結，和全班一起跑向終點呢？',pages:[
  {title:'起跑前，接力棒好重',stage:TR+P(150,226,1,bin({pose:'hold',mouth:'sad'}),{lab:'政彬'})+P(260,226,1,K('#ef5350',{pose:'hips'}),{lab:'五班選手'})+st(1,heavy+G.label(300,90,'接力棒好沉重',{c:'#c0392b'})),
   lines:['六年級男生四百公尺接力賽就要起跑了！','這是運動會的壓軸項目，也是目前積分共同領先的五班和六班，','爭奪總冠軍的決勝戰。','政彬站在起跑點，看著五班的選手充滿自信的表情，','手中的接力棒頓覺沉重起來……'],block:1,
   steps:[{s:'六年級男生四百公尺接力賽就要起跑了！',hl:0},{s:'這是運動會的壓軸項目，也是目前積分共同領先的五班和六班，',hl:1},{s:'爭奪總冠軍的決勝戰。',hl:2},{s:'政彬站在起跑點，看著五班的選手充滿自信的表情，',hl:3},{s:'手中的接力棒頓覺沉重起來。',hl:4,show:1},{s:'接力棒真的變重了嗎？不是喔！是政彬的心情很沉重。'}]},
- {title:'老師把棒次調換了',stage:cls+P(120,226,1.05,tea({pose:'point'}),{lab:'老師'})+P(230,226,.95,bin({mouth:'sad'}),{lab:'政彬'})+P(320,226,.95,yang(),{lab:'名揚'})+st(1,`<text x="200" y="70" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">第四棒 → 名揚</text>`),
+ B.ask({q:'政彬為什麼覺得手上的接力棒好重？'}),
+ {title:'老師把棒次調換了',qtag:'接力棒為什麼好重？',stage:cls+P(120,226,1.05,tea({pose:'point'}),{lab:'老師'})+P(230,226,.95,bin({mouth:'sad'}),{lab:'政彬'})+P(320,226,.95,yang(),{lab:'名揚'})+st(1,`<text x="200" y="70" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">第四棒 → 名揚</text>`),
   lines:['前幾天集訓時，老師突然要政彬和名揚調換棒次。','老師解釋：「名揚的衝刺技巧比較好，由他來跑第四棒最理想。」','政彬對於失去自己拿手的第四棒，感到十分委屈。','他認為老師偏心，因為名揚是班長，才會讓他把勝利抵達終點的榮耀讓給名揚。'],block:1,
   steps:[{s:'前幾天集訓時，老師突然要政彬和名揚調{ㄉㄧㄠˋ}換棒次。',hl:0},{s:'老師解釋：名揚的衝刺技巧比較好，由他來跑第四棒最理想。',hl:1,show:1},{s:'政彬對於失去自己拿手的第四棒，感到十分委屈。',hl:2},{s:'他認為老師偏心，因為名揚是班長，才會把勝利抵達終點的榮耀讓給名揚。',hl:3}]},
- {title:'壓抑不住的不滿',stage:cls+P(140,226,1,yang({pose:'point'}),{lab:'名揚'})+P(270,226,1,bin({pose:'hips',mouth:'o'}),{lab:'政彬'})+st(1,G.bubble(250,10,130,['我不要！'],270,90,{col:'#c0392b'})),
+ {title:'壓抑不住的不滿',qtag:'接力棒為什麼好重？',stage:cls+P(140,226,1,yang({pose:'point'}),{lab:'名揚'})+P(270,226,1,bin({pose:'hips',mouth:'o'}),{lab:'政彬'})+st(1,G.bubble(250,10,130,['我不要！'],270,90,{col:'#c0392b'})),
   lines:['因此，當第二天班長要他搬運器材時，','本來就因競選班長落敗而一直心存芥蒂的他，','終於無法壓抑不滿的情緒，不但大聲拒絕，還露出不高興的表情。','還好老師及時趕來，又有兩位同學自願幫忙搬器材，這才化解了尷尬的場面。'],block:1,
   steps:[{s:'因此，當第二天班長{ㄓㄤˇ}要他搬運器材時，',hl:0},{s:'本來就因競選班長{ㄓㄤˇ}落敗而一直心存芥蒂的他，',hl:1},{s:'心存芥蒂，就是心裡有一個小疙瘩，一直放不下。'},{s:'終於無法壓抑不滿的情緒，不但大聲拒絕，還露出不高興的表情。',hl:2,show:1},{s:'還好老師及時趕來，又有兩位同學自願幫忙搬器材，這才化解了尷尬的場面。',hl:3},{s:'事後，政彬對自己的無理取鬧並不後悔，甚至打算在接力賽時，故意放慢速度。'}]},
- {title:'不幸的事發生了',stage:TR+P(200,226,1,yang({sit:1,mouth:'sad'}),{lab:'名揚'})+st(1,`<circle cx="186" cy="214" r="12" fill="none" stroke="#e53935" stroke-width="3" class="ms-tw"/>`)+P(300,226,1.05,tea({pose:'point'}),{lab:'老師'}),
+ B.ask({q:'比賽前，發生了什麼不幸的事？'}),
+ {title:'不幸的事發生了',qtag:'發生什麼不幸的事？',stage:TR+P(200,226,1,yang({sit:1,mouth:'sad'}),{lab:'名揚'})+st(1,`<circle cx="186" cy="214" r="12" fill="none" stroke="#e53935" stroke-width="3" class="ms-tw"/>`)+P(300,226,1.05,tea({pose:'point'}),{lab:'老師'}),
   lines:['不幸的事發生了。在今天上午的跳高比賽中，','名揚不小心受傷，把幾乎到手的冠軍拱手讓人。','原本勝券在握的四百公尺接力，也因而變成勢均力敵的比賽。','名揚不但直搖頭，還原地慢跑幾步，說：「已經不要緊了，只不過是一點皮肉傷，難不倒我的。」'],block:1,
   steps:[{s:'不幸的事發生了。在今天上午的跳高比賽中，',hl:0},{s:'名揚不小心受傷，把幾乎到手的冠軍拱手讓人。',hl:1,show:1},{s:'原本勝券在握的四百公尺接力，也因而變成勢均力敵的比賽。',hl:2},{s:'老師擔心的問名揚：你傷得重不重？要不要換候補選手上場？'},{s:'名揚不但直搖頭，還原地慢跑幾步，說：已經不要緊了，只不過是一點皮肉傷，難不倒我的。',hl:3}]},
  {title:'團結就是力量',stage:TR+P(110,226,.95,K('#ffa726',{pose:'point'}),{lab:'子強'})+P(210,226,.95,yang(),{lab:'名揚'})+P(310,226,.95,bin({mouth:'sad'}),{lab:'政彬'})+st(1,G.bubble(80,8,200,['團結就是力量！'],110,100,{col:'#e65100'})),
   lines:['第二棒的子強拍著名揚的肩膀說：「你放心，我們會努力跑，幫你領先一段距離。」','子強轉頭看著政彬：「更何況，我們還有跑速度最快的第一棒呢！」','「團結就是力量，相信只要大家一條心，我們一定可以打敗五班。」','政彬聽了，雖然內心既激動又慚愧，卻不知該說些什麼，只好默默的低下頭。'],block:1,
   steps:[{s:'第二棒的子強拍著名揚的肩膀說：你放心，我們會努力跑，幫你領先一段距離。',hl:0},{s:'子強轉頭看著政彬：更何況，我們還有跑速度最快的第一棒呢！',hl:1},{s:'團結就是力量，相信只要大家一條心，我們一定可以打敗五班。',hl:2,show:1},{s:'政彬聽了，雖然內心既激動又慚愧，卻不知該說些什麼，只好默默的低下頭。',hl:3},{s:'大家這麼信任他，他卻想故意跑慢……政彬覺得好慚愧。'}]},
- {title:'對！我應該放下個人的得失',stage:TR+P(200,226,1.1,bin({pose:'up'}))+st(1,G.bubble(230,8,170,['我應該放下','個人的得失！'],210,90,{col:'#1565c0',think:1})),
+ B.ask({q:'政彬會放下心裡的不滿嗎？'}),
+ {title:'對！我應該放下個人的得失',qtag:'政彬會放下嗎？',stage:TR+P(200,226,1.1,bin({pose:'up'}))+st(1,G.bubble(230,8,170,['我應該放下','個人的得失！'],210,90,{col:'#1565c0',think:1})),
   lines:['政彬凝視著向前延伸的跑道，想起老師說過：','「接力賽就是團隊精神的表現，只要每位選手都能盡心盡力，','不管第幾棒，都是跑道上最閃亮的明星。」','此時，政彬已經有所領悟：「對！我應該放下個人的得失，為自己也為班級的榮譽努力向前。」'],block:1,
   steps:[{s:'政彬凝視著向前延伸的跑道，想起老師說過：',hl:0},{s:'接力賽就是團隊精神的表現，只要每位選手都能盡心盡力，',hl:1},{s:'一棒接一棒的傳遞下去，直到成功抵達終點，不管第幾棒，都是跑道上最閃亮的明星。',hl:2},{s:'此時，政彬已經有所領悟：對！我應該放下個人的得失，為{ㄨㄟˋ}自己也為{ㄨㄟˋ}班級的榮譽努力向前。',hl:3,show:1}]},
- {title:'像獵豹般向前衝刺',stage:TR+`<g class="ms-goR" style="animation-duration:2.2s">${P(120,226,1,bin({pose:'swing'}))}${P(150,170,1,G.baton())}</g>`+st(1,G.label(300,40,'像獵豹般衝刺！',{c:'#e65100'})),
+ {title:'像獵豹般向前衝刺',qtag:'政彬會放下嗎？',stage:TR+`<g class="ms-goR" style="animation-duration:2.2s">${P(120,226,1,bin({pose:'swing'}))}${P(150,170,1,G.baton())}</g>`+st(1,G.label(300,40,'像獵豹般衝刺！',{c:'#e65100'})),
   lines:['政彬如同面對強敵的英勇戰士，全身充滿力量和鬥志。','當發令槍一響，政彬就像獵豹般向前衝刺，','很快就繞過彎道，交棒給子強。','最後，十公尺……五公尺……終點！'],block:1,
   steps:[{s:'政彬如同面對強敵的英勇戰士，全身充滿力量和鬥志。',hl:0},{s:'碰！當發令槍一響，政彬就像獵豹般向前衝刺，',hl:1,show:1,sfx:'whoosh'},{s:'很快就繞過彎道，交棒給子強。',hl:2},{s:'名揚和對手不相上下、勝負難分，政彬緊張得心臟幾乎要跳出來。'},{s:'名揚的臉因奮力而扭曲著，並在瞬間超前其他選手。最後，十公尺，五公尺，終點！',hl:3,sfx:'fan'}]},
- {title:'我們贏了！',stage:TR+P(170,226,1.05,bin({pose:'up'}))+P(240,226,1.05,yang({pose:'up'}))+st(1,G.bubble(120,6,200,['我們終於贏了！'],200,90,{col:'#c62828'})),
+ {title:'我們贏了！',qtag:'政彬會放下嗎？',stage:TR+P(170,226,1.05,bin({pose:'up'}))+P(240,226,1.05,yang({pose:'up'}))+st(1,G.bubble(120,6,200,['我們終於贏了！'],200,90,{col:'#c62828'})),
   lines:['政彬再也壓抑不住興奮的情緒，猛然衝向前去抱住名揚，','忘形的喊著：「你贏了！你贏了！」','名揚愣了一下，隨即也抱著政彬，','喘著氣大叫：「我們贏了！我們終於贏了！」'],block:1,
   steps:[{s:'政彬再也壓抑不住興奮的情緒，猛然衝向前去抱住名揚，',hl:0},{s:'忘形的喊著：你贏了！你贏了！',hl:1},{s:'名揚愣了一下，隨即也抱著政彬，',hl:2},{s:'喘著氣大叫：我們贏了！我們終於贏了！',hl:3,show:1,sfx:'clap'},{s:'政彬說你贏了，名揚說我們贏了。名揚心裡想的是，這是全班一起贏的！'}]},
  {title:'政彬的心情雲霄飛車',stage:`<rect width="400" height="250" fill="#fffaf0"/><path d="M20,200 Q80,200 100,150 T180,80 T260,170 T380,40" stroke="#ff7043" stroke-width="5" fill="none" class="ms-draw on"/>`+[['委屈',60,190],['芥蒂',130,110],['慚愧',230,170],['鬥志',300,90],['歡喜',370,40]].map((x,k)=>st(k+1,`<circle cx="${x[1]}" cy="${x[2]}" r="8" fill="#ff7043"/>`+G.label(x[1],x[2]+28,x[0],{c:'#e65100'}))).join(''),
@@ -980,7 +983,7 @@ function R(str){const t=toks(str);const zs=zyDef(t.map(x=>x.c).join(''));let h='
 /* 沒有注音的純文字（給 SVG 用） */
 const PL=str=>toks(str).map(x=>x.c).join('');
 /* 唸的文字：指定注音的破音字，換成同音字，讓語音唸對 */
-let SAYMAP=null;const SAY0=({'和ㄏㄢˋ':'汗','長ㄔㄤˊ':'常','長ㄓㄤˇ':'掌','個ㄍㄜˋ':'個','了ㄌㄜ˙':'了','得ㄉㄜˊ':'德','為ㄨㄟˋ':'衛','教ㄐㄧㄠ':'交','數ㄕㄨˇ':'鼠','量ㄌㄧㄤˊ':'涼','發ㄈㄚ':'發','假ㄐㄧㄚˇ':'甲','當ㄉㄤ':'噹','被ㄅㄟˋ':'背','朝ㄓㄠ':'招','重ㄔㄨㄥˊ':'蟲','好ㄏㄠˋ':'號','還ㄏㄞˊ':'孩','處ㄔㄨˇ':'楚','著ㄓㄜ˙':'者','乾ㄍㄢ':'甘','種ㄓㄨㄥˋ':'眾','頭ㄊㄡ˙':'頭','樂ㄌㄜˋ':'勒','假ㄐㄧㄚˋ':'架','還ㄏㄨㄢˊ':'環','樂ㄩㄝˋ':'月','似ㄕˋ':'是','答ㄉㄚ':'搭','和ㄏㄜˋ':'賀','露ㄌㄡˋ':'漏','朝ㄓㄠ':'招','朝ㄔㄠˊ':'潮','載ㄗㄞˋ':'在','怠ㄉㄞˋ':'代','彈ㄊㄢˊ':'談','彈ㄉㄢˋ':'蛋','磨ㄇㄛˊ':'模','磨ㄇㄛˋ':'末','偕ㄒㄧㄝˊ':'鞋','偕ㄐㄧㄝ':'皆','熟ㄕㄡˊ':'熟','薄ㄅㄛˊ':'伯','累ㄌㄟˇ':'壘','累ㄌㄟˋ':'淚','翹ㄑㄧㄠˋ':'俏','脯ㄆㄨˊ':'葡','場ㄔㄤˊ':'常','冠ㄍㄨㄢˋ':'貫','藉ㄐㄧㄝˋ':'借','降ㄐㄧㄤˋ':'將','盛ㄕㄥˋ':'剩','處ㄔㄨˇ':'楚','重ㄔㄨㄥˊ':'蟲','落ㄌㄨㄛˋ':'洛','曲ㄑㄩ':'區','血ㄒㄩㄝˋ':'穴','載ㄗㄞˇ':'宰','繆ㄇㄡˊ':'謀','饈ㄒㄧㄡ':'修','缶ㄈㄡˇ':'否','毋ㄨˊ':'無','縷ㄌㄩˇ':'旅','趖ㄙㄨㄛˊ':'梭','溜ㄌㄧㄡ':'溜','舀ㄧㄠˇ':'咬','熄ㄒㄧˊ':'息','嗤ㄔ':'吃','乏ㄈㄚˊ':'伐','間ㄐㄧㄢˋ':'見','差ㄔㄚ':'插','強ㄑㄧㄤˇ':'搶','卷ㄐㄩㄢˋ':'倦','曲ㄑㄩ':'區','扭ㄋㄧㄡˇ':'扭','佛ㄈㄨˊ':'福'});
+let SAYMAP=null;const SAY0=({'和ㄏㄢˋ':'汗','長ㄔㄤˊ':'常','長ㄓㄤˇ':'掌','個ㄍㄜˋ':'個','了ㄌㄜ˙':'了','得ㄉㄜˊ':'德','為ㄨㄟˋ':'衛','教ㄐㄧㄠ':'交','數ㄕㄨˇ':'鼠','量ㄌㄧㄤˊ':'涼','發ㄈㄚ':'發','假ㄐㄧㄚˇ':'甲','當ㄉㄤ':'噹','被ㄅㄟˋ':'背','朝ㄓㄠ':'招','重ㄔㄨㄥˊ':'蟲','好ㄏㄠˋ':'號','還ㄏㄞˊ':'孩','處ㄔㄨˇ':'楚','著ㄓㄜ˙':'者','乾ㄍㄢ':'甘','種ㄓㄨㄥˋ':'眾','頭ㄊㄡ˙':'頭','樂ㄌㄜˋ':'勒','假ㄐㄧㄚˋ':'架','還ㄏㄨㄢˊ':'環','樂ㄩㄝˋ':'月','似ㄕˋ':'是','答ㄉㄚ':'搭','和ㄏㄜˋ':'賀','露ㄌㄡˋ':'漏','朝ㄓㄠ':'招','朝ㄔㄠˊ':'潮','載ㄗㄞˋ':'在','怠ㄉㄞˋ':'代','彈ㄊㄢˊ':'談','彈ㄉㄢˋ':'蛋','磨ㄇㄛˊ':'模','磨ㄇㄛˋ':'末','偕ㄒㄧㄝˊ':'鞋','偕ㄐㄧㄝ':'皆','熟ㄕㄡˊ':'熟','薄ㄅㄛˊ':'伯','累ㄌㄟˇ':'壘','累ㄌㄟˋ':'淚','翹ㄑㄧㄠˋ':'俏','脯ㄆㄨˊ':'葡','場ㄔㄤˊ':'常','冠ㄍㄨㄢˋ':'貫','藉ㄐㄧㄝˋ':'借','降ㄐㄧㄤˋ':'將','盛ㄕㄥˋ':'剩','處ㄔㄨˇ':'楚','重ㄔㄨㄥˊ':'蟲','落ㄌㄨㄛˋ':'洛','曲ㄑㄩ':'區','血ㄒㄩㄝˋ':'穴','載ㄗㄞˇ':'宰','繆ㄇㄡˊ':'謀','饈ㄒㄧㄡ':'修','缶ㄈㄡˇ':'否','毋ㄨˊ':'無','縷ㄌㄩˇ':'旅','趖ㄙㄨㄛˊ':'梭','溜ㄌㄧㄡ':'溜','舀ㄧㄠˇ':'咬','熄ㄒㄧˊ':'息','嗤ㄔ':'吃','乏ㄈㄚˊ':'伐','間ㄐㄧㄢˋ':'見','差ㄔㄚ':'插','強ㄑㄧㄤˇ':'搶','卷ㄐㄩㄢˋ':'倦','曲ㄑㄩ':'區','扭ㄋㄧㄡˇ':'扭','佛ㄈㄨˊ':'福','屬ㄓㄨˇ':'主','柵ㄓㄚˋ':'炸','橇ㄑㄧㄠ':'敲','袱ㄈㄨˊ':'服','傍ㄅㄤ':'幫','背ㄅㄟ':'杯','應ㄧㄥ':'英','髻ㄐㄧˋ':'記','鬱ㄩˋ':'玉','盪ㄉㄤˋ':'蕩','釀ㄋㄧㄤˋ':'釀','暈ㄩㄣ':'暈','暈ㄩㄣˋ':'運','擱ㄍㄜ':'哥','塌ㄊㄚ':'他','臼ㄐㄧㄡˋ':'舊','捲ㄐㄩㄢˇ':'卷','冠ㄍㄨㄢ':'官','騎ㄑㄧˊ':'奇','雉ㄓˋ':'志','楞ㄌㄥˋ':'愣','臂ㄅㄧˋ':'必'});
 function SP(str){if(!SAYMAP)SAYMAP=Object.assign({},SAY0,L.sayMap||{});let s=toks(str).map(x=>(x.z&&SAYMAP[x.c+x.z])||x.c).join('');
  (L.sayFix||[]).forEach(([a,b])=>{s=s.split(a).join(b)});
  s=s.replace(/[「」『』《》“”]/g,'').replace(/＝/g,'就是').replace(/＋/g,'加上')
@@ -1003,6 +1006,27 @@ function sfx(n){try{switch(n){
  case'fan':[523,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.12,i*.12));break;
  case'boing':tone(220,.35,'sine',.18,0,520);break;
  case'whoosh':noise(.6,.3,0,800,.5);break;
+ case'toot':[[587,0],[740,0],[587,.55],[740,.55]].forEach(([f,w])=>tone(f,.45,'triangle',.11,w));break;
+ case'chug':for(let i=0;i<6;i++)noise(.07,.28,i*.16,300+(i%2)*200,1.2);break;
+ case'cough':noise(.12,.45,0,500,1.5);noise(.14,.4,.22,450,1.5);break;
+ case'sparkle':[1568,1760,2093,2349,2637].forEach((f,i)=>tone(f,.25,'sine',.06,i*.07));break;
+ case'drop':tone(900,.25,'sine',.14,0,300);tone(700,.25,'sine',.12,.2,250);break;
+ case'tick':tone(1200,.05,'square',.04);break;
+ case'blip':{const n=[523,587,659,698,784,880][Math.floor(Math.random()*6)];tone(n,.12,'sine',.07);tone(n*1.5,.12,'sine',.05,.06)}break;
+ case'heart':[392,494,587].forEach(f=>tone(f,.9,'sine',.07));break;
+ case'wind':noise(1.4,.22,0,600,.4);break;
+ case'clack':for(let i=0;i<4;i++)tone(900-(i%2)*200,.05,'square',.06,i*.2);break;
+ case'tada':[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.12,i*.09));tone(1047,.5,'triangle',.13,.3);break;
+ case'drum':for(let i=0;i<8;i++)noise(.05,.25,i*.06,200,1);break;
+ case'page':noise(.25,.15,0,2500,.6);break;
+ case'sigh':tone(420,.7,'sine',.1,0,230);break;
+ case'snore':noise(.5,.18,0,250,2);noise(.5,.14,.8,350,2);break;
+ case'creak':tone(170,.4,'sawtooth',.05,0,240);tone(200,.35,'sawtooth',.05,.45,150);break;
+ case'cheer':for(let i=0;i<10;i++)tone(700+Math.random()*700,.12,'triangle',.05,i*.07);noise(.6,.12,0,2500,.5);break;
+ case'gasp':tone(300,.18,'sine',.12,0,700);break;
+ case'beat':[0,.18,.7,.88].forEach(w=>tone(90,.12,'sine',.25,w));break;
+ case'question':tone(523,.15,'sine',.12);tone(659,.15,'sine',.12,.15);tone(880,.3,'sine',.12,.3,988);break;
+ case'twinkle':[1319,1568,1319,1760].forEach((f,i)=>tone(f,.2,'sine',.06,i*.12));break;
 }}catch(e){}}
 
 /* ---------- 語音：可暫停、可調速 ---------- */
@@ -1011,7 +1035,7 @@ const isAndroid=/Android/i.test(navigator.userAgent);
 let rateIdx=+(store.get('ms_rate')||2);if(!(rateIdx>=0&&rateIdx<RATES.length))rateIdx=2;
 let paused=false;
 const synth=W.speechSynthesis||null;
-const effRate=()=>RATES[rateIdx]*(isAndroid?0.9:1);
+const effRate=()=>RATES[rateIdx]*(isAndroid?0.9:1)*(L&&L.lively?0.93:1);
 let VOICES=[],autoVoice=null,badVoices={};
 function isTW(v){return /zh[-_]TW|zh[-_]Hant|臺灣|台灣|Taiwan/i.test(v.lang+' '+v.name)}
 function scoreVoice(v){let s=isTW(v)?50:-999;const n=v.name;
@@ -1031,7 +1055,7 @@ function runItem(){
  if(paused)return;
  if(qi>=Q.length){const d=qDone;qDone=null;Q=[];d&&d();return}
  const it=Q[qi];
- const next=()=>{if(g!==gen)return;clearTimeout(fallT);try{it.end&&it.end()}catch(e){}qi++;setTimeout(()=>{if(g===gen)runItem()},it.gap!=null?it.gap:350)};
+ const next=()=>{if(g!==gen)return;clearTimeout(fallT);try{it.end&&it.end()}catch(e){}qi++;setTimeout(()=>{if(g===gen)runItem()},it.gap!=null?it.gap:(L&&L.lively?170:350))};
  if(it.fn){try{it.fn()}catch(e){console.error(e)}qi++;runItem();return}
  if(it.wait){fallT=setTimeout(()=>{if(g===gen){qi++;runItem()}},it.wait);return}
  try{it.start&&it.start()}catch(e){console.error(e)}
@@ -1064,7 +1088,7 @@ function setPause(p){
  else{gen++;runItem()}
 }
 function showSpd(){const s=q('#msSpd');if(!s)return;s.textContent=RNAME[rateIdx];q('#msBars').innerHTML=RATES.map((_,k)=>`<i class="${k<=rateIdx?'on':''}" style="height:${6+k*3}px"></i>`).join('');q('#msSlow').disabled=rateIdx===0;q('#msFast').disabled=rateIdx===RATES.length-1;store.set('ms_rate',rateIdx)}
-function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));showSpd();sfx('pop');
+function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));if(L&&L.lively)store.set('ms_rate_lv',rateIdx);showSpd();sfx('pop');
  if(paused||!Q.length||qi>=Q.length)return;
  if(Q[qi]&&(Q[qi].wait||Q[qi].fn))return;
  gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}runItem()}
@@ -1073,6 +1097,13 @@ function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));sho
 const G={};
 G.P=(x,y,s,content,o)=>{o=o||{};return `<g class="${o.cls||''}" ${o.style?`style="${o.style}"`:''}><g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${content}</g>${o.lab?G.label(x+(o.lx||0),y+(o.ly==null?16:o.ly),o.lab):''}</g>`};
 G.st=(k,inner,tag)=>`<g class="st" data-k="${k}">${inner}</g>`;
+const EMO_SV={'🪵':'<g transform="scale(.012)"><rect x="-40" y="-16" width="80" height="32" rx="14" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><ellipse cx="38" cy="0" rx="10" ry="16" fill="#d7ccc8" stroke="#4e342e" stroke-width="3"/><circle cx="38" cy="0" r="5" fill="none" stroke="#8d6e63" stroke-width="2"/></g>',
+ '🪨':'<g transform="scale(.012)"><path d="M-40,20 L-34,-8 L-12,-26 L18,-22 L38,-2 L42,20Z" fill="#9e9e9e" stroke="#616161" stroke-width="4"/><path d="M-12,-10 l14,6" stroke="#757575" stroke-width="3"/></g>',
+ '🛖':'<g transform="scale(.012)"><rect x="-32" y="-4" width="64" height="30" fill="#bcaaa4" stroke="#5d4037" stroke-width="3"/><path d="M-44,0 L0,-34 L44,0Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/><rect x="-9" y="6" width="18" height="20" fill="#5d4037"/></g>',
+ '🪶':'<g transform="scale(.012) rotate(-30)"><path d="M0,-40 Q22,-10 4,30 L-4,30 Q-22,-10 0,-40Z" fill="#90caf9" stroke="#1565c0" stroke-width="3"/><path d="M0,-34 L0,40" stroke="#1565c0" stroke-width="3"/></g>',
+ '🪭':'<g transform="scale(.012)"><path d="M0,28 L-40,-14 A56,56 0 0 1 40,-14Z" fill="#f48fb1" stroke="#ad1457" stroke-width="3"/><path d="M0,28 L-26.0,-17.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L-13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L0.0,-24.0" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L13.5,-22.2" stroke="#ad1457" stroke-width="2"/><path d="M0,28 L26.0,-17.0" stroke="#ad1457" stroke-width="2"/><circle cx="0" cy="28" r="4" fill="#6d4c41"/></g>'};
+G.emo=(bg,items,word,sub)=>{const B2=Array.isArray(bg)?`<defs><linearGradient id="eg${bg[0].slice(1)}${bg[1].slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#eg${bg[0].slice(1)}${bg[1].slice(1)})"/>`:bg;
+ return B2+items.map(it=>{const [e,x,y,sz,cl,nm,dl]=it;return `<g transform="translate(${x},${y})"><g class="${cl||''}" style="${dl?'animation-delay:'+dl+'s':''}">${EMO_SV[e]?EMO_SV[e].replace('scale(.012)','scale('+((sz||60)/80).toFixed(3)+')'):`<text x="0" y="0" font-size="${sz||60}" text-anchor="middle" dominant-baseline="central">${e}</text>`}</g>${nm?G.label(0,(sz||60)*.62+8,nm,{c:'#455a64'}):''}</g>`}).join('')+(word?G.label(200,226,word,{c:'#c62828',bg:'#fffde7'}):'')+(sub?`<text x="200" y="28" text-anchor="middle" font-size="17" font-weight="900" fill="#37474f">${sub}</text>`:'')};
 G.label=(x,y,t,o)=>{o=o||{};const w=[...t].length*15+16;return `<g><rect x="${x-w/2}" y="${y-11}" width="${w}" height="22" rx="11" fill="${o.bg||'#fff'}" stroke="${o.c||'#6b4423'}" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="${o.tc||'#3b2010'}">${esc(t)}</text></g>`};
 G.bubble=(x,y,w,lines,tx,ty,o)=>{o=o||{};const fs=o.fs||17,lh=fs+5,h=lines.length*lh+14;
  const tail=o.think?`<circle cx="${(x+tx)/2}" cy="${(y+h+ty)/2}" r="5" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="3" fill="#fff" stroke="#555" stroke-width="2"/>`:`<path d="M${x-10},${y+h-2} L${tx},${ty} L${x+10},${y+h-2}Z" fill="#fff" stroke="#555" stroke-width="2"/>`;
@@ -1294,7 +1325,7 @@ ${G.st(3,G.tile(330,130,ch,{s:90}))}`;
 
 /* ================= 頁面建造器 ================= */
 const B={};
-B.R=R;B.G=G;B.sfx=sfx;
+B.R=R;B.G=G;B.sfx=sfx;W.MS_SFX=sfx;
 /* 一般頁：stage（圖）＋ lines（文字）＋ steps（講解步驟） */
 B.page=o=>o;
 /* 生字頁 */
@@ -1311,8 +1342,11 @@ B.char=o=>{
  if(o.tip)steps.push({s:o.tip,show:7});
  return {t:'char',title:`生字「${PL(o.c)}」`,stage,panel,steps,endWait:900}};
 /* 考考你：唸題目、唸選項，停 2 秒，再說答案 */
+B.ask=o=>{const stage=o.pic||`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#e3f2fd','#bbdefb'],[['🤔',200,105,110,'ms-bob'],['❓',80,60,56,'ms-tw'],['❓',320,60,50,'ms-tw',0,.6],['👂',320,170,46,'ms-pulse','仔細聽'],['💭',80,170,46,'ms-pulse',0,.4]],'想一想')}</svg>`;
+ const panel=`<div class="ms-tbox focus"><span class="blk now" data-k="0" style="color:#1565c0">${R('想一想：'+o.q)}</span><div class="ms-ask-hint st" data-k="9" style="margin-top:10px;font-size:.8em;color:#c0392b">${R(o.hint||'答案就在後面的故事裡，仔細聽喔！')}</div></div>`;
+ return {t:'ask',title:'想一想',stage,panel,steps:[{s:'想一想：'+o.q,sfx:'question'},{show:9},{wait:o.wait||2000}],endWait:200}};
 B.quiz=o=>{
- const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<div class="ms-center"><div class="ms-seal" style="transform:none">？</div><div class="ms-done">${R('想一想')}</div></div>`;
+ const stage=o.pic?`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${o.pic}</svg>`:o.big?`<div class="ms-center"><div class="ms-qbig">${R(o.big)}</div></div>`:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${G.emo(['#fff8e1','#ffe0b2'],[['🤔',200,110,110,'ms-bob'],['❓',85,60,50,'ms-tw'],['❓',315,65,46,'ms-tw',0,.6],['💡',315,165,44,'ms-pulse',0,1],['✏️',85,165,40,'ms-hop',0,.3]],'想一想')}</svg>`;
  const panel=`<div class="ms-gu" style="text-align:center"><span class="ms-lb">考考你</span><div class="ms-row ms-qtext">${R(o.q)}</div><div class="ms-opts">${o.opts.map((x,k)=>`<span data-o="${k}"><i>${k+1}</i>${R(x)}</span>`).join('')}</div></div><div class="ms-note ms-ex" style="visibility:hidden;color:#1b5e20">${R(o.ex||'')}</div>`;
  const steps=[{s:'考考你：'+(o.say||o.q)}];
  o.opts.forEach((x,k)=>steps.push({s:`第${k+1}個，${x}`,fn:()=>{qa('.ms-opts span',ov).forEach(e=>e.classList.toggle('cur',+e.dataset.o===k))}}));
@@ -1355,6 +1389,9 @@ body.ms-open .scrollcue{display:none!important}
 #msOv .ms-wrap{height:100%;display:flex;flex-direction:column;padding:6px;gap:6px}
 #msOv .ms-stage{flex:1 1 auto;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;background:#fff8e3;border:4px solid #6b4423;border-radius:12px;overflow:hidden}
 #msOv .ms-stage>svg{width:100%;height:100%}
+#msOv .ms-stage.hasq{flex-direction:column;justify-content:flex-start}
+#msOv .ms-stage.hasq>svg{flex:1 1 auto;min-height:0;width:100%}
+#msOv .ms-qtag{flex:0 0 auto;margin:34px auto 2px;z-index:3;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:999px;padding:3px 16px;font-size:clamp(15px,min(4.2vw,3.4vh),24px);font-weight:900;white-space:nowrap;max-width:92%;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:msFocusIn .5s}
 #msOv .ms-right{flex:0 1 auto;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto}
 #msOv .ms-right>*{flex-shrink:0}
 #msOv .ms-chhead{position:absolute;left:6px;top:6px;z-index:3;background:#c0392b;color:#fff;font-weight:900;font-size:clamp(12px,3.2vw,16px);border-radius:8px;padding:2px 8px;pointer-events:none}
@@ -1363,6 +1400,13 @@ body.ms-open .scrollcue{display:none!important}
 #msOv .ms-tbox>span{display:inline;border-radius:8px;padding:0 3px;transition:background .3s}
 #msOv .ms-tbox>span.now{background:#ffd54a}
 #msOv .ms-tbox>span.blk{display:block}
+#msOv .ms-tbox.focus{display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center}
+#msOv .ms-tbox.focus>span.blk{display:none;font-size:clamp(22px,min(6vw,5vh),36px);line-height:1.8}
+#msOv .ms-tbox.focus>span.blk.now{display:block;background:none;animation:msFocusIn .45s cubic-bezier(.2,1.4,.4,1)}
+#msOv .ms-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}
+#msOv .ms-dots i{width:13px;height:13px;border-radius:50%;background:#e0c98f;display:block;transition:.3s}
+#msOv .ms-dots i.on{background:#c0392b;transform:scale(1.25)}
+@keyframes msFocusIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
 #msOv rt{font-size:.42em;font-weight:700;color:#5a3a1a}
 body.zy-off #msOv rt{display:none}
 #msOv .ms-red{color:#c0392b}
@@ -1476,6 +1520,14 @@ body.zy-off #msOv rt{display:none}
 #msOv .st.on .ms-draw,#msOv .ms-draw.on{animation:msDraw 1.4s ease-out forwards}
 @keyframes msDraw{to{stroke-dashoffset:0}}
 #msOv .ms-upDown{animation:msUD 2s ease-in-out infinite}
+#msOv .ms-shake{animation:msShake .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-pulse{animation:msPls 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#msOv .ms-fall{animation:msFall 2.2s ease-in infinite}
+#msOv .ms-sway{animation:msSway 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes msShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
+@keyframes msPls{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes msFall{0%{transform:translateY(-60px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+@keyframes msSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes msUD{50%{transform:translateY(-40px)}}
 #dTeach{animation:msPulse 1.3s infinite;box-shadow:0 0 0 3px #ffd54a;font-size:1.08em}
 `;
@@ -1498,23 +1550,39 @@ function build(){
 const chName=ci=>L.chapters[ci].name;
 function applyStep(st){
  if(!ov)return;
- if(st.hl!=null)qa('.ms-tbox>span',ov).forEach(x=>x.classList.toggle('now',+x.dataset.k===st.hl));
+ if(st.hl!=null){const fx=q('.ms-tbox.focus',ov);const was=fx&&q('.ms-tbox>span.now',ov);qa('.ms-tbox>span',ov).forEach(x=>x.classList.toggle('now',+x.dataset.k===st.hl));qa('.ms-dots i',ov).forEach(d=>d.classList.toggle('on',+d.dataset.k<=st.hl));if(fx&&L.lively&&!st.sfx&&!(was&&+was.dataset.k===st.hl))sfx('blip')}
  if(st.show!=null)[].concat(st.show).forEach(k=>qa(`.st[data-k="${k}"]`,ov).forEach(e=>e.classList.add('on')));
  if(st.hide!=null)[].concat(st.hide).forEach(k=>qa(`.st[data-k="${k}"]`,ov).forEach(e=>e.classList.remove('on')));
  if(st.now!=null)qa('[data-n]',ov).forEach(e=>e.classList.toggle('now',+e.dataset.n===st.now));
  if(st.sfx)sfx(st.sfx);
  if(st.fn)st.fn(ov);
 }
+const strip=t=>String(t||'').replace(/\{[^}]*\}/g,'').replace(/[\s「」『』“”〈〉《》（）()…—、，。！？；：,.!?;:]/g,'');
+function clauses(t){const out=[];let cur='';const a=String(t||'');for(let i=0;i<a.length;i++){const ch=a[i];if(ch==='{'){const j=a.indexOf('}',i);cur+=a.slice(i,j+1);i=j;continue}cur+=ch;if(/[，。！？；]/.test(ch)&&!(a[i+1]&&/[」』”]/.test(a[i+1])))out.push(cur),cur='';else if(/[」』”]/.test(ch)&&/[，。！？；]/.test(a[i-1]||''))out.push(cur),cur=''}if(cur.trim())out.push(cur);return out}
+function groupC(cs,max){const g=[];let cur=[],n=0;cs.forEach(c=>{const l=strip(c).length;if(cur.length&&n+l>max){g.push(cur);cur=[];n=0}cur.push(c);n+=l});if(cur.length)g.push(cur);return g}
+function splitPage(pg){
+ if(pg._split||!pg.block||pg.panel||!pg.lines)return pg;pg._split=1;
+ const MAX=20,steps=pg.steps||pg.lines.map((l,k)=>({s:l,hl:k}));
+ const nl=[],map=[];pg.lines.forEach((l,k)=>{const lc=clauses(l);const ok=strip(l).length>MAX+2&&lc.length>1;
+  const st=steps.filter(x=>x.hl===k);const sOk=ok&&st.length===1&&st[0].s!=null&&strip(st[0].s)===strip(l)&&clauses(st[0].s).length===lc.length;
+  if(sOk){const gi=groupC(lc,MAX);const sc=clauses(st[0].s);let p=0;map[k]=gi.map(g=>{const sp=sc.slice(p,p+g.length).join('');p+=g.length;nl.push(g.join(''));return {idx:nl.length-1,s:sp}})}
+  else{nl.push(l);map[k]=[{idx:nl.length-1}]}});
+ const ns=[];steps.forEach(x=>{if(x.hl==null||!map[x.hl]){ns.push(x);return}const m=map[x.hl];if(m.length===1||m[0].s==null){ns.push(Object.assign({},x,{hl:m[0].idx}));return}
+  m.forEach((mm,j)=>ns.push(Object.assign({},j===0?x:{},{s:mm.s,hl:mm.idx})))});
+ pg.lines=nl;pg.steps=ns;return pg}
+const AUTO_SFX=[[/嗶|笛聲|汽笛/,'toot'],[/火車|轟隆/,'chug'],[/咳/,'cough'],[/哈哈|歡呼|喝采|歡聲|萬歲|我們贏了/,'cheer'],[/唉|嘆/,'sigh'],[/哭|眼淚|流淚|淚/,'sigh'],[/打呼|睡著|閉上了眼/,'snore'],[/突然|竟然|沒想到|驚訝|嚇/,'gasp'],[/風|呼呼/,'wind'],[/雨|水珠|滴/,'drop'],[/門/,'creak'],[/咚|敲|鼓/,'drum'],[/心跳|緊張/,'beat'],[/星星|閃|光芒|發亮/,'twinkle'],[/愛|溫暖|感謝|喜悅|幸福/,'heart'],[/飛|衝|跑|跳/,'whoosh'],[/鐘聲|鈴/,'bell'],[/終於|成功|恍然大悟|原來/,'tada']];
+function autoSfx(t){const x=strip(t);for(const [re,n] of AUTO_SFX)if(re.test(x))return n;return null}
 function toItems(pg){
- const steps=pg.steps||(pg.lines||[]).map((l,k)=>({s:l,hl:k}));
+ let steps=pg.steps||(pg.lines||[]).map((l,k)=>({s:l,hl:k}));
+ if(L.lively&&!pg.noAuto&&pg.t!=='ask'&&pg.t!=='quiz'&&pg.t!=='char'&&pg.t!=='title'){let n=0;const used={};steps=steps.map(x=>{if(x.sfx||x.s==null||n>=3)return x;const a=autoSfx(x.s);if(!a||used[a])return x;used[a]=1;n++;return Object.assign({},x,{sfx:a})})}
  const items=[];
  steps.forEach(st=>{
   if(st.s==null){if(st.wait&&Object.keys(st).length===1){items.push({wait:st.wait});return}items.push({fn:()=>applyStep(st)});if(st.wait)items.push({wait:st.wait});return}
   items.push({say:SP(st.s),gap:st.gap,start:()=>applyStep(st)});
   if(st.wait)items.push({wait:st.wait});
  });
- items.push({fn:()=>qa('.ms-tbox>span',ov).forEach(x=>x.classList.remove('now'))});
- items.push({wait:pg.endWait||900});
+ items.push({fn:()=>{if(!q('.ms-tbox.focus',ov))qa('.ms-tbox>span',ov).forEach(x=>x.classList.remove('now'))}});
+ items.push({wait:L.lively?Math.round((pg.endWait||900)*.55):(pg.endWait||900)});
  return items}
 function render(){
  stopSpeech();const pg=P[i];let stage='',panel='',items=[],bind=null;
@@ -1528,11 +1596,13 @@ function render(){
  }else{
   stage=typeof pg.stage==='function'?pg.stage():(pg.stage||'');
   if(/^\s*<g|^\s*<rect|^\s*<path|^\s*<circle|^\s*<text|^\s*<ellipse/.test(stage))stage=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">${stage}</svg>`;
-  panel=pg.panel!=null?(typeof pg.panel==='function'?pg.panel():pg.panel):`<div class="ms-tbox ${(pg.lines||[]).length>3&&pg.block?'sm':''}">${(pg.lines||[]).map((s,k)=>`<span data-k="${k}" class="${pg.block?'blk':''}">${R(s)}</span>`).join('')}</div>`;
+  if((L.focus||pg.focus)&&L.lively)splitPage(pg);
+  const FOC=(L.focus||pg.focus)&&pg.block&&!pg.panel&&(pg.lines||[]).length>1;
+  panel=pg.panel!=null?(typeof pg.panel==='function'?pg.panel():pg.panel):`<div class="ms-tbox ${FOC?'focus ':''}${((pg.lines||[]).length>3||(pg.lines||[]).join('').length>66)&&pg.block?'sm':''}">${(pg.lines||[]).map((s,k)=>`<span data-k="${k}" class="${pg.block?'blk':''}${FOC&&k===0?' now':''}">${R(s)}</span>`).join('')}${FOC?`<div class="ms-dots">${(pg.lines||[]).map((_,k)=>`<i data-k="${k}" class="${k===0?'on':''}"></i>`).join('')}</div>`:''}</div>`;
   items=toItems(pg);
   if(pg.sfx)setTimeout(()=>sfx(pg.sfx),150);
  }
- q('.ms-main',ov).innerHTML=`<div class="ms-wrap"><div class="ms-stage"><div class="ms-chhead">${esc(L.chapters[pg.ch].short||'')}</div>${stage}</div><div class="ms-right">${panel}</div>
+ q('.ms-main',ov).innerHTML=`<div class="ms-wrap"><div class="ms-stage${pg.qtag?' hasq':''}"><div class="ms-chhead">${esc(L.chapters[pg.ch].short||'')}</div>${pg.qtag?`<div class="ms-qtag">❓ ${R(pg.qtag)}</div>`:''}${stage}</div><div class="ms-right">${panel}</div>
  <div class="ms-nav">${scrubHTML(P.length,i)}<button class="ms-btn" id="msPrev">上一頁</button><button class="ms-btn" id="msAgain">再聽一次</button><button class="ms-btn" id="msNext">下一頁</button></div></div>`;
  bind&&bind();
  if(pg.init)try{pg.init(ov)}catch(e){console.error(e)}
@@ -1552,6 +1622,7 @@ function finish(){
  speakSeq([{say:'名師教室上完了！你好認真，真棒！現在，去玩遊戲吧！'},{wait:600}]);
 }
 function open(start){
+ if(L&&L.lively){const v=store.get('ms_rate_lv');rateIdx=(v!=null&&+v>=0&&+v<RATES.length)?+v:3}
  try{if(typeof W.stopSay==='function')W.stopSay()}catch(e){}try{synth&&synth.cancel()}catch(e){}
  ac();
  if(!q('#msCss')){const s=D.createElement('style');s.id='msCss';s.textContent=CSS;D.head.appendChild(s);const d=D.createElement('div');d.innerHTML=G.defs;D.body.appendChild(d.firstChild)}
@@ -1577,6 +1648,15 @@ function close(){
 }
 W.MS={open,close};
 D.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#dTeach');if(b){e.preventDefault();e.stopPropagation();open()}},true);
+})();
+
+/* ===== 名師教室：文字太多時自動縮小，不會被遮住 ===== */
+(function(){let busy=0;
+ function fit(){busy=0;document.querySelectorAll('#msOv .ms-right').forEach(box=>{const kids=[...box.children];if(!kids.length)return;kids.forEach(e=>e.style.zoom='');
+  for(let n=0;n<4;n++){if(box.scrollHeight<=box.clientHeight+3)break;const cur=parseFloat(kids[0].style.zoom||1);const f=Math.max(.55,cur*(box.clientHeight-6)/box.scrollHeight);if(f>=cur-.005)break;kids.forEach(e=>e.style.zoom=f.toFixed(3))}})}
+ function req(){if(!busy){busy=1;requestAnimationFrame(()=>setTimeout(fit,40))}}
+ addEventListener('resize',req);
+ new MutationObserver(m=>{if(m.some(r=>!(r.target.closest&&r.target.closest('.ms-right')&&r.type==='attributes'&&r.attributeName==='style')))req()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
 })();
 
 </script>
