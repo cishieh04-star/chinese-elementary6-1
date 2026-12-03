@@ -2255,7 +2255,7 @@ const isAndroid=/Android/i.test(navigator.userAgent);
 let rateIdx=+(store.get('ms_rate')||2);if(!(rateIdx>=0&&rateIdx<RATES.length))rateIdx=2;
 let paused=false;
 const synth=W.speechSynthesis||null;
-const effRate=()=>RATES[rateIdx]*(isAndroid?0.9:1);
+const effRate=()=>RATES[rateIdx]*(isAndroid?0.9:1)*(L&&L.lively?0.93:1);
 let VOICES=[],autoVoice=null,badVoices={};
 function isTW(v){return /zh[-_]TW|zh[-_]Hant|臺灣|台灣|Taiwan/i.test(v.lang+' '+v.name)}
 function scoreVoice(v){let s=isTW(v)?50:-999;const n=v.name;
