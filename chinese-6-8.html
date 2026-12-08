@@ -1176,5 +1176,30 @@ function start(){
  else cover();
 })();
 </script>
+<script id="msHomeJs">/* 開始畫面：先聽名師教室 */
+(function(){
+ const vis=e=>!!(e&&e.offsetParent!==null&&e.getClientRects().length);
+ const byTxt=re=>[...document.querySelectorAll('button')].find(b=>re.test(b.textContent)&&vis(b));
+ function startBtn(){const ids=['go','btnStart','cGo','cStart'];for(const id of ids){const e=document.getElementById(id);if(vis(e))return e}return byTxt(/點一下開始/)}
+ let busy=false;
+ function goTeach(){if(busy)return;busy=true;let n=0;
+  const t=setInterval(()=>{n++;
+   const cg=document.getElementById('cGo');if(vis(cg)){cg.click();return}
+   const cs=document.getElementById('cStart');if(vis(cs)){cs.click();return}
+   const dt=document.getElementById('dTeach');
+   if(dt&&vis(dt)){clearInterval(t);busy=false;dt.click();return}
+   if(n>3&&typeof classroom==='function'){clearInterval(t);busy=false;classroom(0);return}
+   if(n>3&&window.MS&&MS.open&&!dt){clearInterval(t);busy=false;MS.open();return}
+   if(n>24){clearInterval(t);busy=false}},250)}
+ function add(){const sb=startBtn();if(!sb||document.getElementById('msHome'))return;
+  const b=document.createElement('button');b.id='msHome';b.type='button';b.className=sb.className.replace(/\bpulse\b/,'');
+  b.innerHTML='👩‍🏫 先聽名師教室';
+  b.style.cssText='display:block;width:100%;max-width:520px;margin:.6rem auto;background:#e8602c;color:#fff;font-weight:900;border:0';
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();sb.click();goTeach()};
+  sb.parentNode.insertBefore(b,sb)}
+ try{new MutationObserver(add).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ add();setTimeout(add,500);
+})();</script>
+
 </body>
 </html>
