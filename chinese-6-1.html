@@ -1049,8 +1049,26 @@ function loadVoices(){if(!synth)return;try{VOICES=synth.getVoices()||[]}catch(e)
 if(synth){loadVoices();try{synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):(synth.onvoiceschanged=loadVoices)}catch(e){}}
 function splitParts(t){const m=t.match(/[^，。！？；：]+[，。！？；：]?/g)||[t];const r=[];let cur='';m.forEach(p=>{if((cur+p).length>26&&cur){r.push(cur);cur=p}else cur+=p});if(cur)r.push(cur);return r}
 let Q=[],qi=0,qDone=null,gen=0,fallT=null;
+/* ---------- 預先錄好的 Google 語音（MP3）：有就播 MP3，沒有就用手機語音 ---------- */
+const GV={dir:'../audio-chinese/audio/6-1/',man:null,bad:{},el:null,on:false,
+ key(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)},
+ load(){if(GV.man)return;GV.man={};try{fetch(GV.dir+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>GV.man[k]=1)}).catch(()=>{})}catch(e){}},
+ has(t){const k=GV.key(t);return !!(GV.man&&GV.man[k]&&!GV.bad[k])},
+ rate(){return Math.max(.6,Math.min(1.4,RATES[rateIdx]/0.8))},
+ unlock(){/* 第一次點按時先讓播放器「醒來」，iPhone 之後才能自動接著播 */
+  try{if(!GV.el){GV.el=new Audio();GV.el.preload='auto'}const a=GV.el;a.muted=true;a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';const pr=a.play();if(pr&&pr.then)pr.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}catch(e){}},
+ stop(){GV.on=false;const a=GV.el;if(a){try{a.onended=a.onerror=a.onplaying=null;a.pause()}catch(e){}}},
+ play(t,g,next,fail){GV.stop();const k=GV.key(t);if(!GV.el)GV.el=new Audio();const a=GV.el;GV.on=true;a.muted=false;
+  try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+  let ok=false;const bad=()=>{if(g!==gen)return;GV.bad[k]=1;GV.stop();fail()};
+  a.onplaying=()=>{ok=true;clearTimeout(fallT)};
+  a.onended=()=>{if(g!==gen)return;GV.on=false;next()};
+  a.onerror=bad;
+  a.src=GV.dir+k+'.mp3';a.playbackRate=GV.rate();try{a.defaultPlaybackRate=GV.rate()}catch(e){}
+  fallT=setTimeout(()=>{if(!ok&&g===gen)bad()},8000);
+  const p=a.play();if(p&&p.catch)p.catch(bad)}};
 function speakSeq(items,done){stopSpeech();Q=items;qi=0;qDone=done||null;runItem()}
-function stopSpeech(){gen++;clearTimeout(fallT);Q=[];qDone=null;try{synth&&synth.cancel()}catch(e){}}
+function stopSpeech(){gen++;clearTimeout(fallT);Q=[];qDone=null;GV.stop();try{synth&&synth.cancel()}catch(e){}}
 function runItem(){
  const g=gen;clearTimeout(fallT);
  if(paused)return;
@@ -1061,6 +1079,7 @@ function runItem(){
  if(it.wait){fallT=setTimeout(()=>{if(g===gen){qi++;runItem()}},it.wait);return}
  try{it.start&&it.start()}catch(e){console.error(e)}
  const txt=it.say||'';
+ if(txt&&GV.has(txt)){GV.play(txt,g,next,()=>{if(g===gen)runItem()});return}
  if(!synth||!txt){fallT=setTimeout(next,txt?txt.length*260+600:500);return}
  const parts=splitParts(txt);let pi=0,retry=0;
  const speakPart=()=>{
@@ -1085,13 +1104,14 @@ function runItem(){
 function setPause(p){
  paused=p;const a=q('#msPause'),b=q('#msGo');if(a)a.disabled=p;if(b){b.disabled=!p;b.classList.toggle('on',p)}
  if(ov)ov.classList.toggle('ms-paused',p);
- if(p){gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}}
+ if(p){gen++;clearTimeout(fallT);GV.stop();try{synth&&synth.cancel()}catch(e){}}
  else{gen++;runItem()}
 }
 function showSpd(){const s=q('#msSpd');if(!s)return;s.textContent=RNAME[rateIdx];q('#msBars').innerHTML=RATES.map((_,k)=>`<i class="${k<=rateIdx?'on':''}" style="height:${6+k*3}px"></i>`).join('');q('#msSlow').disabled=rateIdx===0;q('#msFast').disabled=rateIdx===RATES.length-1;store.set('ms_rate',rateIdx)}
 function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));if(L&&L.lively)store.set('ms_rate_lv',rateIdx);showSpd();sfx('pop');
  if(paused||!Q.length||qi>=Q.length)return;
  if(Q[qi]&&(Q[qi].wait||Q[qi].fn))return;
+ if(GV.on&&GV.el){try{GV.el.playbackRate=GV.rate()}catch(e){}return}
  gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}runItem()}
 
 /* ================= 圖形小工具（SVG） ================= */
@@ -1625,7 +1645,7 @@ function finish(){
 function open(start){
  if(L&&L.lively){const v=store.get('ms_rate_lv');rateIdx=(v!=null&&+v>=0&&+v<RATES.length)?+v:3}
  try{if(typeof W.stopSay==='function')W.stopSay()}catch(e){}try{synth&&synth.cancel()}catch(e){}
- ac();
+ ac();GV.unlock();GV.load();
  if(!q('#msCss')){const s=D.createElement('style');s.id='msCss';s.textContent=CSS;D.head.appendChild(s);const d=D.createElement('div');d.innerHTML=G.defs;D.body.appendChild(d.firstChild)}
  if(ov)ov.remove();
  ov=D.createElement('div');ov.id='msOv';
@@ -1647,7 +1667,11 @@ function close(){
  stopSpeech();paused=false;if(ov){ov.remove();ov=null}D.body.classList.remove('ms-open');
  try{if(W.APP&&W.APP.hub)W.APP.hub()}catch(e){}
 }
-W.MS={open,close};
+/* 給錄音頁用：列出名師教室實際會念的每一句 */
+function allSays(){const out=[],seen={};const add=t=>{if(t&&!seen[t]){seen[t]=1;out.push({key:GV.key(t),text:t})}};
+ build().forEach(pg=>{let it;if(pg.t==='title'){const c=L.chapters[pg.ch];it=toItems({steps:[{s:c.name},{s:c.intro,hl:0}],endWait:500})}else{if((L.focus||pg.focus)&&L.lively)splitPage(pg);it=toItems(pg)}it.forEach(x=>add(x.say))});
+ PRAISE.forEach(t=>add(SP(t)));add('名師教室上完了！你好認真，真棒！現在，去玩遊戲吧！');return out}
+W.MS={open,close,allSays};
 D.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#dTeach');if(b){e.preventDefault();e.stopPropagation();open()}},true);
 })();
 

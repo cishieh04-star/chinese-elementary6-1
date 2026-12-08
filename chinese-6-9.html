@@ -357,9 +357,27 @@ function fixSay(t){
 // 長句子切成短句，避免某些手機唸到一半斷掉或變調
 function splitParts(t){const m=t.match(/[^，。！？；：]+[，。！？；：]?/g)||[t];const r=[];let cur='';m.forEach(p=>{if((cur+p).length>28&&cur){r.push(cur);cur=p}else cur+=p});if(cur)r.push(cur);return r}
 let Q=[],qi=0,qDone=null,gen=0,fallT=null;
+/* ---------- 預先錄好的 Google 語音（MP3）：有就播 MP3，沒有就用手機語音 ---------- */
+const GV={dir:'../audio-chinese/audio/6-9/',man:null,bad:{},el:null,on:false,
+ key(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)},
+ load(){if(GV.man)return;GV.man={};try{fetch(GV.dir+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>GV.man[k]=1)}).catch(()=>{})}catch(e){}},
+ has(t){const k=GV.key(t);return !!(GV.man&&GV.man[k]&&!GV.bad[k])},
+ rate(){return Math.max(.6,Math.min(1.4,RATES[rateIdx]/0.8))},
+ unlock(){/* 第一次點按時先讓播放器「醒來」，iPhone 之後才能自動接著播 */
+  try{if(!GV.el){GV.el=new Audio();GV.el.preload='auto'}const a=GV.el;a.muted=true;a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';const pr=a.play();if(pr&&pr.then)pr.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}catch(e){}},
+ stop(){GV.on=false;const a=GV.el;if(a){try{a.onended=a.onerror=a.onplaying=null;a.pause()}catch(e){}}},
+ play(t,g,next,fail){GV.stop();const k=GV.key(t);if(!GV.el)GV.el=new Audio();const a=GV.el;GV.on=true;a.muted=false;
+  try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+  let ok=false;const bad=()=>{if(g!==gen)return;GV.bad[k]=1;GV.stop();fail()};
+  a.onplaying=()=>{ok=true;clearTimeout(fallT)};
+  a.onended=()=>{if(g!==gen)return;GV.on=false;next()};
+  a.onerror=bad;
+  a.src=GV.dir+k+'.mp3';a.playbackRate=GV.rate();try{a.defaultPlaybackRate=GV.rate()}catch(e){}
+  fallT=setTimeout(()=>{if(!ok&&g===gen)bad()},8000);
+  const p=a.play();if(p&&p.catch)p.catch(bad)}};
 function speakSeq(items,done){stopSpeech();Q=items;qi=0;qDone=done||null;runItem()}
 function say(text,done){speakSeq([{say:text}],done)}
-function stopSpeech(){gen++;clearTimeout(fallT);Q=[];qDone=null;try{synth&&synth.cancel()}catch(e){}}
+function stopSpeech(){gen++;clearTimeout(fallT);Q=[];qDone=null;GV.stop();try{synth&&synth.cancel()}catch(e){}}
 function runItem(){
  const g=gen;clearTimeout(fallT);
  if(paused)return;
@@ -370,6 +388,8 @@ function runItem(){
  if(it.wait){fallT=setTimeout(()=>{if(g===gen){qi++;runItem()}},it.wait);return}
  it.start&&it.start();
  const txt=fixSay(it.say);
+ if(txt&&window.__gvCollect)window.__gvCollect(txt);
+ if(txt&&GV.has(txt)){GV.play(txt,g,next,()=>{if(g===gen)runItem()});return}
  if(!synth||!txt){fallT=setTimeout(next,600);return}
  const parts=splitParts(txt);let pi=0,retry=0;
  const speakPart=()=>{
@@ -394,7 +414,7 @@ function runItem(){
 }
 function setPause(p){
  paused=p;$('#bPause').disabled=p;$('#bGo').disabled=!p;$('#bGo').classList.toggle('on',p);
- if(p){gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}}
+ if(p){gen++;clearTimeout(fallT);GV.stop();try{synth&&synth.cancel()}catch(e){}}
  else{gen++;runItem()}
 }
 // 說明語音（可關掉）；題目、故事一定會唸
@@ -404,6 +424,7 @@ function showSpd(){$('#spd').textContent=RNAME[rateIdx];$('#bars').innerHTML=RAT
 function spdChange(d){rateIdx=Math.max(0,Math.min(RATES.length-1,rateIdx+d));showSpd();sfx('pop');
  if(paused||!Q.length||qi>=Q.length)return;
  if(Q[qi]&&(Q[qi].wait||Q[qi].fn))return;
+ if(GV.on&&GV.el){try{GV.el.playbackRate=GV.rate()}catch(e){}return}
  gen++;clearTimeout(fallT);try{synth&&synth.cancel()}catch(e){}runItem()}
 $('#bPause').onclick=()=>{if(!paused)setPause(true)};
 $('#bGo').onclick=()=>{if(paused)setPause(false)};
@@ -788,6 +809,7 @@ const XCSS=document.createElement('style');XCSS.textContent=`.tbox.xfocus{displa
 @keyframes xIn{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}@keyframes xBob{50%{transform:translateY(-10px) rotate(-4deg)}}`;document.head.appendChild(XCSS);
 
 function classroom(start){
+ GV.unlock();GV.load();
  const P=buildCourse();let i=start||0;
  const firstOf=ch=>P.findIndex(p=>p.ch===ch);
  function render(){
