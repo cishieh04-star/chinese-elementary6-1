@@ -73,7 +73,7 @@ function draw(){const tb=$('#tb');tb.innerHTML='';SENT.forEach((s,i)=>tb.appendC
 function redraw(s){const i=SENT.indexOf(s);const o=$('#r'+s.key);if(o)o.replaceWith(row(s,i))}
 let player=null;
 function play(s){if(player)player.pause();const b=REC[s.key];if(!b&&!OLD[s.key])return msg('這一句還沒錄。');player=new Audio(b?URL.createObjectURL(b):DIR+s.key+'.mp3');player.play()}
-async function redo(s){if(running)return msg('正在錄音中，請先按「停一下」。');s.redo=true;await recOne(s,true);refresh()}
+async function redo(s){if(running)return msg('正在錄音中，請先按「停一下」。');if(!$('#key').value.trim())return msg('請先貼上 Google API 金鑰。','bad');s.redo=true;msg('重錄中…');try{await recOne(s,true);msg('重錄好了，按「▶ 聽」聽聽看。','good')}catch(e){msg((e&&e.m)||String(e),'bad');redraw(s)}refresh()}
 
 /* ---- 呼叫 Google ---- */
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -89,7 +89,7 @@ async function tts(text){
   const em=(j.error&&j.error.message)||('HTTP '+r.status);
   if(r.status===400&&useLang&&/language/i.test(em)){useLang=false;delete sc.languageCode;continue}
   if(r.status===429||r.status>=500){const rd=JSON.stringify(j).match(/"retryDelay":"(\d+)/);if(/quota|exceeded/i.test(em)&&/per.?day|daily/i.test(em))throw {stop:1,m:'今天的使用額度用完了：'+em};await sleep(rd?(+rd[1]+1)*1000:15000);continue}
-  if(r.status===400&&/API key/i.test(em)||r.status===401||r.status===403)throw {stop:1,m:'金鑰不能用或沒有權限：'+em};
+  if(r.status===400&&/API key/i.test(em)||r.status===401||r.status===403)throw {stop:1,m:'金鑰不能用或沒有權限：'+em+'\n請到 Google AI Studio（aistudio.google.com/apikey）建立 Gemini API 金鑰再貼上；或在 Google Cloud 為這把金鑰的專案啟用 Generative Language API。'};
   throw {stop:1,m:'Google 回覆錯誤：'+em}}
  throw {m:'重試好幾次都失敗'}}
 
