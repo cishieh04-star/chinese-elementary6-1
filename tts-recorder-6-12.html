@@ -74,7 +74,8 @@ function why(e){const s=String(e&&e.message||e);
  if(/Failed to fetch|NetworkError|Load failed/i.test(s))return '連不上 Google。\n請確認：①網路有通 ②這個頁面是用 Chrome 或 Safari 打開的（不要在預覽視窗裡開）。';
  if(/API key not valid|API_KEY_INVALID/i.test(s))return '金鑰不對。請重新複製一次，前後不要有空白。';
  if(/not found|is not supported|404/i.test(s))return '這個模型不能用（'+s+'）。請在②換另一個模型再試。';
- if(/permission|PERMISSION_DENIED|403|referer|referrer/i.test(s))return '這把金鑰沒有權限：'+s+'\n請到 Google AI Studio 確認金鑰可以用 Gemini API，而且沒有限制網站。';
+ if(/兩種方式都失敗/.test(s))return s+'\n\n解決方法（擇一）：\nA. 到 Google Cloud Console →「API 和服務」→ 啟用「Cloud Text-to-Speech API」，並確認這把金鑰的「API 限制」有勾它。\nB. 到 aistudio.google.com/apikey 建立一把新的 Gemini 金鑰，貼到①。';
+ if(/permission|PERMISSION_DENIED|403|referer|referrer/i.test(s))return '這把金鑰沒有權限：'+s;
  if(/billing|FAILED_PRECONDITION/i.test(s))return '這個模型需要開啟付費（billing）：'+s;
  return s}
 /* ---- 呼叫 Google ---- */
@@ -83,7 +84,39 @@ function wav(pcm,rate){const h=new ArrayBuffer(44),d=new DataView(h),w=(o,s)=>{f
  d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,pcm.length,true);
  return new Blob([h,pcm],{type:'audio/wav'})}
 class Quota extends Error{}
+/* ---- 走法二：Google Cloud 文字轉語音（Cloud Text-to-Speech API） ---- */
+const CLOUD_MODEL={'gemini-3.1-flash-tts-preview':'gemini-3.1-flash-tts-preview','gemini-2.5-pro-preview-tts':'gemini-2.5-pro-tts','gemini-2.5-flash-preview-tts':'gemini-2.5-flash-tts'};
+let cloudLang=LS.get('lang')||'cmn-TW',cloudModel=null;
+async function cloudTTS(text,voice,key){
+ const style=$('#style').value.trim().replace(/只唸冒號後面的文字，不要唸這段說明：?$/,'');
+ let model=cloudModel||CLOUD_MODEL[$('#model').value]||'gemini-2.5-flash-tts';
+ const langs=[cloudLang].concat(['cmn-TW','cmn-CN'].filter(x=>x!==cloudLang));
+ const models=[model].concat(['gemini-2.5-flash-tts','gemini-2.5-pro-tts'].filter(x=>x!==model));
+ let last='';
+ for(const m of models)for(const lang of langs){
+  for(let tries=0;tries<4;tries++){
+   const res=await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({input:{prompt:style,text},voice:{languageCode:lang,name:voice,model_name:m},audioConfig:{audioEncoding:'LINEAR16',sampleRateHertz:24000}})});
+   const j=await res.json().catch(()=>({}));
+   if(res.ok&&j.audioContent){cloudLang=lang;cloudModel=m;LS.set('lang',lang);LS.set('mode','cloud');
+    const bin=atob(j.audioContent),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    return /^RIFF/.test(bin.slice(0,4))?new Blob([u],{type:'audio/wav'}):wav(u,24000)}
+   last=(j.error&&(j.error.message+' '+(j.error.status||'')))||('HTTP '+res.status);
+   if(res.status===429){if(/PerDay|per day|daily/i.test(JSON.stringify(j)))throw new Quota('今天的額度用完了。錄好的都已經存起來，明天再按「開始錄音」就會接著錄。');
+    for(let s=30;s>0;s--){if(stopFlag)throw new Error('已停下');msg(`Google 說太快了，休息 ${s} 秒再繼續……`);await new Promise(r=>setTimeout(r,1000))}continue}
+   if(res.status>=500){await new Promise(r=>setTimeout(r,3000));continue}
+   break}
+  if(/API key|API_KEY|PERMISSION_DENIED|SERVICE_DISABLED|has not been used|billing/i.test(last))throw new Error('[Cloud 文字轉語音] '+last);
+ }
+ throw new Error('[Cloud 文字轉語音] '+last)}
 async function tts(text,voice){
+ const k0=$('#key').value.trim();
+ if(LS.get('mode')==='cloud'&&k0)return cloudTTS(text,voice,k0);
+ try{return await geminiTTS(text,voice)}
+ catch(e){if(e instanceof Quota||!/PERMISSION_DENIED|Permission denied|SERVICE_DISABLED|has not been used|not found|NOT_FOUND|referer/i.test(e.message))throw e;
+  msg('改用 Google Cloud 文字轉語音試試看……');
+  try{return await cloudTTS(text,voice,k0)}catch(e2){throw new Error('兩種方式都失敗。\nGemini API：'+e.message+'\n'+e2.message)}}}
+async function geminiTTS(text,voice){
  const key=$('#key').value.trim();if(!key)throw new Error('請先貼上 API 金鑰');
  const model=$('#model').value;
  const body={contents:[{parts:[{text:$('#style').value.trim()+'\n'+text}]}],
@@ -118,7 +151,7 @@ $('#test').onclick=async()=>{const key=$('#key').value.trim();if(!key)return msg
  try{const b=await tts(ITEMS[1].t,v);if(player)player.pause();player=new Audio(URL.createObjectURL(b));player.play();msg('✅ 可以用！正在播放 '+v+' 唸的第一句。沒問題就按「▶ 開始錄音」。','good')}
  catch(e){msg('出了問題：'+why(e),'bad')}$('#test').disabled=false};
 $('#stop').onclick=()=>{stopFlag=true;msg('等這一句錄完就停……')};
-$('#clear').onclick=async()=>{if(!confirm('確定要把錄好的全部刪掉、重新錄嗎？'))return;await dbClear();await refresh();msg('已清空。')};
+$('#clear').onclick=async()=>{LS.set('mode','');if(!confirm('確定要把錄好的全部刪掉、重新錄嗎？'))return;await dbClear();await refresh();msg('已清空。')};
 $('#zip').onclick=async()=>{const z=new JSZip();const man={model:$('#model').value,style:$('#style').value,voices:{}};let n=0;
  for(const v of VOICES){man.voices[v]=[];for(const it of ITEMS){const b=await dbGet(v+'/'+it.k);if(b){z.file(`${v.toLowerCase()}/${it.k}.wav`,b);man.voices[v].push(it.k);n++}}}
  if(!n)return msg('還沒有錄好的聲音。');
