@@ -1,162 +1,140 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Google 語音錄音工具｜6-12 名師教室第一章</title>
+<title>Google 語音錄音工具｜國語 6-12 名師教室</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
 <style>
 body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;max-width:980px;margin:0 auto;padding:16px;background:#fdf8ee;color:#3b2616;font-size:17px}
 h1{font-size:1.4em;margin:.2em 0}
 .box{background:#fff;border:2px solid #e0c48a;border-radius:12px;padding:12px 14px;margin:10px 0}
 label{font-weight:700;display:block;margin:8px 0 4px}
-input[type=text],input[type=password],textarea,select{width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:2px solid #d7b97a;border-radius:8px;font-family:inherit}
-textarea{height:96px}
+input[type=password]{width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:2px solid #d7b97a;border-radius:8px}
 button{font-family:inherit;font-size:17px;font-weight:800;padding:9px 16px;border-radius:10px;border:2px solid #3b2616;background:#f6e2b0;cursor:pointer;margin:4px 4px 4px 0}
-button.go{background:#7fd36b}button.stop{background:#ffb3a7}button:disabled{opacity:.45}
-#msg{font-weight:800;white-space:pre-wrap;font-size:1.15em;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff3cd;border:2px solid #e0b100;min-height:1.4em}
+button.go{background:#7fd36b}button.stop{background:#ffb3a7}button:disabled{opacity:.45;cursor:default}
+td button{font-size:14px;padding:4px 9px;margin:0 2px}
+#msg{font-weight:800;white-space:pre-wrap;font-size:1.1em;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff3cd;border:2px solid #e0b100}
 #msg.bad{background:#ffe1dc;border-color:#c62828;color:#8e1b1b}#msg.good{background:#e3f6dc;border-color:#2e7d32;color:#1b5e20}
 .bar{height:16px;background:#eee;border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#7fd36b;width:0}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid #eadcbc;padding:5px;vertical-align:middle}
-td.t{width:60%}.ok{color:#2e7d32;font-weight:800}.no{color:#aaa}.err{color:#c62828;font-weight:800}
-.small{font-size:.85em;color:#6b5a48}
+table{width:100%;border-collapse:collapse;font-size:15px}td{border-bottom:1px solid #eadcbc;padding:5px;vertical-align:middle}
+td.n{color:#9a8466;width:2.5em}.ok{color:#2e7d32;font-weight:800}.old{color:#1565c0;font-weight:800}.no{color:#aaa}.err{color:#c62828;font-weight:800}
+.small{font-size:.85em;color:#6b5a48}.cost{font-size:1.15em;font-weight:900}
 </style></head><body>
-<h1>🎙️ Google 語音錄音工具</h1>
-<div class="small">國語 6-12〈橘子〉名師教室第一章，共 <b id="cnt"></b> 句。每一句會用兩種聲音各錄一次。錄到一半關掉也沒關係，下次打開會接著錄。</div>
+<h1>🎙️ Google 語音錄音工具｜國語 6-12 名師教室</h1>
+<div class="small">句子直接從遊戲讀出來；GitHub 上已經錄好的不會重錄，只錄新的或改過的句子。錄到一半關掉也沒關係，下次打開會接著錄。</div>
 
 <div class="box">
-<label>① Google API 金鑰（只存在這台電腦的瀏覽器裡，不會放進遊戲）</label>
-<input type="password" id="key" placeholder="貼上 AIza 開頭的金鑰">
-<label>② 模型 Model</label>
-<select id="model">
-<option value="gemini-3.1-flash-tts-preview">gemini-3.1-flash-tts-preview（最新、最有表情）</option>
-<option value="gemini-2.5-pro-preview-tts">gemini-2.5-pro-preview-tts（品質高、比較慢）</option>
-<option value="gemini-2.5-flash-preview-tts">gemini-2.5-flash-preview-tts（快、便宜）</option>
-</select>
-<label>③ 聲音</label>
-<label style="display:inline;font-weight:400"><input type="checkbox" id="vA" checked> Aoede</label>　
-<label style="display:inline;font-weight:400"><input type="checkbox" id="vG" checked> Gacrux</label>
-<label>④ 說話方式（給 Google 的指示，不會被唸出來）</label>
-<textarea id="style"></textarea>
+<label>Google API 金鑰（只存在這台電腦的瀏覽器裡，不會放進遊戲）</label>
+<input type="password" id="key" placeholder="貼上 AIza 開頭的金鑰" autocomplete="off">
+<div class="small" style="margin-top:6px">模型：gemini-3.1-flash-tts-preview　聲音：Aoede　語言：Chinese, Mandarin (Taiwan)<br>語氣指示：<span id="styleTxt"></span></div>
 </div>
 
 <div class="box">
-<button id="test">🔈 先試一句</button><button class="go" id="start">▶ 開始錄音</button><button class="stop" id="stop" disabled>⏸ 先停下來</button>
-<button id="zip">📦 下載錄音包（zip）</button><button id="clear">🗑 全部重錄</button>
-<div id="msg">貼上金鑰後，先按「🔈 先試一句」確認能用，再按「▶ 開始錄音」。</div><div class="bar"><i id="bar"></i></div>
+<div>共 <b id="nAll">…</b> 句：GitHub 已有 <b id="nOld">0</b> 句，這次要錄 <b id="nNeed">0</b> 句（<b id="nChars">0</b> 字），已錄好 <b id="nDone">0</b> 句。</div>
+<div class="bar"><i id="bar"></i></div>
+<button class="go" id="go">▶ 開始錄音</button><button class="stop" id="stop" disabled>⏸ 停一下</button><button id="zip" disabled>⬇ 下載錄好的 MP3（ZIP）</button>
+<div class="cost" style="margin-top:8px">實際花費：<span id="cost">US$0.0000</span>　<span class="small" id="tok"></span></div>
+<div id="msg">準備中…</div>
 </div>
 
-<div class="box"><table><thead><tr><th>句子</th><th>Aoede</th><th>Gacrux</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="box"><table id="tb"></table></div>
 
+<iframe id="game" src="chinese-6-12.html" style="display:none"></iframe>
 <script>
-const ITEMS=[{"k": "c0befffd", "t": "第一章　課文〈橘子〉"}, {"k": "e3136eba", "t": "火車上，一個女孩拼命想打開車窗。她到底要做什麼？我們一句一句看下去！"}, {"k": "ea7105c4", "t": "小朋友，今天的故事來自日本。"}, {"k": "80b82e3a", "t": "寫故事的人，叫芥川龍之介。"}, {"k": "12cab90f", "t": "他寫過很多短篇小說"}, {"k": "76878477", "t": "常常寫出人心裡細細的感覺。"}, {"k": "b5405710", "t": "今天這個故事"}, {"k": "7542378b", "t": "發生在一列小火車上。"}, {"k": "f2a3358f", "t": "想一想：一個人坐火車，又覺得很累，心情會是怎樣呢？"}, {"k": "3cb69683", "t": "那是冬天的傍晚"}, {"k": "bab8c6b8", "t": "天空陰陰的。"}, {"k": "e32d76fe", "t": "作者一個人坐在火車上。"}, {"k": "b05b8b94", "t": "車廂裡空空的，只有他一個人。"}, {"k": "f674833e", "t": "他覺得好累"}, {"k": "f4f6158c", "t": "心情也灰灰的，什麼都提不起勁。"}, {"k": "0311cdb7", "t": "火車快開的時候"}, {"k": "2810d54d", "t": "月台上傳來一陣腳步聲。"}, {"k": "1bf7f7d1", "t": "一個女孩慌慌張張的跑上車。"}, {"k": "229c7aa7", "t": "她氣喘吁吁的"}, {"k": "bb84b675", "t": "坐在作者的對面。"}, {"k": "8e96ebf5", "t": "想一想：女孩的手是什麼樣子？她手裡拿著什麼呢？"}, {"k": "9b4ddaeb", "t": "作者看了女孩一眼。"}, {"k": "62b732a7", "t": "她大概十三、四歲"}, {"k": "bb1e45e3", "t": "頭法綁成一個法髻。"}, {"k": "b11a183a", "t": "臉頰紅紅的"}, {"k": "dde1e6f6", "t": "被冷風吹得裂開了。"}, {"k": "bac40444", "t": "她的手粗粗的、贓贓的。"}, {"k": "f4d38c56", "t": "膝蓋上放著一個大包袱"}, {"k": "62f388fa", "t": "手裡緊緊握著一張車票。"}, {"k": "a066e566", "t": "作者心想："}, {"k": "4aa39bfb", "t": "真是個土裡土氣的鄉下孩子。"}, {"k": "bc85a7cd", "t": "他的心情更差了。"}, {"k": "a218c614", "t": "火車開動了。"}, {"k": "f383a748", "t": "女孩忽然站起來"}, {"k": "a15598bc", "t": "用力想打開窗戶。"}, {"k": "4085dd14", "t": "窗戶好重，她一直推、一直推。"}, {"k": "50aa09ed", "t": "作者覺得好奇怪："}, {"k": "ad20f147", "t": "大冷天的，開窗做什麼？"}, {"k": "b977c02a", "t": "想一想：女孩為什麼一定要打開車窗呢？"}, {"k": "21d9b320", "t": "就在這時，火車衝進了隧道！"}, {"k": "2f220c18", "t": "窗戶砰的一聲打開了。"}, {"k": "60825ef5", "t": "黑黑的煙一下子灌進車廂。"}, {"k": "7d72b6a8", "t": "作者被嗆得一直咳嗽"}, {"k": "f63d3e65", "t": "心裡很生氣。"}, {"k": "edce0d61", "t": "可是女孩不管這些"}, {"k": "8fbf4fa2", "t": "她把頭伸出窗外"}, {"k": "ea9f693c", "t": "好像在等什麼。"}, {"k": "070299c3", "t": "火車開出隧道"}, {"k": "4574507f", "t": "經過一個小小的路口。"}, {"k": "adc95120", "t": "路口站著三個小男孩"}, {"k": "fc6186f1", "t": "臉蛋紅紅的。"}, {"k": "8a07c51e", "t": "他們看到火車"}, {"k": "68d0556d", "t": "一起揮手大叫。"}, {"k": "f8291a2e", "t": "想一想：三個小男孩，為什麼要對著火車上的女孩揮手呢？"}, {"k": "54fceb98", "t": "女孩伸出手，用力往外一丟。"}, {"k": "ab52250b", "t": "五、六顆金黃色的橘子"}, {"k": "6a4de7a0", "t": "從窗口飛了出去！"}, {"k": "baa2408a", "t": "橘子在夕陽下閃閃發亮"}, {"k": "7b199c46", "t": "一顆一顆落在弟弟們身邊。"}, {"k": "64854164", "t": "原來，女孩要去城裡工作了。"}, {"k": "88687cf1", "t": "三個男孩是她的弟弟"}, {"k": "d0ffdde7", "t": "特地跑來路口送她。"}, {"k": "28c2fd4e", "t": "她把橘子送給弟弟們"}, {"k": "fba51445", "t": "謝謝他們來送行。"}, {"k": "3d925229", "t": "想一想：看見飛出去的橘子，作者灰灰的心情，會變成怎樣呢？"}, {"k": "15f5a3bd", "t": "那一刻，作者的心忽然亮了起來。"}, {"k": "af65df42", "t": "剛才的疲倦和煩悶"}, {"k": "15843824", "t": "好像都不見了。"}, {"k": "8dd8390e", "t": "女孩又安安靜靜的坐回位子上"}, {"k": "44001e28", "t": "手裡還是握著那張車票。"}, {"k": "e87dc7b9", "t": "作者再看她"}, {"k": "0fb23425", "t": "覺得她好溫暖、好可愛。"}, {"k": "f6ad81cb", "t": "一個小小的動作"}, {"k": "8cd8e7e8", "t": "可以讓別人的心情變好。"}, {"k": "2df18019", "t": "你有沒有遇過這樣溫暖的事呢？"}, {"k": "c99f8256", "t": "請翻開國語課本第十二課"}, {"k": "7c3c5660", "t": "讀一讀課本裡的〈橘子〉喔！"}, {"k": "439ecda4", "t": "考考你：女孩為什麼一直想打開車窗？"}, {"k": "c06429a0", "t": "第1個，要把橘子扔給送行的弟弟們"}, {"k": "bc404c7d", "t": "第2個，她覺得太熱"}, {"k": "cecb78ba", "t": "第3個，她想看隧道"}, {"k": "3f1e4a6e", "t": "想一想，答案是哪一個？"}, {"k": "2e5a6c3d", "t": "答案是：第1個，要把橘子扔給送行的弟弟們。為的是送給特地來為她送行的弟弟們。"}, {"k": "5f9b2543", "t": "你答對了嗎？好棒，掌聲鼓勵！"}, {"k": "4ae322df", "t": "考考你：故事最後，作者的心情變得怎麼樣？"}, {"k": "1f72f8c7", "t": "第1個，升起一股莫名的喜悅"}, {"k": "ef0d0d4f", "t": "第2個，更加鬱悶"}, {"k": "e90daa3b", "t": "第3個，非常生氣"}, {"k": "be7d5b92", "t": "答案是：第1個，升起一股莫名的喜悅。靈魂深處升起了一股莫名的喜悅。"}, {"k": "18d61261", "t": "哇，你好厲害！我們繼續往下走！"}, {"k": "ee22b3f0", "t": "答對的小朋友，給自己拍拍手！"}, {"k": "e3f2b3e9", "t": "答對的請比一個讚！"}];
-const VOICES=['Aoede','Gacrux'];
-const DEF_STYLE='請用台灣的國語口音來唸（台灣腔，不要大陸腔，不要兒化音），聲音溫暖、親切、帶著微笑，像一位溫柔的國小老師在跟小朋友說故事。速度稍微慢一點，咬字清楚。只唸冒號後面的文字，不要唸這段說明：';
+const MODEL='gemini-3.1-flash-tts-preview',VOICE='Aoede',LANG='cmn-TW';
+const STYLE='請用台灣口音，像國小老師跟小朋友說故事一樣，溫暖、親切、慢慢地讀';
+const PRICE_IN=1/1e6,PRICE_OUT=20/1e6;
+const DIR='audio/6-12/';
 const $=s=>document.querySelector(s);
-const LS={get:k=>{try{return localStorage.getItem('rec612_'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('rec612_'+k,v)}catch(e){}}};
-$('#cnt').textContent=ITEMS.length;
-$('#key').value=LS.get('key')||'';$('#model').value=LS.get('model')||'gemini-3.1-flash-tts-preview';$('#style').value=LS.get('style')||DEF_STYLE;
-['key','model','style'].forEach(k=>$('#'+k).addEventListener('change',()=>LS.set(k,$('#'+k).value)));
-/* ---- IndexedDB：存錄好的聲音 ---- */
-let DB=null;const MEM={};const dbp=new Promise(ok=>{try{const r=indexedDB.open('rec612',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>{DB=r.result;ok()};r.onerror=()=>ok();setTimeout(ok,2500)}catch(e){ok()}});
-const dbGet=k=>DB?new Promise(ok=>{try{const r=DB.transaction('a').objectStore('a').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(MEM[k]||null)}catch(e){ok(MEM[k]||null)}}):Promise.resolve(MEM[k]||null);
-const dbPut=(k,v)=>{MEM[k]=v;return DB?new Promise(ok=>{try{const t=DB.transaction('a','readwrite');t.objectStore('a').put(v,k);t.oncomplete=ok;t.onerror=ok}catch(e){ok()}}):Promise.resolve()};
-const dbClear=()=>{Object.keys(MEM).forEach(k=>delete MEM[k]);return DB?new Promise(ok=>{const t=DB.transaction('a','readwrite');t.objectStore('a').clear();t.oncomplete=ok}):Promise.resolve()};
-/* ---- 表格 ---- */
-function rows(){$('#rows').innerHTML=ITEMS.map(it=>`<tr><td class="t">${it.t}</td>${VOICES.map(v=>`<td id="c_${v}_${it.k}"><span class="no">還沒錄</span></td>`).join('')}</tr>`).join('')}
-async function cell(v,it){const c=$(`#c_${v}_${it.k}`);const b=await dbGet(v+'/'+it.k);
- if(b){c.innerHTML=`<span class="ok">✓</span> <button data-p="${v}/${it.k}">▶</button><button data-r="${v}/${it.k}" title="重錄這一句">↻</button>`}else c.innerHTML='<span class="no">還沒錄</span>'}
-async function refresh(){let n=0,tot=0;for(const it of ITEMS)for(const v of VOICES){await cell(v,it);tot++;if(await dbGet(v+'/'+it.k))n++}$('#bar').style.width=(n/tot*100)+'%';return [n,tot]}
+$('#styleTxt').textContent=STYLE+'。';
+let SENT=[],OLD={},REC={},running=false,useLang=true;
+let USE={inTok:0,outTok:0,calls:0};
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+$('#key').value=LS.get('gtts_key')||'';
+$('#key').oninput=()=>LS.set('gtts_key',$('#key').value.trim());
+function msg(t,c){const m=$('#msg');m.textContent=t;m.className=c||''}
+
+/* ---- 錄好的聲音存在瀏覽器（IndexedDB），關掉再開還在 ---- */
+const DB={db:null,open(){return new Promise(r=>{const q=indexedDB.open('gtts612',1);q.onupgradeneeded=()=>q.result.createObjectStore('mp3');q.onsuccess=()=>{DB.db=q.result;r()};q.onerror=()=>r()})},
+ put(k,v){return new Promise(r=>{try{const t=DB.db.transaction('mp3','readwrite');t.objectStore('mp3').put(v,k);t.oncomplete=r;t.onerror=r}catch(e){r()}})},
+ all(){return new Promise(r=>{const o={};try{const t=DB.db.transaction('mp3');const c=t.objectStore('mp3').openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue()}else r(o)};c.onerror=()=>r(o)}catch(e){r(o)}})}};
+const USEK='gtts612_use';try{USE=Object.assign(USE,JSON.parse(LS.get(USEK)||'{}'))}catch(e){}
+function showCost(){const c=USE.inTok*PRICE_IN+USE.outTok*PRICE_OUT;$('#cost').textContent='US$'+c.toFixed(4)+'（約台幣 '+(c*32.5).toFixed(1)+' 元）';$('#tok').textContent=`呼叫 ${USE.calls} 次｜文字 ${USE.inTok} token｜聲音 ${USE.outTok} token`;LS.set(USEK,JSON.stringify(USE))}
+
+function need(){return SENT.filter(s=>!OLD[s.key]||s.redo)}
+function refresh(){const nd=need();$('#nAll').textContent=SENT.length;$('#nOld').textContent=SENT.filter(s=>OLD[s.key]).length;
+ $('#nNeed').textContent=nd.length;$('#nChars').textContent=nd.reduce((a,s)=>a+s.text.length,0);
+ const done=nd.filter(s=>REC[s.key]).length;$('#nDone').textContent=done;$('#bar').style.width=(nd.length?done/nd.length*100:100)+'%';
+ $('#zip').disabled=!Object.keys(REC).some(k=>SENT.find(s=>s.key===k));showCost()}
+function row(s,i){const tr=document.createElement('tr');tr.id='r'+s.key;
+ const st=REC[s.key]?'<span class="ok">✔ 新錄好</span>':OLD[s.key]?'<span class="old">✔ GitHub 已有</span>':'<span class="no">還沒錄</span>';
+ tr.innerHTML=`<td class="n">${i+1}</td><td>${s.text.replace(/[&<]/g,c=>c==='&'?'&amp;':'&lt;')}</td><td class="st">${st}</td><td style="white-space:nowrap"><button data-p>▶ 聽</button><button data-r>重錄</button></td>`;
+ tr.querySelector('[data-p]').onclick=()=>play(s);tr.querySelector('[data-r]').onclick=()=>redo(s);return tr}
+function draw(){const tb=$('#tb');tb.innerHTML='';SENT.forEach((s,i)=>tb.appendChild(row(s,i)))}
+function redraw(s){const i=SENT.indexOf(s);const o=$('#r'+s.key);if(o)o.replaceWith(row(s,i))}
 let player=null;
-document.addEventListener('click',async e=>{const p=e.target.dataset.p,r=e.target.dataset.r;
- if(p){const b=await dbGet(p);if(player)player.pause();player=new Audio(URL.createObjectURL(b));player.play()}
- if(r){const [v,k]=r.split('/');const it=ITEMS.find(x=>x.k===k);e.target.disabled=true;try{await dbPut(r,await tts(it.t,v));await cell(v,it);const b=await dbGet(r);if(player)player.pause();player=new Audio(URL.createObjectURL(b));player.play()}catch(er){msg('重錄失敗：'+er.message)}}});
-const msg=(t,c)=>{const m=$('#msg');m.textContent=t;m.className=c||''};
-window.addEventListener('error',e=>msg('程式出錯：'+e.message,'bad'));window.addEventListener('unhandledrejection',e=>msg('程式出錯：'+((e.reason&&e.reason.message)||e.reason),'bad'));
-function why(e){const s=String(e&&e.message||e);
- if(/Failed to fetch|NetworkError|Load failed/i.test(s))return '連不上 Google。\n請確認：①網路有通 ②這個頁面是用 Chrome 或 Safari 打開的（不要在預覽視窗裡開）。';
- if(/API key not valid|API_KEY_INVALID/i.test(s))return '金鑰不對。請重新複製一次，前後不要有空白。';
- if(/not found|is not supported|404/i.test(s))return '這個模型不能用（'+s+'）。請在②換另一個模型再試。';
- if(/兩種方式都失敗/.test(s))return s+'\n\n解決方法（擇一）：\nA. 到 Google Cloud Console →「API 和服務」→ 啟用「Cloud Text-to-Speech API」，並確認這把金鑰的「API 限制」有勾它。\nB. 到 aistudio.google.com/apikey 建立一把新的 Gemini 金鑰，貼到①。';
- if(/permission|PERMISSION_DENIED|403|referer|referrer/i.test(s))return '這把金鑰沒有權限：'+s;
- if(/billing|FAILED_PRECONDITION/i.test(s))return '這個模型需要開啟付費（billing）：'+s;
- return s}
+function play(s){if(player)player.pause();const b=REC[s.key];if(!b&&!OLD[s.key])return msg('這一句還沒錄。');player=new Audio(b?URL.createObjectURL(b):DIR+s.key+'.mp3');player.play()}
+async function redo(s){if(running)return msg('正在錄音中，請先按「停一下」。');s.redo=true;await recOne(s,true);refresh()}
+
 /* ---- 呼叫 Google ---- */
-function wav(pcm,rate){const h=new ArrayBuffer(44),d=new DataView(h),w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
- w(0,'RIFF');d.setUint32(4,36+pcm.length,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
- d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,pcm.length,true);
- return new Blob([h,pcm],{type:'audio/wav'})}
-class Quota extends Error{}
-/* ---- 走法二：Google Cloud 文字轉語音（Cloud Text-to-Speech API） ---- */
-const CLOUD_MODEL={'gemini-3.1-flash-tts-preview':'gemini-3.1-flash-tts-preview','gemini-2.5-pro-preview-tts':'gemini-2.5-pro-tts','gemini-2.5-flash-preview-tts':'gemini-2.5-flash-tts'};
-let cloudLang=LS.get('lang')||'cmn-TW',cloudModel=null;
-async function cloudTTS(text,voice,key){
- const style=$('#style').value.trim().replace(/只唸冒號後面的文字，不要唸這段說明：?$/,'');
- let model=cloudModel||CLOUD_MODEL[$('#model').value]||'gemini-2.5-flash-tts';
- const langs=[cloudLang].concat(['cmn-TW','cmn-CN'].filter(x=>x!==cloudLang));
- const models=[model].concat(['gemini-2.5-flash-tts','gemini-2.5-pro-tts'].filter(x=>x!==model));
- let last='';
- for(const m of models)for(const lang of langs){
-  for(let tries=0;tries<4;tries++){
-   const res=await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({input:{prompt:style,text},voice:{languageCode:lang,name:voice,model_name:m},audioConfig:{audioEncoding:'LINEAR16',sampleRateHertz:24000}})});
-   const j=await res.json().catch(()=>({}));
-   if(res.ok&&j.audioContent){cloudLang=lang;cloudModel=m;LS.set('lang',lang);LS.set('mode','cloud');
-    const bin=atob(j.audioContent),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-    return /^RIFF/.test(bin.slice(0,4))?new Blob([u],{type:'audio/wav'}):wav(u,24000)}
-   last=(j.error&&(j.error.message+' '+(j.error.status||'')))||('HTTP '+res.status);
-   if(res.status===429){if(/PerDay|per day|daily/i.test(JSON.stringify(j)))throw new Quota('今天的額度用完了。錄好的都已經存起來，明天再按「開始錄音」就會接著錄。');
-    for(let s=30;s>0;s--){if(stopFlag)throw new Error('已停下');msg(`Google 說太快了，休息 ${s} 秒再繼續……`);await new Promise(r=>setTimeout(r,1000))}continue}
-   if(res.status>=500){await new Promise(r=>setTimeout(r,3000));continue}
-   break}
-  if(/API key|API_KEY|PERMISSION_DENIED|SERVICE_DISABLED|has not been used|billing/i.test(last))throw new Error('[Cloud 文字轉語音] '+last);
- }
- throw new Error('[Cloud 文字轉語音] '+last)}
-async function tts(text,voice){
- const k0=$('#key').value.trim();
- if(LS.get('mode')==='cloud'&&k0)return cloudTTS(text,voice,k0);
- try{return await geminiTTS(text,voice)}
- catch(e){if(e instanceof Quota||!/PERMISSION_DENIED|Permission denied|SERVICE_DISABLED|has not been used|not found|NOT_FOUND|referer/i.test(e.message))throw e;
-  msg('改用 Google Cloud 文字轉語音試試看……');
-  try{return await cloudTTS(text,voice,k0)}catch(e2){throw new Error('兩種方式都失敗。\nGemini API：'+e.message+'\n'+e2.message)}}}
-async function geminiTTS(text,voice){
- const key=$('#key').value.trim();if(!key)throw new Error('請先貼上 API 金鑰');
- const model=$('#model').value;
- const body={contents:[{parts:[{text:$('#style').value.trim()+'\n'+text}]}],
-  generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}};
- for(let tries=0;;tries++){
-  const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
-  const j=await res.json().catch(()=>({}));
-  if(res.ok){const part=(((j.candidates||[])[0]||{}).content||{}).parts||[];const d=part.find(x=>x.inlineData);
-   if(!d){if(tries<2)continue;throw new Error('Google 沒有回傳聲音')}
-   const bin=atob(d.inlineData.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-   const m=/rate=(\d+)/.exec(d.inlineData.mimeType||'');return wav(u,m?+m[1]:24000)}
-  const em=(j.error&&(j.error.message+' '+(j.error.status||'')))||('HTTP '+res.status);
-  if(res.status===429){
-   if(/PerDay|per day|daily/i.test(JSON.stringify(j)))throw new Quota('今天的免費額度用完了。錄好的都已經存起來，明天再打開這個檔案按「開始錄音」，就會接著錄。');
-   const rd=JSON.stringify(j).match(/"retryDelay":\s*"(\d+)/);const s=rd?+rd[1]+2:30;
-   for(let t=s;t>0;t--){if(stopFlag)throw new Error('已停下');msg(`Google 說太快了，休息 ${t} 秒再繼續……`);await new Promise(r=>setTimeout(r,1000))}continue}
-  if(res.status>=500&&tries<3){await new Promise(r=>setTimeout(r,3000));continue}
-  throw new Error(em)}}
-let stopFlag=false;
-$('#start').onclick=async()=>{LS.set('key',$('#key').value.trim());LS.set('model',$('#model').value);LS.set('style',$('#style').value);
- const vs=VOICES.filter(v=>$('#v'+v[0]).checked);if(!vs.length)return msg('請至少勾一種聲音');
- if(!$('#key').value.trim())return msg('請先在①貼上金鑰。','bad');
- stopFlag=false;msg('正在連線 Google，請稍等……');$('#start').disabled=true;$('#stop').disabled=false;
- try{let done=0;const todo=[];for(const it of ITEMS)for(const v of vs)if(!(await dbGet(v+'/'+it.k)))todo.push([v,it]);
-  for(const [v,it] of todo){if(stopFlag)break;msg(`錄音中（${++done}／${todo.length}）：${v}｜${it.t}`);
-   await dbPut(v+'/'+it.k,await tts(it.t,v));await cell(v,it);await refresh()}
-  const [n,tot]=await refresh();msg(stopFlag?'已經停下來，下次會接著錄。':(n===tot?'🎉 全部錄好了！可以一句一句按 ▶ 聽聽看，覺得不好的按 ↻ 重錄。最後按「📦 下載錄音包」。':'錄好了勾選的聲音。'))}
- catch(e){msg(e instanceof Quota?e.message:'出了問題：'+why(e),'bad')}
- $('#start').disabled=false;$('#stop').disabled=true};
-$('#test').onclick=async()=>{const key=$('#key').value.trim();if(!key)return msg('請先在①貼上金鑰。','bad');LS.set('key',key);LS.set('model',$('#model').value);LS.set('style',$('#style').value);
- const v=$('#vA').checked?'Aoede':'Gacrux';$('#test').disabled=true;msg('正在連線 Google，請稍等（大約 5～15 秒）……');
- try{const b=await tts(ITEMS[1].t,v);if(player)player.pause();player=new Audio(URL.createObjectURL(b));player.play();msg('✅ 可以用！正在播放 '+v+' 唸的第一句。沒問題就按「▶ 開始錄音」。','good')}
- catch(e){msg('出了問題：'+why(e),'bad')}$('#test').disabled=false};
-$('#stop').onclick=()=>{stopFlag=true;msg('等這一句錄完就停……')};
-$('#clear').onclick=async()=>{LS.set('mode','');if(!confirm('確定要把錄好的全部刪掉、重新錄嗎？'))return;await dbClear();await refresh();msg('已清空。')};
-$('#zip').onclick=async()=>{const z=new JSZip();const man={model:$('#model').value,style:$('#style').value,voices:{}};let n=0;
- for(const v of VOICES){man.voices[v]=[];for(const it of ITEMS){const b=await dbGet(v+'/'+it.k);if(b){z.file(`${v.toLowerCase()}/${it.k}.wav`,b);man.voices[v].push(it.k);n++}}}
- if(!n)return msg('還沒有錄好的聲音。');
- z.file('manifest.json',JSON.stringify(man,null,1));z.file('texts.json',JSON.stringify(ITEMS,null,1));
- const blob=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='google-voice-6-12-ch1.zip';a.click();
- msg(`已下載 ${n} 個聲音檔。把這個 zip 傳回給 Claude，就會幫你放進遊戲。`)};
-dbp.then(()=>{rows();refresh()});
-</script></body></html>
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function tts(text){
+ const key=$('#key').value.trim();if(!key)throw {stop:1,m:'請先貼上 Google API 金鑰。'};
+ const sc={voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}};if(useLang)sc.languageCode=LANG;
+ const body={contents:[{parts:[{text:STYLE+'：\n'+text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:sc}};
+ for(let t=0;t<6;t++){
+  let r,j;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});j=await r.json().catch(()=>({}))}catch(e){await sleep(4000);continue}
+  if(r.ok){const u=j.usageMetadata||{};USE.calls++;USE.inTok+=u.promptTokenCount||0;USE.outTok+=(u.candidatesTokenCount||0);showCost();
+   const p=(((j.candidates||[])[0]||{}).content||{}).parts||[];const d=p.find(x=>x.inlineData);if(!d)throw {m:'Google 沒有回傳聲音'};
+   const rt=/rate=(\d+)/.exec(d.inlineData.mimeType||'');return {b64:d.inlineData.data,rate:rt?+rt[1]:24000}}
+  const em=(j.error&&j.error.message)||('HTTP '+r.status);
+  if(r.status===400&&useLang&&/language/i.test(em)){useLang=false;delete sc.languageCode;continue}
+  if(r.status===429||r.status>=500){const rd=JSON.stringify(j).match(/"retryDelay":"(\d+)/);if(/quota|exceeded/i.test(em)&&/per.?day|daily/i.test(em))throw {stop:1,m:'今天的使用額度用完了：'+em};await sleep(rd?(+rd[1]+1)*1000:15000);continue}
+  if(r.status===400&&/API key/i.test(em)||r.status===401||r.status===403)throw {stop:1,m:'金鑰不能用或沒有權限：'+em};
+  throw {stop:1,m:'Google 回覆錯誤：'+em}}
+ throw {m:'重試好幾次都失敗'}}
+
+/* ---- PCM → MP3（去掉頭尾過長的靜音） ---- */
+function toMp3(b64,rate){const bin=atob(b64);const n=bin.length>>1;const pcm=new Int16Array(n);for(let i=0;i<n;i++)pcm[i]=(bin.charCodeAt(2*i)|bin.charCodeAt(2*i+1)<<8)<<16>>16;
+ const th=500,keep=Math.round(rate*.12);let a=0,b=n-1;while(a<n&&Math.abs(pcm[a])<th)a++;while(b>a&&Math.abs(pcm[b])<th)b--;
+ const seg=pcm.subarray(Math.max(0,a-keep),Math.min(n,b+keep*2));
+ const enc=new lamejs.Mp3Encoder(1,rate,64);const out=[];for(let i=0;i<seg.length;i+=1152){const m=enc.encodeBuffer(seg.subarray(i,i+1152));if(m.length)out.push(new Uint8Array(m))}
+ const e=enc.flush();if(e.length)out.push(new Uint8Array(e));return {blob:new Blob(out,{type:'audio/mpeg'}),sec:seg.length/rate}}
+
+const spoken=t=>(t.match(/[一-鿿0-9]/g)||[]).length;
+async function recOne(s,force){
+ const tr=$('#r'+s.key);const st=tr&&tr.querySelector('.st');if(st)st.innerHTML='<span class="no">錄音中…</span>';
+ let last=null;
+ for(let t=0;t<3;t++){
+  const a=await tts(s.text);const m=toMp3(a.b64,a.rate);const n=spoken(s.text);
+  /* 長度不合理（念不完整，或把語氣指示也念出來）就重錄 */
+  if(m.sec<n*0.17||m.sec>n*0.75+2.5){last=m;continue}
+  REC[s.key]=m.blob;await DB.put(s.key,m.blob);redraw(s);return}
+ if(last){REC[s.key]=last.blob;await DB.put(s.key,last.blob);redraw(s);const x=$('#r'+s.key+' .st');if(x)x.innerHTML='<span class="err">✔ 錄好了，但長度怪怪的，請聽聽看</span>'}}
+
+$('#go').onclick=async()=>{if(running)return;if(!$('#key').value.trim())return msg('請先貼上 Google API 金鑰。','bad');
+ running=true;$('#go').disabled=true;$('#stop').disabled=false;msg('錄音中…');
+ try{for(const s of need()){if(!running)break;if(REC[s.key])continue;await recOne(s);refresh()}
+  if(running){const left=need().filter(s=>!REC[s.key]).length;msg(left?`還有 ${left} 句沒錄好，再按一次「開始錄音」。`:'全部錄好了！請按「下載錄好的 MP3（ZIP）」。',left?'':'good')}else msg('已經停下來，按「開始錄音」可以接著錄。')}
+ catch(e){msg((e&&e.m)||String(e),'bad');console.error(e)}
+ running=false;$('#go').disabled=false;$('#stop').disabled=true;refresh()};
+$('#stop').onclick=()=>{running=false;msg('這一句錄完就停…')};
+
+$('#zip').onclick=async()=>{const z=new JSZip();const keys=SENT.map(s=>s.key);let n=0;
+ SENT.forEach(s=>{if(REC[s.key]){z.file(DIR+s.key+'.mp3',REC[s.key]);n++}});
+ const have=SENT.filter(s=>REC[s.key]||OLD[s.key]).map(s=>s.key);
+ z.file(DIR+'manifest.json',JSON.stringify({model:MODEL,voice:VOICE,keys:have},null,0));
+ z.file(DIR+'sentences.json',JSON.stringify(SENT.filter(s=>have.includes(s.key)).map(s=>({key:s.key,text:s.text})),null,1));
+ z.file('cost.json',JSON.stringify(Object.assign({usd:+(USE.inTok*PRICE_IN+USE.outTok*PRICE_OUT).toFixed(5),newFiles:n,stale:Object.keys(OLD).filter(k=>!keys.includes(k))},USE)));
+ const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gtts-6-12.zip';document.body.appendChild(a);a.click();a.remove();msg(`已下載 ${n} 個 MP3。`,'good')};
+
+/* ---- 開始：從遊戲讀句子、讀 GitHub 上已有的清單 ---- */
+(async()=>{await DB.open();
+ try{const r=await fetch(DIR+'manifest.json',{cache:'no-cache'});if(r.ok){const j=await r.json();(j.keys||[]).forEach(k=>OLD[k]=1)}}catch(e){}
+ const g=$('#game');const get=()=>{try{return g.contentWindow.MS&&g.contentWindow.MS.allSays&&g.contentWindow.MS.allSays()}catch(e){return null}};
+ let list=null;for(let t=0;t<60&&!list;t++){await sleep(250);list=get()}
+ try{g.contentWindow.speechSynthesis&&g.contentWindow.speechSynthesis.cancel()}catch(e){}
+ if(!list)return msg('讀不到遊戲的句子（請從 GitHub Pages 打開這一頁）。','bad');
+ SENT=list;const all=await DB.all();SENT.forEach(s=>{if(all[s.key])REC[s.key]=all[s.key]});
+ draw();refresh();msg(need().length?'準備好了。貼上金鑰，按「開始錄音」。':'全部句子都已經錄好在 GitHub 上了。','good')})();
+</script>
+</body></html>
