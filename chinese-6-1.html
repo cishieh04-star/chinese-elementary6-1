@@ -1706,8 +1706,18 @@ D.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.clos
   b.style.cssText='display:block;width:100%;max-width:520px;margin:.6rem auto;background:#e8602c;color:#fff;font-weight:900;border:0';
   b.onclick=e=>{e.preventDefault();e.stopPropagation();sb.click();goTeach()};
   sb.parentNode.insertBefore(b,sb)}
- try{new MutationObserver(add).observe(document.body,{childList:true,subtree:true})}catch(e){}
- add();setTimeout(add,500);
+ function addMap(){const dt=document.getElementById('dTeach');if(!dt||!vis(dt))return;
+  const mw=document.getElementById('mw')||document.getElementById('map');if(!mw||!vis(mw))return;
+  if(mw.previousElementSibling&&mw.previousElementSibling.id==='msMap')return;
+  const o=document.getElementById('msMap');if(o)o.remove();
+  const b=document.createElement('button');b.id='msMap';b.type='button';
+  b.innerHTML='👩‍🏫 第一站：先聽名師教室 <span style="font-size:.85em;opacity:.9">▶ 點我開始</span>';
+  b.style.cssText='display:block;flex:none;width:calc(100% - 20px);max-width:560px;margin:8px auto;padding:.6em .8em;border:0;border-radius:16px;background:#e8602c;color:#fff;font-weight:900;font-size:clamp(18px,4.8vw,24px);box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer;position:relative;z-index:5';
+  b.onclick=e=>{e.preventDefault();dt.click()};
+  mw.parentNode.insertBefore(b,mw)}
+ function both(){add();addMap()}
+ try{new MutationObserver(both).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ both();setTimeout(both,500);
 })();</script>
 
 </body>
